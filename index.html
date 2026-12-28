@@ -2032,7 +2032,9 @@
         const subEntry = Object.entries(counts)
           .filter(([k]) => k !== meEl)
           .sort((a, b) => b[1] - a[1])[0];
-        const subEl = (subEntry && subEntry[1] >= 2) ? subEntry[0] : null;
+        const subEl = (meEl === 'wood' && seasonKey === 'winter' && counts.fire >= 2)
+          ? 'fire'
+          : ((subEntry && subEntry[1] >= 2) ? subEntry[0] : null);
         let chosen = (LAND_MATRIX[meEl] && LAND_MATRIX[meEl][seasonKey]) || 'landscape-dusk.jpg';
         if (meEl === 'wood' && seasonKey === 'winter' && counts.fire >= 2) {
           chosen = 'land-wood-winter-fire.jpg';
@@ -2089,7 +2091,9 @@
         const subH = Object.entries(counts)
           .filter(([k]) => k !== meEl)
           .sort((a, b) => b[1] - a[1])[0];
-        const strongSub = (subH && subH[1] >= 2) ? subH[0] : null;
+        const strongSub = (meEl === 'wood' && sKeyH === '겨울' && counts.fire >= 2)
+          ? 'fire'
+          : ((subH && subH[1] >= 2) ? subH[0] : null);
         const HERO_POEM = {
           wood: {
             fire:   `${sKeyH}에 불에 활활 타오르는 장작이 되어 온기를 피우는 나무 같은 분이에요`,
