@@ -16,6 +16,14 @@
   <meta name="twitter:title" content="달빛 인생보고서 · 나를 이해하는 인생 사용설명서" />
   <meta name="twitter:description" content="생년월일시와 MBTI로 만나는 정통 사주·물상론·궁합·2027년 12개월 월운 리포트" />
   <meta name="twitter:image" content="https://lunalab89.github.io/img/og-moonlight.jpg?v=20261228" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-R8QTBZV5QG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-R8QTBZV5QG');
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap" rel="stylesheet" />
@@ -1681,7 +1689,7 @@
       <div style="background:#FFF8EE; border:1px solid #EBD7BC; border-radius:12px; padding:12px; margin-bottom:12px; font-size:12.8px; color:#3C3028; line-height:1.58;">
         <strong>1단계 · 신청 & 계좌이체</strong><br/>
         카카오톡 1:1 오픈채팅에서 이름·생년월일시를 보내시고 입금하시면 <strong>열람 코드</strong>를 바로 보내 드려요.
-        <a href="https://open.kakao.com/o/s6hhqt3i" target="_blank" rel="noopener" style="display:block; margin-top:8px; text-align:center; background:#FEE500; color:#191919; font-weight:800; padding:10px 12px; border-radius:10px; text-decoration:none; font-size:13.2px;">💬 카톡 1:1 오픈채팅 신청하기</a>
+        <a href="https://open.kakao.com/o/s6hhqt3i" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','openchat_click',{event_category:'conversion',event_label:'kakao_1to1'});" style="display:block; margin-top:8px; text-align:center; background:#FEE500; color:#191919; font-weight:800; padding:10px 12px; border-radius:10px; text-decoration:none; font-size:13.2px;">💬 카톡 1:1 오픈채팅 신청하기</a>
       </div>
       <div style="margin-bottom:10px;">
         <label for="unlockCodeInput" style="display:block; font-size:12.2px; font-weight:700; color:#362C42; margin-bottom:5px;">2단계 · 받으신 열람 코드 입력</label>
@@ -3161,6 +3169,13 @@
         return;
       }
       err.style.display = 'none';
+      if (typeof gtag === 'function') {
+        gtag('event', 'report_generate', {
+          mbti: mb,
+          calendar_type: (document.querySelector('input[name="inCal"]:checked') || {}).value || 'solar',
+          has_time: !noTime
+        });
+      }
       render();
       document.getElementById('reportHeaderMeta').textContent = `${nm}님 · ${resolved.label} · ${mb}`;
       document.body.classList.remove('mode-entry');
@@ -3198,6 +3213,7 @@
     const codeError = document.getElementById('codeError');
     document.querySelectorAll('.open-modal-btn').forEach(b => {
       b.addEventListener('click', () => {
+        if (typeof gtag === 'function') gtag('event', 'pay_modal_open', { event_category: 'conversion' });
         codeError.style.display = 'none';
         modal.classList.add('open');
       });
@@ -3206,6 +3222,7 @@
     document.getElementById('btnUnlockFromModal').addEventListener('click', () => {
       const val = (codeInput.value || '').trim().toUpperCase();
       if (val === ACCESS_CODE) {
+        if (typeof gtag === 'function') gtag('event', 'code_unlock', { event_category: 'conversion' });
         isUnlocked = true;
         localStorage.setItem('paidUnlocked', 'true');
         codeError.style.display = 'none';
