@@ -1366,7 +1366,7 @@
       <div class="row-2">
         <div class="field">
           <label for="inDate" id="lblBirthDate">생년월일 (양력)</label>
-          <input id="inDate" type="date" value="" />
+          <input id="inDate" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder="예: 19890417" value="" />
         </div>
         <div class="field">
           <label for="inGender">성별</label>
@@ -1378,8 +1378,8 @@
       </div>
 
       <div class="field">
-        <label for="inTime">태어난 시간</label>
-        <input id="inTime" type="time" value="" />
+        <label for="inTime">태어난 시간 (24시간제)</label>
+        <input id="inTime" type="text" inputmode="numeric" maxlength="5" placeholder="예: 0706 (오전 7시 6분) / 1930" value="" />
         <label class="check-inline">
           <input id="inNoTime" type="checkbox" />
           태어난 시간을 몰라요 (삼주 기준으로 보기)
@@ -2800,6 +2800,19 @@
       });
     });
 
+    document.getElementById('inDate').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 8);
+      if (digits.length > 6) e.target.value = `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6)}`;
+      else if (digits.length > 4) e.target.value = `${digits.slice(0, 4)}-${digits.slice(4)}`;
+      else e.target.value = digits;
+    });
+
+    document.getElementById('inTime').addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+      if (digits.length > 2) e.target.value = `${digits.slice(0, 2)}:${digits.slice(2)}`;
+      else e.target.value = digits;
+    });
+
     document.getElementById('inNoTime').addEventListener('change', (e) => {
       document.getElementById('inTime').disabled = e.target.checked;
     });
@@ -2814,21 +2827,51 @@
         document.getElementById('inName').focus();
         return;
       }
-      if (!ds) {
-        err.textContent = '생년월일(양력)을 선택해 주세요.';
+      const dsClean = ds.replace(/\D/g, '');
+      const dsNorm = (dsClean.length === 8) ? `${dsClean.slice(0, 4)}-${dsClean.slice(4, 6)}-${dsClean.slice(6, 8)}` : ds;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dsNorm)) {
+        err.textContent = '생년월일 숫자 8자리를 입력해 주세요. (예: 19890417)';
         err.style.display = 'block';
         document.getElementById('inDate').focus();
         return;
       }
+      const [dy, dm, dd] = dsNorm.split('-').map(Number);
+      if (dy < 1900 || dy > 2099 || dm < 1 || dm > 12 || dd < 1 || dd > 31) {
+        err.textContent = '올바른 생년월일을 입력해 주세요. (예: 19890417)';
+        err.style.display = 'block';
+        document.getElementById('inDate').focus();
+        return;
+      }
+      document.getElementById('inDate').value = dsNorm;
       const noTime = document.getElementById('inNoTime').checked;
-      const tm = (document.getElementById('inTime').value || '').trim();
+      let tm = (document.getElementById('inTime').value || '').trim();
+      const tmClean = tm.replace(/\D/g, '');
+      if (!noTime && tmClean.length === 4) {
+        tm = `${tmClean.slice(0, 2)}:${tmClean.slice(2, 4)}`;
+        document.getElementById('inTime').value = tm;
+      }
       if (!noTime && !tm) {
-        err.textContent = "태어난 시간을 입력하시거나, '태어난 시간을 몰라요'에 체크해 주세요.";
+        err.textContent = "태어난 시간 4자리를 입력하시거나(예: 0706), '태어난 시간을 몰라요'에 체크해 주세요.";
         err.style.display = 'block';
         document.getElementById('inTime').focus();
         return;
       }
-      const resolved = resolveSolarDate(ds);
+      if (!noTime) {
+        if (!/^\d{2}:\d{2}$/.test(tm)) {
+          err.textContent = '태어난 시간은 24시간제 숫자 4자리로 입력해 주세요. (예: 0706, 1930)';
+          err.style.display = 'block';
+          document.getElementById('inTime').focus();
+          return;
+        }
+        const [th, tmi] = tm.split(':').map(Number);
+        if (th < 0 || th > 23 || tmi < 0 || tmi > 59) {
+          err.textContent = '시간은 00:00 ~ 23:59 사이로 입력해 주세요. (예: 오후 7시 반 → 1930)';
+          err.style.display = 'block';
+          document.getElementById('inTime').focus();
+          return;
+        }
+      }
+      const resolved = resolveSolarDate(dsNorm);
       if (!resolved.solar) {
         err.textContent = '입력하신 음력 날짜를 찾을 수 없어요. 날짜나 윤달 여부를 다시 확인해 주세요!';
         err.style.display = 'block';
