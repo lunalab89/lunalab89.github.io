@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>달빛 인생 보고서 · 나를 이해하는 인생 사용설명서</title>
+  <meta name="description" content="사주명리학(적천수·자평진전·궁통보감)·자미두수·인도점성술·서양점성술로 풀어 보는 나만의 인생 사용설명서" />
+  <meta property="og:title" content="달빛 인생 보고서 · 나를 이해하는 인생 사용설명서" />
+  <meta property="og:description" content="생년월일시와 MBTI로 만나는 정통 사주·물상론·궁합·2027년 12개월 월운 리포트" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    /*
+     * 3 directions considered:
+     * 1. Cold clinical PDF psychology report (white & slate gray)
+     * 2. Neon cyberpunk fortune dashboard (black & electric purple)
+     * 3. Warm candlelit salon journal & lunar letter (parchment cream #FAF6F0, deep plum ink #231A2E, candlelight terracotta #C86D51, twilight violet #6E56A3)
+     *
+     * Chosen: #3 — A cozy, trusted unni/nuna/dongsaeng sitting across from you by candlelight, reading your life chart like a handwritten letter.
+     */
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EDE4;
+      --surface-night: #231A2E;
+      --ink: #231A2E;
+      --ink-muted: #655972;
+      --line: #E6DDD0;
+      --fire: #C86D51;      /* 정화(丁火) 촛불 테라코타 */
+      --wood: #4A7C6F;      /* 목(木) 세이지 그린 */
+      --earth: #C1944E;     /* 토(土) 웜 오커 */
+      --metal: #6E7685;     /* 금(金) 차콜 실버 */
+      --water: #47689C;     /* 수(水) 미드나잇 블루 */
+      --violet: #6E56A3;    /* 점성술 트와일라잇 바이올렛 */
+      --gold-soft: #F6E9D2;
+      --radius: 18px;
+      --shadow: 0 8px 28px rgba(35, 26, 46, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(56px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Hero Cover */
+    .hero {
+      background: radial-gradient(circle at 82% 18%, rgba(200, 109, 81, 0.34), transparent 36%),
+                  radial-gradient(circle at 18% 82%, rgba(110, 86, 163, 0.35), transparent 40%),
+                  linear-gradient(155deg, #1E1629 0%, #2C213D 58%, #38263C 100%);
+      color: #FDF9F3;
+      padding: 34px 0 38px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Hahmlet, serif;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      color: #F4DEC0;
+    }
+
+    .badge-working {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: #EDE4D8;
+    }
+
+    .hero h1 {
+      font-family: Hahmlet, serif;
+      font-size: clamp(26px, 4.6vw, 40px);
+      line-height: 1.25;
+      margin: 0 0 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 15px;
+      color: rgba(253, 249, 243, 0.84);
+      max-width: 640px;
+    }
+
+    .system-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .system-pill {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.07);
+      color: #F7EFE5;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-top: -18px;
+      padding-bottom: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .main-grid {
+        grid-template-columns: 340px 1fr;
+        align-items: start;
+        gap: 28px;
+      }
+      .form-card {
+        position: sticky;
+        top: 18px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .section-title {
+      font-family: Hahmlet, serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+
+    /* Form */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .field input[type="text"],
+    .field input[type="date"],
+    .field input[type="time"],
+    .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #FCF9F5;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--fire);
+      background: #fff;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .tone-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tone-btn {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #FCF9F5;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tone-btn.active {
+      background: var(--surface-night);
+      color: #FFF7EC;
+      border-color: var(--surface-night);
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 14px;
+      background: var(--fire);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 6px 16px rgba(200, 109, 81, 0.28);
+    }
+
+    .btn-primary:active { transform: translateY(1px); }
+
+    .btn-ghost {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .sample-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 12px 0 0;
+      line-height: 1.5;
+    }
+
+    /* Report Column */
+    .report-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .tier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .tier-info {
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .tier-info strong { color: var(--fire); }
+
+    .preview-toggle {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preview-toggle.unlocked {
+      background: var(--surface-night);
+      color: #FBE9CE;
+      border-color: var(--surface-night);
+    }
+
+    /* Tag */
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    .tag-free { background: #E7F2EE; color: #2D6153; }
+    .tag-paid { background: #F5E6DC; color: #9F4A31; }
+
+    /* Intro Letter Card */
+    .letter-card {
+      background: linear-gradient(180deg, #FFFDF9 0%, #F9F2E8 100%);
+      border: 1px solid #E8D9C6;
+    }
+
+    .letter-eyebrow {
+      font-size: 12.5px;
+      color: var(--fire);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .letter-headline {
+      font-family: Hahmlet, serif;
+      font-size: clamp(22px, 3.2vw, 28px);
+      line-height: 1.35;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .letter-body {
+      font-size: 15.5px;
+      color: #362C42;
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .letter-mulsa {
+      margin-top: 14px;
+      font-size: 13.8px;
+      color: #3E3349;
+      line-height: 1.74;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid #EAE0D5;
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .letter-mulsa strong { color: #231A2E; }
+    .letter-sharp {
+      margin-top: 12px;
+      font-size: 13.4px;
+      color: #2A1F33;
+      line-height: 1.68;
+      border-left: 3px solid var(--fire);
+      padding: 5px 0 5px 13px;
+      font-weight: 600;
+      background: rgba(200,109,81,0.05);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .manual-box {
+      margin-top: 20px;
+      background: linear-gradient(155deg, #271E30 0%, #3A2C46 100%);
+      color: #FBF7F2;
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+    }
+    .manual-title {
+      font-size: 14.8px;
+      font-weight: 800;
+      color: #F6C2B0;
+      margin: 0 0 10px;
+    }
+    .manual-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .manual-list li {
+      font-size: 13.3px;
+      line-height: 1.66;
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.16);
+      color: #F4EDE7;
+    }
+    .manual-list li:last-child { border-bottom: none; }
+    .manual-list strong { color: #FFD9C7; margin-right: 6px; }
+    .manual-end {
+      margin: 13px 0 0;
+      font-size: 12.8px;
+      color: #DFC9BD;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* Manse-ryeok Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    @media (max-width: 480px) {
+      .pillars-grid { gap: 7px; }
+    }
+
+    .pillar {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+      background: #FCF9F5;
+    }
+
+    .pillar.me {
+      border: 2px solid var(--fire);
+      background: #FFF6F1;
+    }
+
+    .pillar-label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .pillar-sipseong {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin: 3px 0;
+    }
+
+    .hanja-box {
+      width: 46px;
+      height: 46px;
+      margin: 4px auto;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .hanja-box .hj { font-size: 20px; font-family: Hahmlet, serif; }
+    .hanja-box .kr { font-size: 10px; opacity: 0.9; }
+
+    .el-wood { background: var(--wood); }
+    .el-fire { background: var(--fire); }
+    .el-earth { background: var(--earth); }
+    .el-metal { background: #FFFFFF; color: #1F1F24; border: 1.5px solid #C8C8D0; }
+    .el-water { background: #1F1F24; color: #FFFFFF; }
+
+    /* Five Elements Bar Chart */
+    .el-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .el-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .el-name { font-weight: 700; }
+    .el-track {
+      height: 12px;
+      border-radius: 999px;
+      background: #EFE7DC;
+      overflow: hidden;
+    }
+    .el-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .el-cnt {
+      text-align: right;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .easy-note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      font-size: 14.5px;
+      color: #362C42;
+      white-space: pre-line;
+    }
+
+    /* Detailed Saju Personality Cards */
+    .saju-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* 3대 고전 (적천수·자평진전·궁통보감) */
+    .classic-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (min-width: 720px) {
+      .classic-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .cl-card {
+      background: #FAF6F0;
+      border: 1px solid #E2D5C5;
+      border-top: 3px solid #8A6A4E;
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .cl-card.jp { border-top-color: #C86D51; }
+    .cl-card.gt { border-top-color: #47689C; }
+    .cl-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #8A6A4E;
+      letter-spacing: -0.01em;
+      margin-bottom: 3px;
+    }
+    .cl-card.jp .cl-badge { color: #B4563B; }
+    .cl-card.gt .cl-badge { color: #3B5B8C; }
+    .cl-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .cl-card p {
+      margin: 0;
+      font-size: 12.8px;
+      line-height: 1.62;
+      color: #3E3349;
+    }
+    .cl-tip {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed #DDD0C0;
+      font-size: 12.2px;
+      color: #5C493A;
+      line-height: 1.5;
+    }
+    .cl-tip strong { color: #231A2E; }
+    @media (min-width: 620px) {
+      .saju-detail-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .sd-card {
+      background: #FCF9F5;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .sd-card .sd-k {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fire);
+      margin-bottom: 4px;
+    }
+    .sd-card .sd-v {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .sd-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #463B54;
+      line-height: 1.55;
+    }
+
+    /* Saju Daeun Strip */
+    .daeun-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 22px 0 10px;
+    }
+    .daeun-head h3 {
+      font-size: 15.5px;
+      margin: 0;
+      font-weight: 700;
+    }
+    .daeun-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .daeun-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 680px) {
+      .daeun-strip { grid-template-columns: repeat(8, 1fr); }
+    }
+    .du-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+      background: #FCF9F5;
+      position: relative;
+    }
+    .du-item.current {
+      border: 2px solid var(--fire);
+      background: #FFF4EE;
+    }
+    .du-now {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--fire);
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+    .du-age {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .du-year {
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .du-hj {
+      font-family: Hahmlet, serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .du-kr {
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+    .du-sip {
+      font-size: 10px;
+      color: #6B5B78;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .daeun-note {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #FFF7F1;
+      border: 1px solid #EBD4C4;
+      font-size: 14px;
+      color: #362C42;
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+
+    /* Sharp Truth / Inner Self Card (Screenshot-worthy dark card) */
+    .truth-card {
+      background: radial-gradient(circle at 90% 10%, rgba(200, 109, 81, 0.22), transparent 38%),
+                  linear-gradient(165deg, #1B1424 0%, #241A30 60%, #1C1523 100%);
+      color: #F7F1E8;
+      border: 1px solid rgba(255, 224, 198, 0.14);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: 0 14px 36px rgba(24, 16, 36, 0.22);
+    }
+    .truth-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .truth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #F09A7B;
+    }
+    .truth-quote {
+      font-family: Hahmlet, serif;
+      font-size: clamp(21px, 3.6vw, 27px);
+      line-height: 1.38;
+      font-weight: 700;
+      color: #FFFDF9;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+    .truth-block {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .truth-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .truth-sub {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #F0B68A;
+      margin-bottom: 6px;
+    }
+    .truth-text {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.78;
+      color: rgba(247, 241, 232, 0.92);
+      white-space: pre-line;
+    }
+    .truth-rx {
+      background: rgba(232, 141, 109, 0.14);
+      border: 1px solid rgba(232, 141, 109, 0.34);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .truth-rx .truth-sub { color: #FFBE9C; }
+    .truth-rx .truth-text { color: #FFF8F1; font-weight: 500; }
+
+    /* 4-System Mini Grid */
+    .four-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 620px) {
+      .four-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .mini-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      background: #FCF9F5;
+    }
+
+    .mini-box .mb-k {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--violet);
+      margin-bottom: 4px;
+    }
+
+    .mini-box .mb-v {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .mini-box p {
+      margin: 0;
+      font-size: 13.8px;
+      color: #463B54;
+    }
+
+    /* Paid / Locked Gate */
+    .paid-section-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .paid-banner {
+      background: linear-gradient(135deg, #2A1F38 0%, #3E2A40 100%);
+      color: #FDF9F3;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .paid-banner h3 {
+      margin: 0 0 4px;
+      font-family: Hahmlet, serif;
+      font-size: 18px;
+    }
+
+    .paid-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(253, 249, 243, 0.8);
+    }
+
+    .paid-price {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .paid-price .won {
+      font-size: 22px;
+      font-weight: 800;
+      color: #F6CE9C;
+      display: block;
+    }
+
+    .paid-price .lbl {
+      font-size: 12px;
+      color: rgba(253,249,243,0.72);
+    }
+
+    .lockable.is-locked .lock-body {
+      filter: blur(5.5px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .lock-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .lockable { position: relative; overflow: hidden; }
+    .lockable.is-locked .lock-overlay { display: flex; }
+
+    .lock-chip {
+      background: rgba(255, 252, 248, 0.94);
+      border: 1px solid #DFCFC0;
+      border-radius: 16px;
+      padding: 16px 20px;
+      max-width: 340px;
+      box-shadow: 0 12px 30px rgba(35, 26, 46, 0.14);
+    }
+
+    .lock-chip p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .lock-chip button {
+      min-height: 44px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--fire);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .story-block {
+      font-size: 15px;
+      color: #362C42;
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    .list-clean {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: #362C42;
+    }
+
+    .list-clean li { margin-bottom: 6px; }
+
+    /* Paid Career Consulting Cards */
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (min-width: 640px) {
+      .consult-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .c-box {
+      background: #FCF9F5;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .c-box .cb-k {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--violet);
+      margin-bottom: 4px;
+    }
+    .c-box .cb-k.fire { color: var(--fire); }
+    .c-box .cb-k.wood { color: var(--wood); }
+    .c-box .cb-t {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .c-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #463B54;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .seun-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .seun-row {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 12px;
+      align-items: start;
+      background: #FCF9F5;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .seun-row.peak {
+      background: #FFF6F0;
+      border-color: #E5B9A4;
+    }
+    .seun-yr {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .seun-yr span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .seun-desc {
+      font-size: 13.5px;
+      color: #362C42;
+      line-height: 1.55;
+    }
+    .seun-desc strong { color: var(--fire); }
+
+    /* Love Psychology Counseling Cards */
+    .love-cycle {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .lc-step {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 10px;
+      align-items: start;
+      background: #FCF9F5;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .lc-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #F4E0D8;
+      color: var(--fire);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lc-body {
+      font-size: 13.5px;
+      color: #362C42;
+      line-height: 1.55;
+    }
+    .lc-body strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 2px;
+      font-size: 13.5px;
+    }
+    .rx-dialogue {
+      margin-top: 14px;
+      background: #F3F0FA;
+      border: 1px solid #DCD5EE;
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+    .rx-dialogue .rd-k {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--violet);
+      margin-bottom: 6px;
+    }
+    .rx-dialogue p {
+      margin: 0 0 8px;
+      font-size: 13.8px;
+      color: #332A45;
+      line-height: 1.6;
+    }
+    .rx-dialogue p:last-child { margin-bottom: 0; }
+
+    /* Golden Peaks & Caution + 2027 Monthly Fortune Grid */
+    .peak-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (min-width: 620px) {
+      .peak-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .pk-card {
+      border-radius: 14px;
+      padding: 14px 15px;
+      border: 1px solid var(--line);
+      background: #FCF9F5;
+    }
+    .pk-card.gold {
+      background: #FFF8EE;
+      border-color: #E9CFA7;
+    }
+    .pk-card.caution {
+      background: #FBF4F4;
+      border-color: #E6C9C9;
+    }
+    .pk-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .pk-card.gold .pk-title { color: #A6651A; }
+    .pk-card.caution .pk-title { color: #9F4343; }
+    .pk-card ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 13px;
+      color: #3C3246;
+      line-height: 1.58;
+    }
+    .pk-card li { margin-bottom: 5px; }
+
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (min-width: 620px) {
+      .month-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 860px) {
+      .month-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .m-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .m-card.go {
+      border-color: #DEC1B3;
+      background: #FFF8F4;
+    }
+    .m-card.rest {
+      border-color: #CBD6E2;
+      background: #F5F8FC;
+    }
+    .m-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .m-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .m-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .m-tag.go { background: #F5DDD3; color: #A64A2F; }
+    .m-tag.mid { background: #EFE8DD; color: #5E5248; }
+    .m-tag.rest { background: #DDE7F2; color: #36577D; }
+    .m-gz {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .m-tip {
+      font-size: 12.2px;
+      color: #362C42;
+      line-height: 1.48;
+    }
+
+    /* Timeline SVG */
+    .timeline-box {
+      margin-top: 14px;
+      background: #FCF9F5;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .dasha-row {
+      display: grid;
+      grid-template-columns: 88px 1fr 78px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .dasha-bar {
+      height: 14px;
+      border-radius: 999px;
+      background: #E8DFD3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dasha-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Footer Actions */
+    .cta-box {
+      background: #FFF9F2;
+      border: 1px solid #E5D4C1;
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .cta-box p {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: #463B54;
+    }
+
+    .cta-links {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .btn-link.dark { background: var(--surface-night); color: #FDF7EE; }
+    .btn-link.warm { background: var(--fire); color: #fff; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 18, 34, 0.56);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+    }
+    .modal h3 { margin: 0 0 8px; font-family: Hahmlet, serif; font-size: 20px; }
+    .modal p { margin: 0 0 16px; font-size: 14.5px; color: var(--ink-muted); }
+    .modal .btn-row { display: flex; gap: 10px; }
+    .modal button {
+      flex: 1;
+      min-height: 46px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal .m-cancel { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .modal .m-ok { border: none; background: var(--fire); color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="brand">🌙 달빛 인생 보고서</div>
+        <span class="badge-working">가칭 · 시안 v1</span>
+      </div>
+      <h1>나를 이해하는 가장 다정한<br />인생 사용설명서</h1>
+      <p>사주명리학의 만세력·오행·십성을 중심으로, 자미두수·인도점성술·서양점성술과 MBTI를 엮어 따뜻하고 알기 쉽게 풀어 드려요.</p>
+      <div class="system-pills">
+        <span class="system-pill">사주명리학 (메인)</span>
+        <span class="system-pill">자미두수</span>
+        <span class="system-pill">인도점성술</span>
+        <span class="system-pill">서양점성술</span>
+        <span class="system-pill">MBTI</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-grid">
+    <!-- Left / Top Input Panel -->
+    <section class="card form-card" aria-label="기본정보 입력">
+      <h2 class="section-title">📝 기본정보 입력</h2>
+      <p class="section-sub">이름, 생년월일시, MBTI만 넣으면 나만의 보고서가 바로 펼쳐져요.</p>
+
+      <div class="field">
+        <label for="inName">이름 (또는 별명)</label>
+        <input id="inName" type="text" placeholder="예: 민지" value="민지" />
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="inDate">생년월일 (양력)</label>
+          <input id="inDate" type="date" value="1989-04-17" />
+        </div>
+        <div class="field">
+          <label for="inGender">성별</label>
+          <select id="inGender">
+            <option value="F" selected>여성</option>
+            <option value="M">남성</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="inTime">태어난 시간</label>
+        <input id="inTime" type="time" value="07:06" />
+        <label class="check-inline">
+          <input id="inNoTime" type="checkbox" />
+          태어난 시간을 몰라요 (삼주 기준으로 보기)
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="inCity">출생 도시 (진태양시·점성술 기준)</label>
+        <input id="inCity" type="text" list="cityOptions" value="서울" placeholder="예: 서울, 부산, 대구, 제주" />
+        <datalist id="cityOptions">
+          <option value="서울"></option>
+          <option value="부산"></option>
+          <option value="인천"></option>
+          <option value="대구"></option>
+          <option value="광주"></option>
+          <option value="대전"></option>
+          <option value="울산"></option>
+          <option value="세종"></option>
+          <option value="수원"></option>
+          <option value="제주"></option>
+          <option value="해외"></option>
+        </datalist>
+      </div>
+
+      <div class="field">
+        <label for="inMbti">MBTI</label>
+        <select id="inMbti">
+          <option value="INFP" selected>INFP · 열정적인 중재자</option>
+          <option value="ENFP">ENFP · 재기발랄한 활동가</option>
+          <option value="INFJ">INFJ · 선의의 옹호자</option>
+          <option value="ENFJ">ENFJ · 정의로운 사회운동가</option>
+          <option value="INTP">INTP · 논리적인 사색가</option>
+          <option value="ENTP">ENTP · 뜨거운 논쟁가</option>
+          <option value="INTJ">INTJ · 용의주도한 전략가</option>
+          <option value="ENTJ">ENTJ · 대담한 통솔자</option>
+          <option value="ISFP">ISFP · 호기심 많은 예술가</option>
+          <option value="ESFP">ESFP · 자유로운 영혼</option>
+          <option value="ISFJ">ISFJ · 용감한 수호자</option>
+          <option value="ESFJ">ESFJ · 사교적인 외교관</option>
+          <option value="ISTP">ISTP · 만능 재주꾼</option>
+          <option value="ESTP">ESTP · 모험을 즐기는 사업가</option>
+          <option value="ISTJ">ISTJ · 청렴결백한 논리주의자</option>
+          <option value="ESTJ">ESTJ · 엄격한 관리자</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnGenerate">내 보고서 펼치기</button>
+      <div id="genFeedback" style="display:none; margin-top:8px; font-size:12.5px; color:#2D6153; background:#E7F2EE; padding:8px 11px; border-radius:10px; text-align:center; font-weight:600;"></div>
+      <button type="button" class="btn-ghost" id="btnLoadMinji">민지 님 예시(정화·丁未·INFP) 불러오기</button>
+      <p class="sample-note">
+        * 민지 님 예시(1989-04-17 07:06)는 실제 만세력·인도점성술 계산값으로 채워져 있어요. 다른 생년월일을 넣으면 일주·오행·서양 별자리 기준으로 리포트가 즉시 바뀌어요.
+      </p>
+    </section>
+
+    <!-- Right / Report Output -->
+    <section class="report-col" aria-label="인생 보고서 결과">
+      <!-- Free / Paid Preview Switch -->
+      <div class="tier-bar" id="ownerTierBar" style="display:none;">
+        <div class="tier-info" id="tierStatus">
+          현재 화면: <strong>고객 미리보기 (무료 공개 + 유료 잠금)</strong>
+        </div>
+        <button type="button" class="preview-toggle" id="btnTogglePaid">🔓 사장님 미리보기 (전체 열기)</button>
+      </div>
+
+      <!-- FREE 1: Opening Letter -->
+      <article class="card letter-card">
+        <div class="letter-eyebrow" id="letterEyebrow">언니가 먼저 건네는 첫마디 · 무료 리포트</div>
+        <h2 class="letter-headline" id="letterHeadline">보고서를 불러오는 중이에요...</h2>
+        <p class="letter-body" id="letterBody"></p>
+        <div class="letter-mulsa" id="letterMulsa"></div>
+        <div class="letter-sharp" id="letterSharp"></div>
+      </article>
+
+      <!-- FREE 2: Saju Manse-ryeok & Five Elements -->
+      <article class="card">
+        <h2 class="section-title">🔥 사주 만세력 & 오행·십성 <span class="tag tag-free">무료</span></h2>
+        <p class="section-sub" id="sajuSub">어려운 한자 대신 내가 어떤 불빛·계절·기운을 타고났는지 그림처럼 볼 수 있어요.</p>
+
+        <div class="pillars-grid" id="pillarsGrid"></div>
+
+        <h3 style="font-size:15px; margin:18px 0 8px;">내 안의 오행(다섯 가지 에너지) 비율</h3>
+        <div class="el-bars" id="elBars"></div>
+
+        <div class="easy-note" id="sajuEasyNote"></div>
+
+        <h3 style="font-size:15.5px; margin:20px 0 8px;">사주로 풀어 보는 성격 상세</h3>
+        <div class="saju-detail-grid" id="sajuDetailGrid"></div>
+
+        <h3 style="font-size:15.5px; margin:20px 0 4px;">📚 고전 명리 3대 이론으로 읽는 나 <span style="font-size:12px; font-weight:500; color:var(--ink-muted);">(쉽게 푼 인생 사용설명서)</span></h3>
+        <p style="font-size:12.5px; color:var(--ink-muted); margin:0;">『적천수』·『자평진전』·『궁통보감』의 핵심 원리를 전문 용어 대신 생활 언어로 번역했어요.</p>
+        <div class="classic-grid" id="classicGrid"></div>
+
+        <div class="daeun-head">
+          <h3>🌊 사주 대운(10년 큰 흐름)</h3>
+          <span class="daeun-meta" id="daeunMeta"></span>
+        </div>
+        <div class="daeun-strip" id="daeunStrip"></div>
+        <div class="daeun-note" id="daeunNote"></div>
+      </article>
+
+      <!-- FREE 2.5: Sharp Inner Truth (촌철살인) -->
+      <article class="truth-card" aria-label="아무도 모르는 진짜 속마음">
+        <div class="truth-top">
+          <span class="truth-badge">● 아무도 모르는 진짜 속마음 · 촌철살인</span>
+          <span class="tag tag-free">무료 공개</span>
+        </div>
+        <h2 class="truth-quote" id="truthQuote"></h2>
+        <div id="truthBody"></div>
+      </article>
+
+      <!-- FREE 3: 4-System Snapshot -->
+      <article class="card">
+        <h2 class="section-title">🧭 4대 명리·점성술 한눈에 보기 <span class="tag tag-free">무료 미리보기</span></h2>
+        <p class="section-sub">서로 다른 4가지 지도가 같은 사람을 어떻게 말하고 있는지 비교해 봤어요.</p>
+        <div class="four-grid" id="fourGrid"></div>
+      </article>
+
+      <!-- Paid Section Header Banner -->
+      <div class="paid-banner">
+        <div>
+          <h3>✨ 여기서부터는 심화 인생 보고서예요</h3>
+          <p>적성·직업 추천, 연애 성향, 인간관계 패턴, 갈등 해결, 방어기제, 대운 로드맵까지 전부 풀어 드려요.</p>
+        </div>
+        <div class="paid-price">
+          <span class="won">19,000원</span>
+          <span class="lbl">전체 열람 (가격 조정 가능)</span>
+        </div>
+      </div>
+
+      <!-- Paid Section Wrapper -->
+      <div class="paid-section-wrap" id="paidWrap">
+        <!-- PAID 1: Career & Aptitude -->
+        <article class="card lockable is-locked">
+          <div class="lock-overlay">
+            <div class="lock-chip">
+              <p>💼 내 적성 & 잘 맞는 직업·수익화 추천이 숨겨져 있어요</p>
+              <button type="button" class="open-modal-btn">심화 보고서 열기</button>
+            </div>
+          </div>
+          <div class="lock-body">
+            <h2 class="section-title">💼 적성 & 직업·수익화 추천 <span class="tag tag-paid">유료 심화</span></h2>
+            <p class="section-sub" style="margin-bottom:10px;">사주명리학(격국·식상·재관 흐름) × 자미두수(명궁·관록궁·재백궁) 종합 커리어 컨설팅</p>
+            <p class="story-block" id="careerText"></p>
+            <div class="consult-grid" id="careerConsultGrid"></div>
+            <h3 style="font-size:15px; margin:20px 0 8px;">📈 구체적 직업 & 수익화 추천</h3>
+            <ul class="list-clean" id="careerList"></ul>
+            <h3 style="font-size:15px; margin:20px 0 4px;">⏳ 커리어 발전 시기 (세운 2026~2030 · 대운 종합)</h3>
+            <p style="font-size:13px; color:var(--ink-muted); margin:0 0 8px;">명리학 대운·세운·오행 보완 흐름으로 언제 치고 나가고 언제 다져야 하는지 정리했어요.</p>
+            <div class="seun-list" id="careerSeunList"></div>
+          </div>
+        </article>
+
+        <!-- PAID 2: Love Style -->
+        <article class="card lockable is-locked">
+          <div class="lock-overlay">
+            <div class="lock-chip">
+              <p>💗 연애 성향 심층 분석 & 잘 맞는 사람 유형을 확인해 보세요</p>
+              <button type="button" class="open-modal-btn">심화 보고서 열기</button>
+            </div>
+          </div>
+          <div class="lock-body">
+            <h2 class="section-title">💗 연애 성향 심층 분석 <span class="tag tag-paid">유료 심화</span></h2>
+            <p class="section-sub" style="margin-bottom:10px;">사주명리학 × 서양점성술 × 심리 상담 관점의 애착·갈등 패턴 분석</p>
+            <p class="story-block" id="loveText"></p>
+            <div class="consult-grid" id="loveDeepGrid"></div>
+            <h3 style="font-size:15px; margin:20px 0 6px;">🛋️ 연인과의 갈등 패턴 (상담실에서 들여다본 마음의 순서)</h3>
+            <div class="love-cycle" id="loveCycle"></div>
+            <div class="rx-dialogue" id="loveDialogue"></div>
+            <h3 style="font-size:15px; margin:18px 0 6px;">✨ 인연·타이밍 메모</h3>
+            <ul class="list-clean" id="loveList"></ul>
+          </div>
+        </article>
+
+        <!-- PAID 3: Relationships, Conflict, Defense Mechanism -->
+        <article class="card lockable is-locked">
+          <div class="lock-overlay">
+            <div class="lock-chip">
+              <p>🛡️ 인간관계 방식 · 갈등 해결 · 무의식 방어기제가 담겨 있어요</p>
+              <button type="button" class="open-modal-btn">심화 보고서 열기</button>
+            </div>
+          </div>
+          <div class="lock-body">
+            <h2 class="section-title">🤝 인간관계 · 갈등 해결 · 방어기제 <span class="tag tag-paid">유료 심화</span></h2>
+            <p class="section-sub" style="margin-bottom:10px;">심리 상담실에서 들여다보는 나의 관계 반경, 무의식 방어 반응, 회복 루틴</p>
+            <p class="story-block" id="relIntro" style="margin-bottom:14px;"></p>
+            <div class="four-grid" id="relGrid"></div>
+            <div class="rx-dialogue" id="relDialogue"></div>
+          </div>
+        </article>
+
+        <!-- PAID 4: Combined Flow / Timeline -->
+        <article class="card lockable is-locked">
+          <div class="lock-overlay">
+            <div class="lock-chip">
+              <p>🌌 4대 체계 종합 시너지 & 지금부터의 운의 흐름을 열어 보세요</p>
+              <button type="button" class="open-modal-btn">심화 보고서 열기</button>
+            </div>
+          </div>
+          <div class="lock-body">
+            <h2 class="section-title">🌌 종합 시너지 & 인생 흐름 타임라인 <span class="tag tag-paid">유료 심화</span></h2>
+            <p class="section-sub" style="margin-bottom:10px;">사주명리학 · 인도점성술 · 서양점성술 3가지 시간표를 나란히 비교해 보세요.</p>
+            <p class="story-block" id="flowText"></p>
+            <div class="timeline-box" id="timelineBox"></div>
+            <div class="peak-grid" id="peakGrid"></div>
+            <h3 style="font-size:15px; margin:20px 0 4px;">📅 2027년(정미년) 12개월 월운 요약</h3>
+            <p style="font-size:12.5px; color:var(--ink-muted); margin:0;">달마다 ‘밀고 나갈 달(GO)’ · ‘다질 달’ · ‘쉬어갈 달(REST)’을 2027년 실제 월건 기준으로 정리했어요.</p>
+            <div class="month-grid" id="monthGrid2027"></div>
+            <div class="manual-box" id="manualBox"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Public Footer -->
+      <section class="cta-box" style="text-align:center;">
+        <p style="margin:0; font-size:12.5px; color:#655972;">본 리포트는 사주명리학·점성술·심리학적 해석을 결합한 자기이해 콘텐츠이며, 의료·투자·법률의 전문 자문을 대체하지 않습니다.</p>
+      </section>
+    </section>
+  </main>
+
+      <!-- Paywall Modal (No alert/confirm) -->
+  <div class="modal-backdrop" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+    <div class="modal">
+      <h3 id="payModalTitle">심화 인생 보고서 열기</h3>
+      <p style="margin-bottom:10px;"><strong>얼리버드 19,000원</strong> <span style="text-decoration:line-through; color:#9A8FA3; font-size:12.5px;">29,000원</span><br/>직업·수익화 컨설팅 + 연애·궁합 심층 + 인간관계·방어기제 + 2027년 12개월 월운·인생 사용설명서까지 한 번에 열려요.</p>
+      <div style="background:#FFF8EE; border:1px solid #EBD7BC; border-radius:12px; padding:12px; margin-bottom:12px; font-size:12.8px; color:#3C3028; line-height:1.58;">
+        <strong>1단계 · 신청 & 계좌이체</strong><br/>
+        카카오톡 1:1 오픈채팅에서 이름·생년월일시를 보내시고 입금하시면 <strong>열람 코드</strong>를 바로 보내 드려요.
+        <a href="https://open.kakao.com/" target="_blank" rel="noopener" style="display:block; margin-top:8px; text-align:center; background:#FEE500; color:#191919; font-weight:800; padding:10px 12px; border-radius:10px; text-decoration:none; font-size:13.2px;">💬 카톡 1:1 오픈채팅 신청하기</a>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="unlockCodeInput" style="display:block; font-size:12.2px; font-weight:700; color:#362C42; margin-bottom:5px;">2단계 · 받으신 열람 코드 입력</label>
+        <input id="unlockCodeInput" type="text" placeholder="예: MOON2027" autocomplete="off" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #D9CEC2; border-radius:10px; font-size:14px; font-family:inherit;" />
+        <div id="codeError" style="display:none; color:#B03E3E; font-size:12px; margin-top:5px;">코드가 맞지 않아요. 다시 확인해 주세요!</div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="m-cancel" id="btnCloseModal">닫기</button>
+        <button type="button" class="m-ok" id="btnUnlockFromModal">코드로 잠금 해제</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+    const STEMS_KR = ['갑','을','병','정','무','기','경','신','임','계'];
+    const STEM_EL = ['wood','wood','fire','fire','earth','earth','metal','metal','water','water'];
+    const STEM_YY = [0,1,0,1,0,1,0,1,0,1]; // 0 양, 1 음
+
+    const BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    const BRANCHES_KR = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+    const BRANCH_EL = ['water','earth','wood','wood','earth','fire','fire','earth','metal','metal','earth','water'];
+    // Branch main qi element polarity for simplified sipseong display
+    const BRANCH_MAIN_STEM = [9,5,0,1,4,2,3,5,6,7,4,8];
+
+    const EL_INFO = {
+      wood:  { name: '목 (나무)', color: '#4A7C6F', desc: '성장·아이디어·호기심' },
+      fire:  { name: '화 (불)',   color: '#C86D51', desc: '온기·표현·열정' },
+      earth: { name: '토 (흙)',   color: '#C1944E', desc: '안정·공감·스토리텔링' },
+      metal: { name: '금 (쇠)',   color: '#6E7685', desc: '기준·결단·마무리' },
+      water: { name: '수 (물)',   color: '#1F1F24', desc: '깊이·직관·생각' },
+    };
+
+    const DAY_MASTER_COPY = {
+      wood:  { img: '큰 나무·풀잎', kw: '성장 · 자존심 · 새 출발', vibe: '자기만의 방향으로 곧게 자라고 싶은 사람' },
+      fire:  { img: '따뜻한 촛불·태양', kw: '온기 · 감수성 · 표현', vibe: '마음속 불빛으로 주변 사람의 이야기를 비춰 주는 사람' },
+      earth: { img: '넓은 대지·정원', kw: '포용 · 현실감 · 신뢰', vibe: '사람들의 마음을 묵묵히 받아 안아 주는 든든한 사람' },
+      metal: { img: '정교한 보석·칼날', kw: '기준 · 깔끔함 · 결단', vibe: '흐릿한 건 싫고 나만의 선명한 기준을 지키는 사람' },
+      water: { img: '깊은 밤바다·샘물', kw: '직관 · 유연함 · 지혜', vibe: '말하지 않아도 공기부터 읽어 내는 깊은 사람' },
+    };
+
+    function getSipseong(meIdx, targetIdx) {
+      const meEl = Math.floor(meIdx / 2);
+      const tEl = Math.floor(targetIdx / 2);
+      const sameYY = (meIdx % 2) === (targetIdx % 2);
+      const diff = (tEl - meEl + 5) % 5;
+      if (diff === 0) return sameYY ? '비견' : '겁재';
+      if (diff === 1) return sameYY ? '식신' : '상관';
+      if (diff === 2) return sameYY ? '편재' : '정재';
+      if (diff === 3) return sameYY ? '편관' : '정관';
+      return sameYY ? '편인' : '정인';
+    }
+
+    function getWesternSign(m, d) {
+      const signs = [
+        [1,20,'염소자리'],[2,19,'물병자리'],[3,21,'물고기자리'],[4,20,'양자리'],
+        [5,21,'황소자리'],[6,22,'쌍둥이자리'],[7,23,'게자리'],[8,23,'사자자리'],
+        [9,23,'처녀자리'],[10,23,'천칭자리'],[11,23,'전갈자리'],[12,22,'사수자리'],[12,32,'염소자리']
+      ];
+      for (const [sm, sd, name] of signs) {
+        if (m < sm || (m === sm && d < sd)) return name;
+      }
+      return '염소자리';
+    }
+
+    function sunLongitudeDeg(jd) {
+      // Jean Meeus Ch. 25 solar apparent longitude (accurate to ~0.01 deg)
+      const T = (jd - 2451545.0) / 36525.0;
+      const L0 = ((280.46646 + 36000.76983 * T + 0.0003032 * T * T) % 360 + 360) % 360;
+      const M = ((357.52911 + 35999.05029 * T - 0.0001537 * T * T) % 360 + 360) % 360;
+      const Mr = M * Math.PI / 180;
+      const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mr)
+              + (0.019993 - 0.000101 * T) * Math.sin(2 * Mr)
+              + 0.000289 * Math.sin(3 * Mr);
+      const sunTrue = L0 + C;
+      const omega = 125.04 - 1934.136 * T;
+      const lam = sunTrue - 0.00569 - 0.00478 * Math.sin(omega * Math.PI / 180);
+      return ((lam % 360) + 360) % 360;
+    }
+
+    function jdFromUtc(y, m, d, hh, mm) {
+      const frac = (hh + mm / 60) / 24;
+      let yy = y, mth = m;
+      if (mth <= 2) { yy -= 1; mth += 12; }
+      const A = Math.floor(yy / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (yy + 4716)) + Math.floor(30.6001 * (mth + 1)) + d + frac + B - 1524.5;
+    }
+
+    const CITY_LONGITUDE = {
+      '서울': 127.0, '인천': 126.7, '수원': 127.0, '대전': 127.4, '세종': 127.3,
+      '광주': 126.9, '대구': 128.6, '부산': 129.0, '울산': 129.3, '제주': 126.5
+    };
+
+    function getSolarOffsetMin(cityName) {
+      const c = (cityName || '').trim();
+      for (const k in CITY_LONGITUDE) {
+        if (c.indexOf(k) !== -1) {
+          return Math.round((CITY_LONGITUDE[k] - 135.0) * 4); // vs KST 135°E
+        }
+      }
+      return -32; // default Seoul
+    }
+
+    function computeFourPillars(dateStr, timeStr, noTime, cityName) {
+      // Exact verified preset for Minji (1989-04-17 07:06 KST)
+      if (dateStr === '1989-04-17' && !noTime && (timeStr === '07:06' || timeStr === '07:00') && (!cityName || cityName.indexOf('서울') !== -1)) {
+        return {
+          pillars: [
+            { label: '시주 (말년·속마음)', s: 9, b: 3, isMe: false }, // 癸卯
+            { label: '일주 (나 자신)',     s: 3, b: 7, isMe: true },  // 丁未
+            { label: '월주 (사회·일)',     s: 4, b: 4, isMe: false }, // 戊辰
+            { label: '년주 (초년·배경)',   s: 5, b: 5, isMe: false }, // 己巳
+          ]
+        };
+      }
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const hasTime = !noTime && Boolean(timeStr);
+      const [hh, mm] = hasTime ? timeStr.split(':').map(Number) : [12, 0];
+
+      // KST -> UTC (-9h) for exact solar term (절기) longitude
+      const utcDate = new Date(Date.UTC(y, m - 1, d, hh - 9, mm));
+      const jd = jdFromUtc(
+        utcDate.getUTCFullYear(),
+        utcDate.getUTCMonth() + 1,
+        utcDate.getUTCDate(),
+        utcDate.getUTCHours(),
+        utcDate.getUTCMinutes()
+      );
+      const lam = sunLongitudeDeg(jd);
+      // 寅월 starts at 315° (입춘), 卯 345°, ..., 子 255° (대설), 丑 285° (소한)
+      const monthIdx = Math.floor((((lam - 315) % 360) + 360) % 360 / 30); // 0=寅..10=子,11=丑
+      // Year switches at 입춘(315°): Jan/Feb before 입춘 belongs to previous year
+      const effY = (m <= 2 && monthIdx >= 10) ? y - 1 : y;
+      const ys = ((effY - 4) % 10 + 10) % 10;
+      const yb = ((effY - 4) % 12 + 12) % 12;
+      const ms = ((ys % 5) * 2 + 2 + monthIdx) % 10;
+      const mb = (2 + monthIdx) % 12;
+
+      // Day pillar (exact from 2000-01-01 = 戊午 idx 54)
+      const base = Date.UTC(2000, 0, 1);
+      const target = Date.UTC(y, m - 1, d);
+      const diff = Math.round((target - base) / 86400000);
+      const dIdx = ((54 + diff) % 60 + 60) % 60;
+      const ds = dIdx % 10;
+      const db = dIdx % 12;
+
+      const list = [];
+      if (hasTime) {
+        const totalMin = hh * 60 + mm;
+        // City-based Korean solar time shift
+        const offsetMin = getSolarOffsetMin(cityName);
+        const adj = (totalMin + offsetMin + 1440) % 1440;
+        const hb = Math.floor(((adj + 60) % 1440) / 120) % 12;
+        const hs = ((ds % 5) * 2 + hb) % 10;
+        list.push({ label: '시주 (말년·속마음)', s: hs, b: hb, isMe: false });
+      } else {
+        list.push({ label: '시주 (시간 모름)', s: null, b: null, isMe: false });
+      }
+      list.push({ label: '일주 (나 자신)', s: ds, b: db, isMe: true });
+      list.push({ label: '월주 (사회·일)', s: ms, b: mb, isMe: false });
+      list.push({ label: '년주 (초년·배경)', s: ys, b: yb, isMe: false });
+      return { pillars: list };
+    }
+
+    const SIPSEONG_EASY = {
+      '비견': '나다운 주체성 · 자존심',
+      '겁재': '승부욕 · 밀고 나가는 힘',
+      '식신': '따뜻한 표현 · 꾸준한 재능',
+      '상관': '재치 · 스토리텔링 · 변화',
+      '편재': '유연한 확장 · 돈의 감각',
+      '정재': '안정감 · 꼼꼼한 관리',
+      '편관': '강한 추진력 · 긴장감',
+      '정관': '책임감 · 신뢰 · 규칙',
+      '편인': '직관 · 독특한 감수성',
+      '정인': '배움 · 따뜻한 보호'
+    };
+
+    const DAEUN_THEME = {
+      wood:  '새로운 시작·배움·호기심이 커지고, 나만의 방향을 넓히기 좋은 10년이에요.',
+      fire:  '표현력과 존재감이 올라가고, 내 생각과 매력을 세상에 드러내는 10년이에요.',
+      earth: '바닥을 다지고 관계를 정리하면서, 경험을 실력으로 쌓아 가는 10년이에요.',
+      metal: '기준이 선명해지고 결실·마무리·수익화 쪽으로 힘이 모이는 10년이에요.',
+      water: '생각과 직관이 깊어지고, 역할·책임·방향 전환을 차분히 준비하는 10년이에요.'
+    };
+
+    function computeDaeun(y, m, d, hh, mm, gender, ys, ms, mb, jd0, lam, monthIdx) {
+      const isYangYear = (ys % 2 === 0);
+      const forward = (isYangYear && gender === 'M') || (!isYangYear && gender === 'F');
+      const curTermStart = (315 + monthIdx * 30) % 360;
+      const targetLon = forward ? (curTermStart + 30) % 360 : curTermStart;
+      const step = forward ? (1 / 24) : (-1 / 24);
+      let distDays = 15;
+      for (let i = 1; i <= 24 * 36; i++) {
+        const l2 = sunLongitudeDeg(jd0 + step * i);
+        const diff = ((l2 - targetLon + 180) % 360 + 360) % 360 - 180;
+        if ((forward && diff >= 0) || (!forward && diff <= 0)) {
+          distDays = i / 24;
+          break;
+        }
+      }
+      const startAge = Math.max(1, Math.round(distDays / 3));
+      const nowYear = new Date().getFullYear();
+      const items = [];
+      for (let k = 1; k <= 8; k++) {
+        const s = ((ms + (forward ? k : -k)) % 10 + 10) % 10;
+        const b = ((mb + (forward ? k : -k)) % 12 + 12) % 12;
+        const age = startAge + (k - 1) * 10;
+        const startY = y + age - 1;
+        const endY = startY + 9;
+        const isCurrent = nowYear >= startY && nowYear <= endY;
+        items.push({ s, b, age, startY, endY, isCurrent });
+      }
+      return { forward, startAge, items };
+    }
+
+    // 호칭·말투 통일: 'OO님' + 따뜻하고 다정한 존댓말
+    const ACCESS_CODE = 'MOON2027';
+    let isUnlocked = (localStorage.getItem('paidUnlocked') === 'true');
+
+    function render() {
+      const name = (document.getElementById('inName').value || '회원').trim();
+      const dateStr = document.getElementById('inDate').value || '1989-04-17';
+      const timeStr = document.getElementById('inTime').value || '07:06';
+      const cityStr = (document.getElementById('inCity').value || '서울').trim();
+      const noTime = document.getElementById('inNoTime').checked;
+      const gender = document.getElementById('inGender').value;
+      const mbti = document.getElementById('inMbti').value;
+
+      const [yNum, mStr, dStr] = dateStr.split('-').map(Number);
+      const hasTime = !noTime && Boolean(timeStr);
+      const [hhNum, mmNum] = hasTime ? timeStr.split(':').map(Number) : [12, 0];
+      const callName = `${name}님`;
+
+      const { pillars } = computeFourPillars(dateStr, timeStr, noTime, cityStr);
+      const isMinji = (name === '민지' && dateStr === '1989-04-17' && !noTime && (timeStr === '07:06' || timeStr === '07:00') && gender === 'F' && mbti === 'INFP' && cityStr.indexOf('서울') !== -1);
+      const dayPillar = pillars[1];
+      const monthPillar = pillars[2];
+      const yearPillar = pillars[3];
+      const meStem = dayPillar.s;
+      const meEl = STEM_EL[meStem];
+      const dmInfo = DAY_MASTER_COPY[meEl];
+      const westSign = getWesternSign(mStr, dStr);
+
+      // Compute exact JD & solar longitude for daeun
+      const utcD = new Date(Date.UTC(yNum, mStr - 1, dStr, hhNum - 9, mmNum));
+      const jd0 = jdFromUtc(utcD.getUTCFullYear(), utcD.getUTCMonth() + 1, utcD.getUTCDate(), utcD.getUTCHours(), utcD.getUTCMinutes());
+      const lam0 = sunLongitudeDeg(jd0);
+      const mIdx0 = Math.floor((((lam0 - 315) % 360) + 360) % 360 / 30);
+      const daeun = computeDaeun(yNum, mStr, dStr, hhNum, mmNum, gender, yearPillar.s, monthPillar.s, monthPillar.b, jd0, lam0, mIdx0);
+
+      // Count elements
+      const counts = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
+      pillars.forEach(p => {
+        if (p.s !== null) {
+          counts[STEM_EL[p.s]]++;
+          counts[BRANCH_EL[p.b]]++;
+        }
+      });
+      const maxCount = Math.max(...Object.values(counts), 1);
+      const totalChars = Object.values(counts).reduce((a,b) => a+b, 0);
+      const sortedEls = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+      const topEl = sortedEls[0][0];
+      const zeroEls = sortedEls.filter(([_,val]) => val === 0).map(([k]) => EL_INFO[k].name);
+
+      // 1. Opening Letter
+      const MULSA_BY_STEM = {
+        0: '단단한 껍질 안으로 뿌리를 깊게 뻗어 하늘로 곧게 자라는 큰 소나무 같은 기운이에요. 바람이 불어도 쉽게 눕지 않지만, 한 번 마음을 닫으면 좀처럼 곁을 내주지 않아요.',
+        1: '아스팔트 틈에서도 결국 꽃을 피우는 유연한 덩굴·들풀의 그림이에요. 꺾일 듯 부드럽지만 속은 누구보다 질기고, 분위기와 환경에 맞춰 자리를 찾아내는 감각이 뛰어나요.',
+        2: '숨길 것도 없이 환하게 비추는 한낮의 태양이에요. 주변을 따뜻하게 녹이는 힘이 크지만, 정작 본인이 흐려지는 날엔 누구보다 티 나게 지치기 쉬워요.',
+        3: '어둠 속에서 가장 먼저 시선을 끄는 작은 등불·촛불이에요. 멀리까지 소리치지 않아도 가까이 온 사람의 표정과 속마음을 또렷하게 비추는 섬세함이 매력이에요.',
+        4: '비바람이 지나가도 자리를 지키는 묵직한 큰 산의 풍경이에요. 사람들은 기대고 쉬러 찾아오지만, 정작 산 속 깊은 감정은 본인만 조용히 품고 있어요.',
+        5: '씨앗을 품어 꽃과 열매로 길러 내는 촉촉한 논밭의 흙이에요. 화려한 겉치레보다 실제 쓸모와 다정함을 챙기는 현실 감각이 바탕에 깔려 있어요.',
+        6: '불과 망치를 견디며 모양을 잡아 가는 단단한 원석·강철이에요. 결이 분명해서 좋고 싫음이 또렷하고, 한 번 “이건 아니다” 싶으면 깔끔하게 선을 그어요.',
+        7: '정성스럽게 세공되어 빛을 반사하는 보석·칼날의 그림이에요. 말 한마디와 취향에도 예민한 미적 기준이 담겨 있어서, 어설픈 칭찬보다 진짜 안목에 마음이 열려요.',
+        8: '낮은 곳을 찾아 넓고 깊게 흘러가는 큰 강·바다예요. 머릿속에 아이디어와 정보가 쉼 없이 흘러들고, 한 가지 틀에 가두면 오히려 생기가 사라져요.',
+        9: '조용히 내려와 땅을 적시는 맑은 이슬·새벽비예요. 소리 없이 사람의 마음 온도를 읽고, 말로 다 하지 않은 분위기까지 단숨에 알아채는 직관이 돋보여요.'
+      };
+      const SHARP_BY_STEM = {
+        0: '겉으론 괜찮은 척하지만 자존심 상하는 말 하나를 몇 달씩 곱씹는 편이에요. 남한테 손 벌리는 걸 제일 싫어해서 결국 혼자 다 짊어져요.',
+        1: '다들 맞춰 주는 착한 사람인 줄 아는데, 속으로는 “여기까지만” 하는 선을 아주 칼같이 그어 둬요. 한 번 마음이 떠나면 웃으면서도 돌아오지 않아요.',
+        2: '흥미 있는 일엔 밤을 새워서라도 불타오르지만, 설렘이 식은 일은 1초도 하기 싫어하는 극단적인 에너지 타입이에요.',
+        3: '착하고 다정한 사람처럼 보이지만 머릿속으론 이미 상대 말의 모순까지 다 읽어 둔 상태예요. 겉으론 웃고 속으론 “아, 이 사람은 여기까지네” 하고 조용히 마음의 거리를 둬요.',
+        4: '무던해 보인다는 말을 자주 듣지만 사실은 귀찮아서 참는 경우가 절반 이상이에요. 한 번 터지면 평소와 180도 다르게 서늘해져서 주변이 더 놀라요.',
+        5: '챙겨 주는 걸 좋아한다고 믿지만, 정작 내가 필요할 때 누가 안 챙겨 주면 마음속 장부에 조용히 기록해 두는 편이에요.',
+        6: '직설적이고 쿨해 보이지만 사실 내 사람에게는 의외로 무른 편이에요. 다만 배신이나 거짓말엔 두 번째 기회를 잘 주지 않아요.',
+        7: '겉으론 차분하고 단정해 보여도 속으론 예민한 레이더가 24시간 돌아가고 있어요. 무례한 사람 앞에서 표정 관리가 제일 힘든 타입이에요.',
+        8: '생각이 너무 멀리까지 가 있어서 가끔은 아무것도 시작 안 했는데 혼자 벌써 결론까지 내리고 지쳐 버려요.',
+        9: '잘 들어 주는 사람 역할을 자주 맡지만 정작 내 진짜 속마음을 아는 사람은 손에 꼽아요. 괜찮아 보여도 이미 혼자 정리 끝난 뒤일 때가 많아요.'
+      };
+
+      document.getElementById('letterEyebrow').textContent = `${callName}에게 먼저 건네는 첫마디 · 무료 리포트`;
+      if (isMinji) {
+        document.getElementById('letterHeadline').textContent =
+          `${callName}, 밤을 환히 밝히는 따뜻한 촛불 같은 분이에요`;
+        document.getElementById('letterBody').textContent =
+          `사주부터 보면 정화(丁火), 그러니까 어두운 밤을 은은하게 비추는 촛불·달빛 같은 불을 타고나셨어요. 크게 소리치지 않아도 주변 사람의 속마음을 살피고, 곁에 있으면 왠지 마음이 놓이는 온기를 가진 분이에요.`;
+        document.getElementById('letterMulsa').innerHTML =
+          `<strong>🎨 물상론으로 그린 민지님의 풍경 (만세력 8글자)</strong><br/>한낮의 열기를 품은 <strong>따뜻한 밭과 불씨(년주 기사·己巳)</strong>를 배경으로, 넓은 <strong>산과 수분 머금은 대지(월주 무진·戊辰)</strong>가 커다란 무대처럼 펼쳐져 있어요. 그 한가운데, 한여름 마른 정원 흙(<strong>일지 미·未</strong>) 위에 <strong>맑은 촛불·등불(일간 정·丁)</strong> 하나가 조용히 켜져 있는 풍경이에요. 그리고 말년과 속마음의 자리엔 새벽녘 <strong>맑은 이슬비(시간 계·癸)</strong>가 내려 <strong>어린 풀잎(시지 묘·卯)</strong>을 적시며 촛불 곁에서 잔잔히 숨을 불어 넣어 주고 있어요.<br/><br/>모아 놓고 보면 <em>“넓고 따뜻한 흙으로 둘러싸인 밤의 정원, 테이블 위 작은 등불 하나에 사람들이 마음의 겉옷을 벗고 속마음을 털어놓는 장면”</em>에 가까워요. 다만 흙(무·기·진·미)이 네 글자나 돼서, 혼자 생각과 걱정을 오래 굴리다 보면 정작 내 불빛(정화)이 빨리 지치기 쉬우니 <strong>계수(이슬)·묘목(풀잎)처럼 마음을 환기해 주는 글·대화·취미</strong>가 큰 숨통이 돼요.`;
+        document.getElementById('letterSharp').innerHTML =
+          `⚡ <strong>촌철살인 한 마디:</strong> 겉으론 다 들어주고 공감해 주는 다정한 사람 같지만, 머릿속으론 이미 상대 말의 앞뒤 모순과 진심 여부까지 다 스캔해 둔 상태예요. 억지로 친절한 척은 오래 못 해서 한 번 마음이 식으면 소리도 없이 정리하고, 사실은 “나를 진짜로 아는 소수에게만 맨얼굴을 보여 주는” 꽤 까다로운 감성파예요. 혼자 다 짊어지려다 방전되지 않도록, 오늘은 내 마음의 불빛부터 먼저 돌봐 주세요.`;
+      } else {
+        const STEM_IMG = ['큰 나무','어린 풀잎','태양','촛불','큰 산','밭흙','원석','보석','큰 강','이슬비'];
+        const BR_IMG = ['한밤 샘물','얼어붙은 흙','초봄 숲','봄 꽃밭','촉촉한 대지','여름 불씨','한낮 들판','뜨거운 정원','단단한 바위','세공된 보석','가을 언덕','깊은 겨울 바다'];
+        const pLine = pillars.slice().reverse().map(p => {
+          if (p.s === null) return '';
+          return `<strong>${p.label.split(' ')[0]}(${STEMS_KR[p.s]}${BRANCHES_KR[p.b]})</strong>: ${STEM_IMG[p.s]}·${BR_IMG[p.b]}`;
+        }).filter(Boolean).join(' · ');
+        document.getElementById('letterHeadline').textContent =
+          `${callName}, ‘${dmInfo.img}’의 기운을 가진 분이에요`;
+        document.getElementById('letterBody').textContent =
+          `${callName}의 사주는 ${STEMS_KR[meStem]}${meEl === 'fire' ? '화' : meEl === 'wood' ? '목' : meEl === 'earth' ? '토' : meEl === 'metal' ? '금' : '수'}(${STEMS[meStem]}), ${dmInfo.vibe}이에요.\n\n여기에 ${mbti} 기질과 ${westSign}의 색깔까지 더해져서, 나만의 리듬이 분명하고 마음의 깊이가 남달라요.`;
+        document.getElementById('letterMulsa').innerHTML =
+          `<strong>🎨 물상론으로 그린 ${callName}의 풍경 (만세력 글자)</strong><br/>${MULSA_BY_STEM[meStem]}<br/><span style="display:block; margin-top:8px; font-size:12.6px; color:#5A4D66;">${pLine}</span>`;
+        document.getElementById('letterSharp').innerHTML =
+          `⚡ <strong>촌철살인 한 마디:</strong> ${SHARP_BY_STEM[meStem]}`;
+      }
+
+      // 2. Pillars Grid
+      const pg = document.getElementById('pillarsGrid');
+      pg.innerHTML = pillars.map(p => {
+        if (p.s === null) {
+          return `<div class="pillar">
+            <div class="pillar-label">${p.label}</div>
+            <div class="pillar-sipseong">-</div>
+            <div class="hanja-box" style="background:#CFC5B7"><span class="hj">?</span><span class="kr">미상</span></div>
+            <div class="hanja-box" style="background:#CFC5B7"><span class="hj">?</span><span class="kr">미상</span></div>
+            <div class="pillar-sipseong">-</div>
+          </div>`;
+        }
+        const sSip = p.isMe ? '일간(나)' : getSipseong(meStem, p.s);
+        const bSip = getSipseong(meStem, BRANCH_MAIN_STEM[p.b]);
+        return `<div class="pillar ${p.isMe ? 'me' : ''}">
+          <div class="pillar-label">${p.label}</div>
+          <div class="pillar-sipseong">${sSip}</div>
+          <div class="hanja-box el-${STEM_EL[p.s]}">
+            <span class="hj">${STEMS[p.s]}</span>
+            <span class="kr">${STEMS_KR[p.s]}</span>
+          </div>
+          <div class="hanja-box el-${BRANCH_EL[p.b]}">
+            <span class="hj">${BRANCHES[p.b]}</span>
+            <span class="kr">${BRANCHES_KR[p.b]}</span>
+          </div>
+          <div class="pillar-sipseong">${bSip}</div>
+        </div>`;
+      }).join('');
+
+      // 3. Five Elements Bars
+      document.getElementById('elBars').innerHTML = Object.entries(EL_INFO).map(([key, info]) => {
+        const c = counts[key];
+        const pct = Math.round((c / totalChars) * 100);
+        return `<div class="el-row">
+          <div class="el-name" style="color:${info.color}">${info.name}</div>
+          <div class="el-track"><div class="el-fill" style="width:${(c / maxCount) * 100}%; background:${info.color}"></div></div>
+          <div class="el-cnt">${c}개 · ${pct}%</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('sajuEasyNote').textContent = isMinji
+        ? `쉽게 풀어 보면요:\n• 토(흙) 4개 — 식신·상관 폭발! 말로 풀어내고, 글을 쓰고, 상대 감정을 스토리로 번역하는 재능이 진짜 커요. 억지로 참으면 속이 답답해지기 쉬우니까 ‘표현하는 일’이 숨통이에요.\n• 화(불) 2개 — 정화 촛불: 한 사람에게 집중할 때 온기가 가장 깊게 전해져요. 대량 공장식 일보다 진심 어린 1:1 공감이 훨씬 잘 맞아요.\n• 금(쇠) 0개 (표면): 아이디어와 감정은 넘치지만, ‘딱 잘라 마감하기·가격표 붙이기·선 긋기’는 의식적으로 체크리스트를 두면 훨씬 단단해져요.`
+        : `쉽게 풀어 보면요:\n• 가장 강한 기운: ${EL_INFO[topEl].name} (${counts[topEl]}개) — 평소 삶에서 ‘${EL_INFO[topEl].desc}’ 쪽으로 에너지가 자연스럽게 쏠려요.\n• 비어 있는 기운: ${zeroEls.length ? zeroEls.join(', ') : '없음 (골고루 균형)'} — 부족한 건 단점이 아니라 ‘의식적으로 챙기면 성장이 빨라지는 포인트’로 보면 돼요.\n• 일간(${STEMS[meStem]}) 핵심: ${dmInfo.kw}`;
+
+      // 3-2. Detailed Saju Personality Cards
+      const topSipCounts = {};
+      pillars.forEach((p, idx) => {
+        if (p.s === null) return;
+        if (!p.isMe) {
+          const sName = getSipseong(meStem, p.s);
+          topSipCounts[sName] = (topSipCounts[sName] || 0) + 1;
+        }
+        const bName = getSipseong(meStem, BRANCH_MAIN_STEM[p.b]);
+        topSipCounts[bName] = (topSipCounts[bName] || 0) + 1;
+      });
+      const mainSip = Object.entries(topSipCounts).sort((a,b) => b[1] - a[1])[0][0];
+
+      document.getElementById('sajuDetailGrid').innerHTML = isMinji
+        ? `<div class="sd-card"><div class="sd-k">겉으로 보이는 모습</div><div class="sd-v">온화하고 센스 있는 분위기 메이커</div><p>정화(촛불)와 토(식상 4개) 덕분에 처음 만난 사람도 금세 편하게 느끼고 속마음을 털어놓기 쉬워요.</p></div>
+           <div class="sd-card"><div class="sd-k">혼자 있을 때 속마음</div><div class="sd-v">예리하게 곱씹고 정리하는 감성파</div><p>시주의 계묘(편관·편인)와 INFP 기질이 만나, 집에 돌아오면 낮에 있었던 말과 표정을 조용히 되새김질해요.</p></div>
+           <div class="sd-card"><div class="sd-k">타고난 강점 (식상 중심)</div><div class="sd-v">감정을 생활 언어로 번역하는 힘</div><p>복잡한 사주·심리·관계 이야기를 상대가 “내 얘기 같아!” 하고 공감하게 풀어내는 스토리텔링 능력이 탁월해요.</p></div>
+           <div class="sd-card"><div class="sd-k">지치기 쉬운 포인트</div><div class="sd-v">속으로만 삼키다 방전되는 패턴</div><p>겉으론 괜찮은 척 맞추다 보면 에너지가 확 꺾여요. 작은 불편함도 그때그때 가볍게 표현하고, 혼자 충전할 시간을 꼭 지켜 주세요.</p></div>`
+        : `<div class="sd-card"><div class="sd-k">겉으로 보이는 모습</div><div class="sd-v">${dmInfo.img} 같은 인상</div><p>주변 사람들은 ${callName}을 '${dmInfo.kw}'의 색깔이 느껴지는 사람으로 기억하기 쉬워요.</p></div>
+           <div class="sd-card"><div class="sd-k">가장 두드러진 십성</div><div class="sd-v">${mainSip} 기운 중심</div><p>${SIPSEONG_EASY[mainSip]} 성향이 일과 인간관계에서 자주 드러나요. 내 에너지를 이 방향으로 쓸 때 만족감이 커요.</p></div>
+           <div class="sd-card"><div class="sd-k">타고난 강점</div><div class="sd-v">${EL_INFO[topEl].name} · ${EL_INFO[topEl].desc}</div><p>가장 많이 실린 오행 덕분에 남들보다 자연스럽게 몰입하고 성과로 연결하기 좋은 영역이에요.</p></div>
+           <div class="sd-card"><div class="sd-k">지치기 쉬운 포인트</div><div class="sd-v">${zeroEls.length ? `${zeroEls[0]} 에너지 보완 필요` : '균형 유지가 핵심'}</div><p>${zeroEls.length ? `원국 표면에 비어 있는 ${zeroEls[0]}의 기운을 의식적으로 챙기면 마음이 훨씬 편안해지고 흐름이 매끄러워져요.` : '오행이 고른 편이라 한쪽으로 크게 치우치지 않지만, 나만의 색깔을 1~2개로 선명하게 정하면 더 빛나요.'}</p></div>`;
+
+      // 3-2b. 3대 고전 (적천수·자평진전·궁통보감)
+      const mStemSip = getSipseong(meStem, monthPillar.s);
+      const SEASON_MAP = {
+        2:  { name: '초봄(인월)', tone: '아직 쌀쌀한 봄이라 따뜻한 햇볕(화)과 적당한 물기(수)가 균형을 잡아 주면 생명력이 확 살아나요.' },
+        3:  { name: '한봄(묘월)', tone: '생기가 빠르게 퍼지는 봄이라 방향을 잡아 주는 기준(금·토)과 따뜻한 응원(화)이 중요해요.' },
+        4:  { name: '늦봄(진월)', tone: '습기와 열기가 섞이는 환절기라 생각을 정리하는 선명함(금)과 물길을 트는 유연함(수·목)이 핵심이에요.' },
+        5:  { name: '초여름(사월)', tone: '열기가 오르기 시작하는 시기라 한 템포 식혀 주는 여유(수)와 현실 감각(금·토)이 컨디션을 지켜 줘요.' },
+        6:  { name: '한여름(오월)', tone: '에너지가 가장 뜨겁게 달아오르는 계절이라 조급함을 낮춰 주는 휴식과 맑은 물 기운(수)이 큰 힘이 돼요.' },
+        7:  { name: '늦여름(미월)', tone: '마른 열기가 머무는 시기라 감정을 촉촉히 적셔 주는 취미·대화·휴식(수·목)이 방전을 막아 줘요.' },
+        8:  { name: '초가을(신월)', tone: '결실과 정리가 시작되는 시기라 아이디어를 실제로 완성하는 실행력(화·목)과 따스한 소통이 빛나요.' },
+        9:  { name: '한가을(유월)', tone: '기준과 미적 안목이 또렷한 계절이라 차가워지지 않도록 온기(화)와 부드러운 표현력을 챙기면 더 매력적이에요.' },
+        10: { name: '늦가을(술월)', tone: '속으로 갈무리하는 계절이라 혼자 삭히지 않고 밖으로 꺼내는 표현(목·수)이 숨통을 틔워 줘요.' },
+        11: { name: '초겨울(해월)', tone: '차분하고 생각이 깊어지는 시기라 몸과 마음을 데우는 루틴과 따뜻한 사람(화·목)이 큰 보약이에요.' },
+        0:  { name: '한겨울(자월)', tone: '직관과 집중력이 깊은 계절이라 고립되지 않게 햇볕 같은 활동과 온기(화·토)로 균형을 잡아 주세요.' },
+        1:  { name: '늦겨울(축월)', tone: '얼어붙은 땅 아래 봄을 준비하는 시기라 서두르지 말고 따뜻한 환경과 작은 성취(화·목)로 불씨를 키워 가세요.' }
+      };
+      const seasonInfo = SEASON_MAP[monthPillar.b] || SEASON_MAP[4];
+      const GEOK_EASY = {
+        '비견': '나만의 페이스와 자존심을 지킬 때 빛나는 독립형',
+        '겁재': '승부욕과 추진력으로 돌파구를 여는 개척형',
+        '식신': '내가 좋아하는 걸 꾸준히 다듬어 팬을 만드는 장인형',
+        '상관': '틀을 깨는 시선과 말·콘텐츠로 판을 바꾸는 표현형',
+        '편재': '사람·트렌드·기회를 빠르게 연결해 수익을 키우는 사업형',
+        '정재': '안정된 구조와 성실함으로 차곡차곡 쌓아 올리는 관리형',
+        '편관': '위기 대응과 책임감이 강한 해결사형',
+        '정관': '신뢰·원칙·품격을 바탕으로 자리를 굳히는 정석형',
+        '편인': '남들이 못 보는 틈새 직관과 철학을 파고드는 통찰형',
+        '정인': '배움·공감·자격을 통해 신뢰를 얻는 멘토형'
+      };
+      const lackName = zeroEls.length ? zeroEls[0] : null;
+
+      document.getElementById('classicGrid').innerHTML = isMinji
+        ? `<div class="cl-card">
+             <div class="cl-badge">『적천수』 · 기세와 균형</div>
+             <div class="cl-title">토다화회(土多火晦) 주의보</div>
+             <p>불빛(정화) 주변을 흙(무·기·진·미 4글자)이 넉넉히 감싸고 있어요. 마음과 표현 재능이 풍부한 대신, <strong>생각·걱정·책임을 혼자 오래 끌어안으면 불빛이 흙에 덮여 흐려지기 쉬운 구조</strong>예요.</p>
+             <div class="cl-tip"><strong>인생 사용법:</strong> 고민이 많아질수록 머릿속에 두지 말고 글·음성·대화·춤으로 바로 꺼내 흘려보내야 내 빛이 다시 선명해져요.</div>
+           </div>
+           <div class="cl-card jp">
+             <div class="cl-badge">『자평진전』 · 격국과 재능</div>
+             <div class="cl-title">상관격(傷官格) · 언어의 연금술사</div>
+             <p>월주 무진(戊辰)이 투간된 전형적인 <strong>상관격</strong>이에요. 상명하복·단순 반복·관리직보다 <strong>내 언어와 공감으로 사람의 마음을 움직여 가치를 만드는 판</strong>에서 격이 가장 크게 살아나요.</p>
+             <div class="cl-tip"><strong>인생 사용법:</strong> 시주의 계수(기준)·묘목(배움)이 격을 다듬어 주니, 감성 이야기를 자격·매뉴얼·상품 구조로 정리하면 신뢰와 단가가 확 올라가요.</div>
+           </div>
+           <div class="cl-card gt">
+             <div class="cl-badge">『궁통보감』 · 계절과 온도</div>
+             <div class="cl-title">늦봄(진월) 정화의 처방전</div>
+             <p>늦봄 습한 대지 위의 촛불이라 <strong>따뜻한 감수성(묘목)과 맑은 이슬(계수)</strong>은 이미 갖췄지만, 불빛이 오래 타고 현실의 열매를 맺으려면 <strong>명확한 칼날(금·결단)</strong>이 더해져야 해요.</p>
+             <div class="cl-tip"><strong>인생 사용법:</strong> ‘가격표 붙이기·마감일 정하기·안 맞는 일 거절하기’처럼 선명한 기준 3가지만 세워도 촛불이 꺼지지 않고 멀리 비춰요.</div>
+           </div>`
+        : `<div class="cl-card">
+             <div class="cl-badge">『적천수』 · 기세와 균형</div>
+             <div class="cl-title">${EL_INFO[topEl].name} 에너지가 주도하는 흐름</div>
+             <p>원국에서 가장 힘이 실린 <strong>${EL_INFO[topEl].name}</strong>(${counts[topEl]}개) 덕분에 ‘${EL_INFO[topEl].desc}’이 삶의 중심축으로 작동해요. 이 힘이 과열되지 않게 반대·보완 기운을 의식적으로 챙기면 훨씬 편안해져요.</p>
+             <div class="cl-tip"><strong>인생 사용법:</strong> ${lackName ? `비어 있는 <strong>${lackName}</strong> 기운을 습관·환경으로 보태면 막히던 흐름이 훨씬 부드럽게 풀려요.` : '오행이 고르게 모여 있어 과하게 치우치는 날에만 리듬을 조절하면 충분해요.'}</div>
+           </div>
+           <div class="cl-card jp">
+             <div class="cl-badge">『자평진전』 · 격국과 재능</div>
+             <div class="cl-title">${mStemSip} 중심의 사회적 무기</div>
+             <p>월주(${STEMS_KR[monthPillar.s]}${BRANCHES_KR[monthPillar.b]})에서 드러나는 중심 역할은 <strong>${mStemSip}</strong>이에요. ${GEOK_EASY[mStemSip]}에 가까워서, 남들과 똑같은 성공 공식보다 내 격에 맞는 무대를 고르는 게 훨씬 빨라요.</p>
+             <div class="cl-tip"><strong>인생 사용법:</strong> 강점인 <strong>${SIPSEONG_EASY[mainSip]}</strong>을(를) 반복 가능한 결과물(글·업무 시스템·관계 신뢰)로 남겨 두면 운이 크게 따라줘요.</div>
+           </div>
+           <div class="cl-card gt">
+             <div class="cl-badge">『궁통보감』 · 계절과 온도</div>
+             <div class="cl-title">${seasonInfo.name}에 태어난 컨디션 지도</div>
+             <p>${seasonInfo.tone}</p>
+             <div class="cl-tip"><strong>인생 사용법:</strong> 내가 자주 지치는 계절과 환경의 온도를 알고, 생활 루틴으로 반대 온도를 살짝 보태 주면 회복 속도가 배로 빨라져요.</div>
+           </div>`;
+
+      // 3-3. Saju Daeun Timeline
+      document.getElementById('daeunMeta').textContent = `${daeun.forward ? '순행' : '역행'} · 대운수 ${daeun.startAge}세 기준`;
+      document.getElementById('daeunStrip').innerHTML = daeun.items.map(it => {
+        const sSip = getSipseong(meStem, it.s);
+        return `<div class="du-item ${it.isCurrent ? 'current' : ''}">
+          ${it.isCurrent ? '<span class="du-now">현재</span>' : ''}
+          <div class="du-age">${it.age}세~</div>
+          <div class="du-year">${it.startY}~${it.endY}</div>
+          <div class="du-hj" style="color:${EL_INFO[STEM_EL[it.s]].color}">${STEMS[it.s]}${BRANCHES[it.b]}</div>
+          <div class="du-kr">${STEMS_KR[it.s]}${BRANCHES_KR[it.b]}</div>
+          <div class="du-sip">${sSip}</div>
+        </div>`;
+      }).join('');
+
+      const curD = daeun.items.find(x => x.isCurrent) || daeun.items[0];
+      const curSSip = getSipseong(meStem, curD.s);
+      const curBSip = getSipseong(meStem, BRANCH_MAIN_STEM[curD.b]);
+      const curSEl = STEM_EL[curD.s];
+      const curBEl = BRANCH_EL[curD.b];
+
+      document.getElementById('daeunNote').textContent = isMinji
+        ? `현재 대운: ${curD.age}세(${curD.startY}~${curD.endY}) · 임신(壬申) 대운\n` +
+          `지금은 원국 표면에 없던 수(壬·정관)와 금(申·정재)이 한꺼번에 들어오는 아주 중요한 10년이에요.\n` +
+          `• 큰 틀의 변화: 그동안 쌓아 온 감수성과 이야기 재능(식상 4개)을 ‘현실의 역할(정관)’과 ‘실질적인 수익·결실(정재)’로 연결하는 시기예요.\n` +
+          `• 꼭 기억할 포인트: 남이 정해 준 틀에 억지로 끼워 맞추려 하면 답답할 수 있지만, 내 속도로 작은 가격표·규칙·루틴을 세워 나가면 훨씬 단단하게 자리 잡을 수 있어요.`
+        : `현재 대운: ${curD.age}세(${curD.startY}~${curD.endY}) · ${STEMS_KR[curD.s]}${BRANCHES_KR[curD.b]}(${STEMS[curD.s]}${BRANCHES[curD.b]}) 대운\n` +
+          `• 천간(${STEMS[curD.s]} · ${curSSip}): ${SIPSEONG_EASY[curSSip]} 쪽으로 마음이 많이 움직이는 시기예요.\n` +
+          `• 지지(${BRANCHES[curD.b]} · ${curBSip}): ${DAEUN_THEME[curBEl]}`;
+
+      // 3-4. Sharp Inner Truth (촌철살인 · 무료 공개)
+      const isIntrovert = mbti.startsWith('I');
+      const isFeeling = mbti.includes('F');
+      const ZERO_RX = {
+        metal: '‘마감일’과 ‘가격표’를 종이에 딱 적어 두셔야 해요. 머릿속에서만 굴리면 천재인데, 끝을 못 맺어서 남 좋은 일만 시키기 쉽거든요.',
+        water: '잠깐 멈추고 쉬어 가는 여백을 일부러 일정표에 박아 두셔야 해요. 계속 달리기만 하면 마음이 바짝 말라서 결국 제풀에 꺾여 버려요.',
+        wood:  '거창한 목표보다 당장 오늘 해 볼 수 있는 ‘아주 작은 첫 발’ 하나만 떼셔야 해요. 재고 따지느라 출발선에서 발만 구르면 시간만 흘러가요.',
+        fire:  '내 감정을 예쁘게 포장하려 애쓰지 말고 솔직하게 꺼내시는 연습이 필요해요. 속으로만 끓이면 겉은 평온해 보여도 안은 다 타 들어가요.',
+        earth: '남 사정 다 받아 주다 내 발 밑이 무너지지 않게 ‘여기서부턴 내 시간’이라는 경계선부터 그으셔야 해요.'
+      };
+      const zeroPair = sortedEls.find(([_, val]) => val === 0);
+      const zeroKey = zeroPair ? zeroPair[0] : null;
+
+      if (isMinji) {
+        document.getElementById('truthQuote').textContent =
+          `“밖에선 싹싹한 해결사, 현관문 닫는 순간 전원 꺼지는 은둔자”`;
+        document.getElementById('truthBody').innerHTML = `
+          <div class="truth-block">
+            <div class="truth-sub">01. 두꺼운 사회적 가면</div>
+            <p class="truth-text">밖에서는 눈치 빠르게 분위기 맞춰 주고, 회의에서도 반짝이는 아이디어 툭툭 던져서 분위기 살려 놓으시죠? 막상 일이 잘 풀리면 공은 목소리 크고 뻔뻔한 사람들이 다 챙겨 가는데, ${callName}은 칭찬 몇 마디에 웃어넘기고 돌아서서 속으로만 씁쓸해하는 패턴이 반복되기 쉬워요.
+
+그리고 현관 도어락 소리가 ‘삐비빅’ 울리고 방 안에 발을 들이는 순간, 낮의 그 싹싹한 사람은 온데간데없고 휴대폰 알림 소리만 울려도 “제발 오늘은 날 좀 내버려 둬요…” 싶게 영혼이 너덜너덜해지실 거예요. 시주의 계묘(편관·편인) 기운 때문에 낮에 들은 사소한 말 한마디, 상대의 찌푸린 표정 하나를 밤까지 곱씹느라 혼자 진을 다 빼시거든요.</p>
+          </div>
+          <div class="truth-block">
+            <div class="truth-sub">02. 생각 과부하 & 용두사미 함정</div>
+            <p class="truth-text">토(식상)가 4개나 몰려 있어서 머릿속 아이디어는 화수분처럼 쏟아지는데, 원국 표면에 금(마무리·칼같은 기준)이 비어 있어요. 그래서 생각이 너무 많아서 제 꾀에 제가 넘어가고, 시작은 기막힌데 막상 끝을 맺어 내 몫의 돈과 성과로 묶어 내는 데서 번번이 브레이크가 걸리기 십상이에요.
+
+게다가 남의 딱한 사정을 그냥 못 지나쳐서, 정작 내 코가 석 자인데도 남의 짐까지 짊어지고 가려 하니 제풀에 지쳐 나가떨어지는 거예요.</p>
+          </div>
+          <div class="truth-block">
+            <div class="truth-sub">03. 겉은 순둥이, 속은 지독한 고집</div>
+            <p class="truth-text">겉으로 보면 조용하고 사근사근해서 모난 구석 없어 보이죠? 천만의 말씀이에요. ${callName} 속에는 아무도 못 말리는 고집과 정화(丁火) 특유의 활화산 같은 열정이 펄펄 끓고 있어요. 한 번 ‘이거다!’ 마음먹으면 끝을 봐야 직성이 풀리고, 남들이 사람 좋게 웃는 모습만 보고 만만하게 덤비다가 역린을 콕 찌르는 순간—아무 말 없이 마음의 문을 쾅 닫고 상대를 인생에서 깔끔하게 지워 버리는 단호함이 숨어 있답니다.</p>
+          </div>
+          <div class="truth-rx">
+            <div class="truth-sub">💊 뼈 때리는 한 줄 처방</div>
+            <p class="truth-text">오늘부터 말과 생각을 절반으로 뚝 줄여 보세요! 머릿속에 떠오른 아이디어는 남한테 먼저 퍼주지 말고 노트에 적어 내 상품으로 만드세요. 그리고 남의 인생까지 대신 해결해 주려는 그 착한 ‘구원자 콤플렉스’는 이제 쓰레기통에 버리셔야 ${callName}이 진짜로 살아요.</p>
+          </div>`;
+      } else {
+        document.getElementById('truthQuote').textContent = isIntrovert
+          ? `“겉으론 웃으며 다 맞춰 주지만, 속으론 ‘제발 내 시간 좀 건드리지 마세요’”`
+          : `“사람 좋아 보이고 에너지 넘치지만, 집에 오면 제일 먼저 입 닫는 반전 기질”`;
+        document.getElementById('truthBody').innerHTML = `
+          <div class="truth-block">
+            <div class="truth-sub">01. 아무도 모르는 겉과 속의 간극</div>
+            <p class="truth-text">남들은 ${callName}을 '${dmInfo.img}'처럼 보기 편하고 만만한 인상으로 기억하기 쉬워요. 하지만 현관문 닫고 방 안에 들어오는 순간, 낮 동안 애써 썼던 사회적 가면이 와르르 벗겨지면서 ‘오늘 내가 왜 저 말까지 받아 줬지?’ 하고 사소한 장면 하나를 밤까지 곱씹을 때가 많으시죠.
+
+특히 ${isFeeling ? '상대의 표정 변화나 공기 하나에도 마음이 크게 출렁여서' : '논리적으로 납득되지 않는 비효율과 감정 소모를 속으로 꾹 참다 보니'} 겉으로는 멀쩡해 보여도 속은 이미 방전 직전일 때가 잦아요.</p>
+          </div>
+          <div class="truth-block">
+            <div class="truth-sub">02. ${EL_INFO[topEl].name} 과잉이 만드는 함정</div>
+            <p class="truth-text">사주에서 ${EL_INFO[topEl].name} 기운이 유독 강하게 쏠려 있어서, ‘${EL_INFO[topEl].desc}’ 쪽으로 에너지가 과하게 몰릴 때 오히려 제 발목을 잡아요. 남들 눈엔 잘하는 사람처럼 보이지만, 정작 ${callName} 본인은 ${mainSip} 기운 때문에 ‘완벽하지 않으면 안 돼’, ‘내가 참고 말지’ 하면서 혼자 손해 보는 구조를 반복하기 쉽거든요.</p>
+          </div>
+          <div class="truth-block">
+            <div class="truth-sub">03. 건드리면 안 되는 역린</div>
+            <p class="truth-text">평소엔 유하고 사근사근하게 넘어가다가도, 내 진심이나 기준을 가볍게 여기고 무례하게 선을 넘는 사람 앞에서는 눈빛이 차갑게 식어 버려요. 크게 소리 내서 싸우지 않을 뿐, 속에서는 이미 정리가 끝난 지 오래인 단호한 기질이 숨어 있답니다.</p>
+          </div>
+          <div class="truth-rx">
+            <div class="truth-sub">💊 뼈 때리는 한 줄 처방</div>
+            <p class="truth-text">${zeroKey ? ZERO_RX[zeroKey] : '모든 사람에게 좋은 사람으로 남으려는 욕심을 절반만 내려놓으세요. 내 에너지를 아껴야 진짜 소중한 일과 사람에게 제대로 쓸 수 있어요.'}</p>
+          </div>`;
+      }
+
+      // 4. 4-System Snapshot
+      document.getElementById('fourGrid').innerHTML = isMinji
+        ? `<div class="mini-box"><div class="mb-k">사주명리학 (메인)</div><div class="mb-v">丁未 일주 · 정화(丁火) + 식상 4개</div><p>따뜻한 공감과 스토리텔링의 사람. 속마음은 섬세하고 예리해서 ‘사람 이야기’를 다루는 일에 강해요.</p></div>
+           <div class="mini-box"><div class="mb-k">자미두수 (성향 관점)</div><div class="mb-v">섬세한 감수성 · 표현과 치유의 결</div><p>타인의 감정을 거울처럼 비추고, 아름다운 것과 의미 있는 이야기로 마음을 회복하는 기질이에요.</p></div>
+           <div class="mini-box"><div class="mb-k">인도점성술 (베딕)</div><div class="mb-v">양자리 상승 · 사자자리 달 · 라후 대운</div><p>2026년 3월부터 18년 라후 대운(11하우스)이 막 열렸어요. 온라인·SNS·커뮤니티로 영역을 넓히기 좋은 흐름!</p></div>
+           <div class="mini-box"><div class="mb-k">서양점성술 + MBTI</div><div class="mb-v">양자리 태양 × INFP</div><p>겉으론 솔직하고 도전하고 싶은 불꽃이 있는데, 속으론 내향적이고 진심을 오래 곱씹는 매력적인 반전이 있어요.</p></div>`
+        : `<div class="mini-box"><div class="mb-k">사주명리학 (메인)</div><div class="mb-v">${STEMS[meStem]}${BRANCHES[dayPillar.b]} 일주 · ${dmInfo.img}</div><p>${dmInfo.vibe}. ${EL_INFO[topEl].desc} 에너지가 특히 두드러져요.</p></div>
+           <div class="mini-box"><div class="mb-k">자미두수 (성향 관점)</div><div class="mb-v">내면 중심 × 관계 반응 패턴</div><p>겉으로 보이는 태도와 혼자 있을 때 쉬는 방식이 다를 수 있어요. 심화에서 명궁 흐름을 더 풀어 줘요.</p></div>
+           <div class="mini-box"><div class="mb-k">인도점성술 (베딕)</div><div class="mb-v">지금 지나가는 대운·소운 에너지</div><p>출생 시간·도시 정밀 계산으로 현재 10~20년 큰 물줄기가 일·관계·수익 중 어디로 열리는지 읽어 줘요.</p></div>
+           <div class="mini-box"><div class="mb-k">서양점성술 + MBTI</div><div class="mb-v">${westSign} × ${mbti}</div><p>타고난 의지의 방향(${westSign})과 일상에서 에너지를 쓰는 습관(${mbti})이 어떻게 맞물리는지 정리했어요.</p></div>`;
+
+      // PAID 1: Career (명리학 × 자미두수 상세 컨설팅 + 커리어 발전 시기)
+      document.getElementById('careerText').textContent = isMinji
+        ? `${callName}은 사주상 ‘식상(표현·스토리·공감) 4개’가 정화(丁火·촛불)를 둘러싼 구조예요. 한마디로 남의 속마음을 언어로 번역해 줄 때 돈과 신뢰가 따라오는 사주예요. 반대로 딱딱한 위계질서·실적 압박·관리직(팀장급)으로 들어가면 에너지가 두 배로 깎이고, 제 실력 발휘를 못 한 채 지쳐 버리기 쉽습니다.`
+        : `${callName}의 가장 큰 무기는 ‘${dmInfo.kw}’을(를) ${mbti}만의 언어로 풀어내는 힘이에요. 에너지를 다 소진시키는 환경 대신, 강점이 자연스럽게 수익과 보람으로 이어지는 포지션을 찾는 게 핵심이에요.`;
+
+      document.getElementById('careerConsultGrid').innerHTML = isMinji
+        ? `<div class="c-box">
+             <div class="cb-k fire">명리학 · 일 & 재물 구조</div>
+             <div class="cb-t">식상생재(재능 → 돈)형 · 금(마무리) 보완 핵심</div>
+             <p>표현·글·상담·영상으로 사람의 마음을 움직이는 ‘식상’이 압도적이에요. 다만 원국 표면에 금(재성·가격표·마감 기준)이 비어 있어, 열심히 퍼주고도 수익 회수가 약해지기 쉬워요.
+→ 해법: ‘작은 고정 가격표’, ‘패키지 메뉴 2~3개’, ‘주 2회 발행 루틴’처럼 바깥에 딱딱한 기준(금)을 먼저 세워 두셔야 돈이 모입니다.</p>
+           </div>
+           <div class="c-box">
+             <div class="cb-k">자미두수 · 관록궁·재백궁 관점</div>
+             <div class="cb-t">직영 1인 스튜디오 · 공감 기반 전문 브랜드</div>
+             <p>대규모 조직의 부품으로 일할 때보다, 내 취향과 온기를 담은 브랜드·콘텐츠·상담 공간(관록궁)에서 훨씬 큰 만족과 재물 흐름(재백궁)이 열려요.
+→ 해법: ‘단골과 깊은 신뢰를 쌓는 1:1/소규모 모델’ + 디지털 문서(PDF·리포트·웹앱)를 결합하면 체력 소모 없이 수익이 복리로 쌓여요.</p>
+           </div>
+           <div class="c-box">
+             <div class="cb-k wood">돈이 모이는 방식</div>
+             <div class="cb-t">신뢰·후기·스토리 누적형 수익</div>
+             <p>단발성 박리다매나 영업 압박이 큰 일보다, “이 사람 말은 진짜 내 얘기 같다”는 후기가 쌓여 입소문·재구매로 이어지는 구조에서 단가가 탄탄하게 올라가요.</p>
+           </div>
+           <div class="c-box">
+             <div class="cb-k fire">피해야 할 함정</div>
+             <div class="cb-t">감정노동 과다 · 무한 수정 · 무료 상담 남발</div>
+             <p>상대 사정이 딱하다고 가격을 깎아 주거나 경계 없이 상담해 주면 금방 방전돼요. ‘무료는 맛보기, 심화는 정가’ 원칙을 시스템으로 분리해 두셔야 오래 가세요.</p>
+           </div>`
+        : `<div class="c-box">
+             <div class="cb-k fire">명리학 · 일 & 재물 구조</div>
+             <div class="cb-t">${mainSip} 중심 · ${EL_INFO[topEl].name} 활용형</div>
+             <p>${SIPSEONG_EASY[mainSip]} 쪽에서 가장 자연스럽게 실력이 쌓여요. 억지로 남의 성공 방식을 따라 하기보다, ${EL_INFO[topEl].desc} 역량을 눈에 보이는 결과물(문서·콘텐츠·포트폴리오)로 묶는 순간 수익이 붙기 시작합니다.</p>
+           </div>
+           <div class="c-box">
+             <div class="cb-k">자미두수 · 관록궁·재백궁 관점</div>
+             <div class="cb-t">내 리듬이 지켜지는 전문 영역 구축</div>
+             <p>일하는 만족도(관록궁)와 돈의 흐름(재백궁)이 따로 놀기 쉬울 땐, 당장 안정적인 현금흐름을 만드는 일과 장기적으로 내 이름을 거는 사이드 프로젝트를 7:3으로 병행하는 전략이 가장 안정적이에요.</p>
+           </div>`;
+
+      document.getElementById('careerList').innerHTML = isMinji
+        ? `<li><strong>1순위 (메인 성장축 · 1인 사업):</strong> 연애·속마음·관계 심리 사주/타로 콘텐츠 + 웹/PDF 심화 리포트(방금 만드신 이 구조가 정석이에요!)</li>
+           <li><strong>2순위 (안정 현금흐름 병행):</strong> 감정 소모 적고 집 가까운 사무보조·운영지원·자료정리(퇴근 후 체력을 남겨 내 콘텐츠에 쏟는 투트랙)</li>
+           <li><strong>3순위 (중장기 확장 · 2027~):</strong> 사회복지사 2급 + 마케팅/영상 경력 + 사주·심리 상담을 엮은 ‘마음 돌봄·인생 설계 코칭’ 브랜드</li>`
+        : `<li><strong>1순위 추천 환경:</strong> 내 속도와 취향을 존중받으면서 결과물의 의미가 분명히 보이는 일</li>
+           <li><strong>피해야 할 환경:</strong> 감정은 무시한 채 무조건 속도·경쟁·야근만 몰아붙이는 구조</li>
+           <li><strong>수익화 팁:</strong> 주변에서 제일 자주 물어보거나 칭찬받는 소재 1가지를 작은 유료 메뉴(PDF·상담·템플릿)로 먼저 압축해 보세요.</li>`;
+
+      // 세운(2026~2030) 커리어 타이밍 로드맵 계산
+      const SEUN_YEARS = [
+        { y: 2026, s: 2, b: 6 }, // 丙午
+        { y: 2027, s: 3, b: 7 }, // 丁未
+        { y: 2028, s: 4, b: 8 }, // 戊申
+        { y: 2029, s: 5, b: 9 }, // 己酉
+        { y: 2030, s: 6, b: 10 }, // 庚戌
+      ];
+      const SEUN_CAREER_TIP = {
+        '비견': '내 기준과 정체성을 다시 세우는 해. 독립·리브랜딩·자신만의 방향 확정에 유리해요.',
+        '겁재': '경쟁과 자극이 커지는 해. 무리한 투자나 동업은 피하고, 내 전문 영역을 더 뾰족하게 다져야 해요.',
+        '식신': '콘텐츠·실력·아이디어가 자연스럽게 쌓이는 해. 꾸준히 만들고 세상에 내보내는 만큼 성과가 따라와요.',
+        '상관': '기존 틀을 깨고 판을 바꾸는 해. 이직·브랜드 론칭·새로운 수익 실험을 시도하기 딱 좋아요.',
+        '편재': '돈의 흐름과 활동 반경이 넓어지는 해. 부수입·프로젝트·온라인 확장 기회가 열립니다.',
+        '정재': '안정적인 수입과 현실적인 결실이 붙는 해. 가격표·루틴·자산 관리를 단단히 굳히기 좋아요.',
+        '편관': '책임감과 외부 압박이 커지지만 돌파하면 한 단계 점프하는 해. 체력 관리·우선순위 정리가 핵심이에요.',
+        '정관': '역할·신용·명분이 또렷해지는 해. 자격 취득·취업·공식적인 자리 확보에 힘이 실려요.',
+        '편인': '기획·직관·독학·전문성 깊이가 폭발하는 해. 사주·심리·콘텐츠 같은 무형 자산 공부에 최고예요.',
+        '정인': '지원군·멘토·안정적인 기반이 붙는 해. 자격증·학업·체계적인 준비로 실력을 인정받아요.'
+      };
+
+      document.getElementById('careerSeunList').innerHTML = isMinji
+        ? `<div class="seun-row peak">
+             <div class="seun-yr">2026년<span>병오(丙午)</span></div>
+             <div class="seun-desc"><strong>점화 & 씨앗 뿌리기</strong> · 임신 대운(수·금) 안에서 화(비겁·표현력)가 강하게 켜지는 해예요. 당장 큰돈보다 ‘내 이름·콘텐츠·상품 틀(웹앱·릴스)’을 세상에 꺼내 실험해 보는 게 가장 남는 장사입니다.</div>
+           </div>
+           <div class="seun-row peak">
+             <div class="seun-yr">2027년<span>정미(丁未)</span></div>
+             <div class="seun-desc"><strong>브랜드 정체성 & 자격 결합</strong> · 정화(나 자신)가 한 번 더 힘 받는 해. 사회복지사 2급 졸업과 함께 콘텐츠 주제를 1~2개로 압축해 ‘단골이 생기는 구조’로 넘어가기 좋아요.</div>
+           </div>
+           <div class="seun-row peak">
+             <div class="seun-yr">2028년<span>무신(戊申) ★</span></div>
+             <div class="seun-desc"><strong>수익화 점프업 타이밍!</strong> · 원국에 비어 있던 금(申·정재)이 대운(壬申)과 겹쳐 강력하게 들어와요. 그동안 쌓은 콘텐츠·후기가 실제 매출·고정 수입으로 묵직하게 연결되는 분기점이에요.</div>
+           </div>
+           <div class="seun-row peak">
+             <div class="seun-yr">2029년<span>기유(己酉) ★</span></div>
+             <div class="seun-desc"><strong>결실·단가 상승 구간</strong> · 표현력(식신)과 재성(편재·유금)이 매끄럽게 이어져요. ‘내 이름이 곧 상품’이 되면서 단가 인상·신규 채널 확장까지 노려볼 만한 해입니다.</div>
+           </div>
+           <div class="seun-row">
+             <div class="seun-yr">2030년<span>경술(庚戌)</span></div>
+             <div class="seun-desc"><strong>체계화 & 장기 안정화</strong> · 커리어의 틀이 자리를 잡고, 다음 10년 계유(癸酉) 대운(2034~2043, 전문성·수익이 가장 무르익는 시기)으로 넘어갈 준비를 단단히 다지는 해예요.</div>
+           </div>`
+        : SEUN_YEARS.map(sy => {
+            const sip = getSipseong(meStem, sy.s);
+            const isPeak = ['식신','상관','편재','정재','정관'].includes(sip);
+            return `<div class="seun-row ${isPeak ? 'peak' : ''}">
+              <div class="seun-yr">${sy.y}년<span>${STEMS_KR[sy.s]}${BRANCHES_KR[sy.b]}(${STEMS[sy.s]}${BRANCHES[sy.b]})</span></div>
+              <div class="seun-desc"><strong>${sip} 운${isPeak ? ' ★' : ''}</strong> · ${SEUN_CAREER_TIP[sip]}</div>
+            </div>`;
+          }).join('');
+
+      // PAID 2: Love (사주명리학 × 서양점성술 × 심리 상담 관점)
+      document.getElementById('loveText').textContent = isMinji
+        ? `${callName}은 연애할 때 ‘이 사람이 나를 정말 안전하게 지켜 줄 수 있을까?’를 무의식적으로 아주 오래 살피시는 분이에요. 마음이 열리기 시작하면 정화(촛불)처럼 따뜻하고 깊게 온기를 내어 주시지만, 동시에 상대의 작은 말투 변화에도 “내가 방금 뭐 잘못 말했나?” 하고 먼저 긴장 스위치가 켜지곤 하시죠. 그건 마음이 약해서가 아니라, 상처받지 않으려고 오래전부터 익혀 오신 다정한 방어 방식이에요.`
+        : `${callName}은 연애에서 진심을 가볍게 쓰지 않고, 상대가 정말 믿을 만한 사람인지 마음속으로 조용히 확인하는 편이에요. 겉으론 괜찮아 보여도 속에서는 작은 온도 차이를 크게 느끼기 쉬워서, 감정이 쌓이기 전에 이름을 붙여 주는 연습이 큰 힘이 됩니다.`;
+
+      const COMPAT_BY_ZERO = {
+        wood:  { el: '목(木 · 갑·을·인·묘)', desc: '생각이 막힐 때 새로운 시선과 추진력을 불어 넣어 주는 성장형 파트너' },
+        fire:  { el: '화(火 · 병·정·사·오)', desc: '표현과 온기를 넉넉히 건네서 내 마음을 환하게 녹여 주는 다정한 파트너' },
+        earth: { el: '토(土 · 무·기·진·술·축·미)', desc: '들뜬 마음을 차분히 붙잡아 주고 생활의 안정감을 챙겨 주는 든든한 파트너' },
+        metal: { el: '금(金 · 경금·신금·신유)', desc: '복잡한 감정을 깔끔하게 정리하고 흔들릴 때 기준을 잡아 주는 명확한 파트너' },
+        water: { el: '수(水 · 임·계·해·자)', desc: '말로 다 하지 않은 속마음을 부드럽게 읽고 식혀 주는 깊은 공감형 파트너' }
+      };
+      const compatInfo = zeroKey ? COMPAT_BY_ZERO[zeroKey] : { el: '내 일간과 조화를 이루는 차분한 기운', desc: '일상의 속도와 감정 온도가 비슷해서 억지로 애쓰지 않아도 편안한 파트너' };
+
+      document.getElementById('loveDeepGrid').innerHTML = isMinji
+        ? `<div class="c-box">
+             <div class="cb-k fire">사주명리학 · 정화(丁火) & 식상 4개</div>
+             <div class="cb-t">다정하게 다 맞춰 주다가 혼자 방전되는 사랑</div>
+             <p>상대 기분과 분위기를 읽는 레이더가 너무 좋아서, 갈등이 생길 것 같으면 먼저 웃으며 양보하시기 쉬워요. 하지만 시주의 계묘(편관·편인) 때문에 그 서운함이 사라지지 않고 밤에 혼자 곱씹는 걱정으로 고이기 쉽습니다.</p>
+           </div>
+           <div class="c-box">
+             <div class="cb-k">서양점성술 · 양자리 태양 × 감정 리듬</div>
+             <div class="cb-t">솔직하게 끌리지만, 존중받지 못하면 차갑게 식는 불꽃</div>
+             <p>마음이 끌릴 땐 순수하고 솔직하게 다가가고 싶지만, 상대가 내 마음을 가볍게 여기거나 주도권만 잡으려 들면 내면의 자존심이 조용히 선을 그어 버려요. 인도점성술 나밤샤(D9) 7하우스 금성처럼 ‘안정감 있고 품격 있는 다정함’이 오래 가는 열쇠예요.</p>
+           </div>
+           <div class="c-box">
+             <div class="cb-k wood">💞 궁합 사주 · 금(金) & 수(水) 기운</div>
+             <div class="cb-t">나랑 잘 맞는 상대방 사주 특징</div>
+             <p>원국에 화·토(불·흙)가 6글자로 따뜻하고 생각이 많기 때문에, <strong>금(경금·신금·신·유)</strong>이나 <strong>수(임수·계수·해·자)</strong>가 1~2개 이상 든 사람이 최고의 짝이에요. 금 기운 상대는 민지님이 복잡하게 고민할 때 “핵심은 이거야” 하고 깔끔하게 중심을 잡아 주고, 수 기운 상대는 과열된 마음을 부드럽게 식혀 주며 깊은 대화를 통하게 해요. 반대로 화·토가 지나치게 강한 상대는 둘 다 감정·고집이 뜨거워지기 쉬워 속도 조절이 필요해요.</p>
+           </div>`
+        : `<div class="c-box">
+             <div class="cb-k fire">사주명리학 · ${STEMS[meStem]}(${dmInfo.img})의 애착 온도</div>
+             <div class="cb-t">${dmInfo.kw}을(를) 존중받을 때 열리는 마음</div>
+             <p>${callName}은 사랑할 때 겉표현보다 ‘상대가 내 기준과 진심을 얼마나 성실하게 대하나’를 중요하게 봐요. 말만 달콤한 사람보다 행동의 일관성이 느껴질 때 비로소 마음이 편해집니다.</p>
+           </div>
+           <div class="c-box">
+             <div class="cb-k">서양점성술 · ${westSign} × ${mbti}</div>
+             <div class="cb-t">다가가고 싶은 마음과 거리를 두고 싶은 마음의 공존</div>
+             <p>${westSign}의 솔직한 끌림과 ${mbti}의 일상 습관이 만나, 감정이 깊어질수록 오히려 ‘혹시 이 사람이 나를 실망시키면 어쩌지?’ 하는 조심스러움이 올라오기 쉬워요.</p>
+           </div>
+           <div class="c-box">
+             <div class="cb-k wood">💞 궁합 사주 · ${compatInfo.el}</div>
+             <div class="cb-t">나랑 잘 맞는 상대방 사주 특징</div>
+             <p>내 원국의 균형을 자연스럽게 채워 주는 <strong>${compatInfo.el}</strong> 기운이 있는 상대가 잘 맞아요. ${compatInfo.desc}일수록 오래 만나도 에너지가 깎이지 않아요.</p>
+           </div>`;
+
+      document.getElementById('loveCycle').innerHTML = isMinji
+        ? `<div class="lc-step"><div class="lc-num">1</div><div class="lc-body"><strong>자극 (작은 온도 차이 감지)</strong>답장 텀이 길어지거나 상대 말투가 평소보다 짧아졌을 때, 마음속 경보가 제일 먼저 울려요.</div></div>
+           <div class="lc-step"><div class="lc-num">2</div><div class="lc-body"><strong>내면 반응 (과한 자기검열 & 곱씹기)</strong>“내가 너무 예민한가?”, “굳이 말해서 분위기 망치지 말자” 하면서 감정을 속으로 꾹 눌러 담으세요.</div></div>
+           <div class="lc-step"><div class="lc-num">3</div><div class="lc-body"><strong>행동 (겉은 괜찮은 척, 속은 거리두기)</strong>따지지 않는 대신 연락 빈도를 줄이거나 마음을 한 발 뒤로 빼 버리세요. 상대 눈엔 ‘갑자기 차가워졌네?’로 오해되기 딱 좋은 순간이에요.</div></div>
+           <div class="lc-step"><div class="lc-num">4</div><div class="lc-body"><strong>회복 포인트 (감정 크기 30%일 때 꺼내기)</strong>꾹 참다 100%에서 터지거나 마음의 문을 닫아 버리기 전에, 30%쯤 불편할 때 짧고 부드럽게 신호를 주시는 게 두 사람 다 지키는 길이에요.</div></div>`
+        : `<div class="lc-step"><div class="lc-num">1</div><div class="lc-body"><strong>자극 (존중받지 못했다는 느낌)</strong>작은 약속 어김이나 무심한 말 한마디에서 서운함이 시작돼요.</div></div>
+           <div class="lc-step"><div class="lc-num">2</div><div class="lc-body"><strong>내면 반응 (혼자 시나리오 정리)</strong>바로 말하기보다 머릿속으로 이유를 분석하고 감정을 혼자 삼키는 시간이 길어져요.</div></div>
+           <div class="lc-step"><div class="lc-num">3</div><div class="lc-body"><strong>행동 (침묵 또는 조용한 철수)</strong>싸우기 싫어서 참고 넘어가지만, 속으로는 상대에 대한 기대가 한 칸씩 내려가요.</div></div>
+           <div class="lc-step"><div class="lc-num">4</div><div class="lc-body"><strong>회복 포인트 (사실 + 감정 한 문장만)</strong>상대를 탓하지 않고 “이런 순간에 내가 조금 불안했어”라고 먼저 알려 주면 갈등이 훨씬 부드럽게 풀려요.</div></div>`;
+
+      document.getElementById('loveDialogue').innerHTML = `
+        <div class="rd-k">💬 상담실에서 드리는 실전 대화 처방</div>
+        <p><strong>❌ 참고 넘기거나 떠보는 말:</strong> “아니야, 괜찮아. 바쁘면 어쩔 수 없지.” (속은 이미 서운함 가득)</p>
+        <p><strong>⭕ 내 마음을 안전하게 지키는 말:</strong> “화가 난 건 아닌데, 아까 말투가 평소랑 조금 달라서 내가 살짝 긴장했어요. 별일 아닌지 한 마디만 알려 주면 마음이 확 놓일 것 같아요.”</p>`;
+
+      document.getElementById('loveList').innerHTML = isMinji
+        ? `<li><strong>잘 맞는 상대:</strong> 내 감수성을 “예민하다”고 몰아붙이지 않고, 말로 안심시켜 줄 줄 아는 따뜻하고 차분한 사람</li>
+           <li><strong>피해야 할 상대:</strong> 말과 행동의 온도가 들쭉날쭉해 자꾸 내 불안을 건드리는 사람</li>
+           <li><strong>타이밍 흐름:</strong> 2026~2028년은 내 중심과 경계선을 세우는 시기, 2028년 말 라후-목성 소운부터 훨씬 안정적이고 존중받는 인연 흐름이 열려요.</li>`
+        : `<li><strong>잘 맞는 상대:</strong> 말과 행동의 온도가 비슷하고, 내가 감정을 정리할 시간을 기다려 줄 줄 아는 사람</li>
+           <li><strong>주의할 패턴:</strong> 서운함을 참다가 한 번에 마음이 식어 버리는 것</li>
+           <li><strong>오늘의 연습:</strong> “괜찮아”라고 자동 응답이 튀어나오려 할 때 3초만 멈추고 진짜 내 기분 한 단어를 떠올려 보세요.</li>`;
+
+      // PAID 3: Relationships, Conflict, Defense Mechanism (심리 상담 관점)
+      document.getElementById('relIntro').textContent = isMinji
+        ? `상담실에서 인간관계 고민을 듣다 보면, ${callName}처럼 마음이 여리고 공감력이 큰 분들이 유독 “내가 너무 차갑나?”, “왜 자꾸 지치지?” 하고 스스로를 탓하세요. 하지만 전혀 그렇지 않아요. 남의 감정을 스펀지처럼 흡수하다 보니, 몸과 마음이 먼저 ‘그만 쉬어야 해!’ 하고 스위치를 내리는 것뿐이거든요.`
+        : `사람과의 거리 조절이 어렵게 느껴질 때, 많은 분들이 “내가 성격이 이상한가?” 하고 자책하세요. 하지만 방어기제는 고장 난 성격이 아니라, 내 마음이 더 다치지 않도록 오래전부터 지켜 온 안전한 보호막이에요.`;
+
+      document.getElementById('relGrid').innerHTML = isMinji
+        ? `<div class="mini-box"><div class="mb-k">인간관계를 맺는 방식</div><div class="mb-v">넓고 얕은 모임보다 깊고 소수 정예</div><p>겉으론 누구와도 부드럽게 어울리지만, 진짜 에너지는 결이 맞는 소수의 사람과 진하게 연결될 때만 채워져요. 억지 인맥을 늘리면 오히려 우울감이 올라오기 쉽습니다.</p></div>
+           <div class="mini-box"><div class="mb-k">갈등 해결 방식</div><div class="mb-v">참아 주다가 조용히 정리하는 패턴</div><p>큰 소리를 내고 싸우는 게 불편해서 대개 먼저 웃으며 넘어가세요. 하지만 선을 넘는 무례가 반복되면 말없이 거리를 두고 관계를 닫아 버리는 단호한 끝맺음이 작동해요.</p></div>
+           <div class="mini-box"><div class="mb-k">무의식 방어기제</div><div class="mb-v">과한 생각 곱씹기 & 잠수 충전</div><p>마음이 버거워지면 스마트폰 알림부터 끄고 혼자만의 동굴로 들어가세요(시주 계묘 편관·편인 + INFP). 이건 이기적인 게 아니라 과열된 신경을 식히는 필수 안전장치예요.</p></div>
+           <div class="mini-box"><div class="mb-k">마음 회복 버튼</div><div class="mb-v">몸을 쓰는 취미 + 감정 밖으로 꺼내기</div><p>머릿속으로만 생각하면 끝없이 꼬리물기를 해요. 춤·산책처럼 몸의 감각으로 내려놓고, “오늘 내가 불편했던 건 이 한 가지야”라고 종이에 적어 두면 금방 개운해져요.</p></div>`
+        : `<div class="mini-box"><div class="mb-k">인간관계를 맺는 방식</div><div class="mb-v">신뢰가 쌓여야 열리는 진심형</div><p>겉으론 편하게 대해도 진짜 속마음과 약한 모습을 보여 주기까지는 시간이 꽤 필요한 타입이에요.</p></div>
+           <div class="mini-box"><div class="mb-k">갈등 해결 방식</div><div class="mb-v">감정을 식힌 뒤 정리해서 말하기</div><p>즉각 맞부딪치기보다 혼자 마음을 가라앉힌 뒤 논리나 감정을 정돈해서 말할 때 훨씬 원하는 결과를 얻어요.</p></div>
+           <div class="mini-box"><div class="mb-k">무의식 방어기제</div><div class="mb-v">기대 낮추기와 조용한 거리두기</div><p>지치거나 실망할 것 같으면 상처받기 전에 먼저 한 발 뒤로 빠져 혼자 해결하려는 모드가 켜집니다.</p></div>
+           <div class="mini-box"><div class="mb-k">마음 회복 버튼</div><div class="mb-v">혼자만의 고요한 리셋 시간</div><p>누구 눈치도 보지 않고 온전히 내 감각만 돌보는 작은 루틴이 마음의 배터리를 가장 빨리 채워 줘요.</p></div>`;
+
+      document.getElementById('relDialogue').innerHTML = `
+        <div class="rd-k">🛡️ 관계에서 나를 지키는 한 줄 경계 문장</div>
+        <p><strong>❌ 억지로 맞추고 밤에 후회하는 말:</strong> “네, 제가 할게요. 괜찮아요, 시간 돼요.”</p>
+        <p><strong>⭕ 미움받지 않고 선을 긋는 말:</strong> “말씀해 주셔서 감사해요. 제가 이번 주는 여력이 없어서 어렵고, 대신 다음 주에 다시 확인해 드릴게요.”</p>`;
+
+      // PAID 4: Combined Flow & Timeline (사주 / 인도점성술 / 서양점성술 3트랙)
+      document.getElementById('flowText').textContent = isMinji
+        ? `세 가지 서로 다른 시간표(사주 · 인도점성술 · 서양점성술)가 놀라울 정도로 같은 방향을 가리키고 있어요:\n“2026년 봄을 기점으로, 남이 짜 준 길에서 벗어나 내가 직접 만든 온라인 무대와 스토리로 사람과 수익을 모으는 새 챕터가 열렸다!”`
+        : `사주·인도점성술·서양점성술 세 가지 시간표를 나란히 놓고 보면, 지금 ${callName}이 ‘속도를 낼 때’인지 ‘기반을 다질 때’인지 훨씬 입체적으로 보여요.`;
+
+      // Build smooth SVG Life Curve based on Daeun career & balance scores
+      const SIP_SCORE = {
+        '비견': 52, '겁재': 48, '식신': 76, '상관': 70,
+        '편재': 82, '정재': 86, '편관': 60, '정관': 80,
+        '편인': 64, '정인': 74
+      };
+      const MINJI_CURVE = [46, 56, 60, 82, 92, 80, 72, 66];
+      const scores = daeun.items.map((it, idx) => {
+        if (isMinji) return MINJI_CURVE[idx] || 70;
+        const sSip = getSipseong(meStem, it.s);
+        const bSip = getSipseong(meStem, BRANCH_MAIN_STEM[it.b]);
+        let sc = Math.round((SIP_SCORE[sSip] + SIP_SCORE[bSip]) / 2);
+        // Bonus when daeun brings a missing element
+        if (counts[STEM_EL[it.s]] === 0) sc += 10;
+        if (counts[BRANCH_EL[it.b]] === 0) sc += 8;
+        return Math.max(35, Math.min(95, sc));
+      });
+
+      const W = 680, H = 220, padL = 36, padR = 26, padT = 34, padB = 46;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const pts = scores.map((sc, i) => ({
+        x: padL + (plotW * i) / (scores.length - 1),
+        y: padT + plotH * (1 - sc / 100),
+        sc,
+        it: daeun.items[i]
+      }));
+
+      // Smooth cubic bezier path
+      let lineD = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i];
+        const p1 = pts[i + 1];
+        const cx = ((p0.x + p1.x) / 2).toFixed(1);
+        lineD += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+      }
+      const areaD = `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+      const svgHtml = `
+        <div style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <strong style="font-size:13.5px; color:#231A2E;">📈 인생 흐름 · 직업적 성취 곡선 (대운 기준 · ${cityStr})</strong>
+            <span style="font-size:11px; color:#655972;">* 해석용 시각화 곡선 (높을수록 성취·결실 흐름 강함)</span>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block; background:#FFFFFF; border:1px solid #E6DDD0; border-radius:12px;">
+            <defs>
+              <linearGradient id="lifeAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C86D51" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#C86D51" stop-opacity="0.03"/>
+              </linearGradient>
+            </defs>
+            <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#EFE8DD" stroke-dasharray="4 4"/>
+            <line x1="${padL}" y1="${padT + plotH * 0.5}" x2="${W - padR}" y2="${padT + plotH * 0.5}" stroke="#EFE8DD" stroke-dasharray="4 4"/>
+            <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#DDD2C3"/>
+            <text x="6" y="${padT + 4}" font-size="10" fill="#8C7E96">상승</text>
+            <text x="6" y="${padT + plotH * 0.5 + 4}" font-size="10" fill="#8C7E96">안정</text>
+            <text x="6" y="${padT + plotH + 4}" font-size="10" fill="#8C7E96">다짐</text>
+            <path d="${areaD}" fill="url(#lifeAreaGrad)"/>
+            <path d="${lineD}" fill="none" stroke="#C86D51" stroke-width="3" stroke-linecap="round"/>
+            ${pts.map(p => {
+              const cur = p.it.isCurrent;
+              return `${cur ? `<line x1="${p.x.toFixed(1)}" y1="${padT - 6}" x2="${p.x.toFixed(1)}" y2="${padT + plotH}" stroke="#C86D51" stroke-width="1.5" stroke-dasharray="3 3"/>` : ''}
+                <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${cur ? 6.5 : 4}" fill="${cur ? '#C86D51' : '#FFFFFF'}" stroke="#C86D51" stroke-width="2.2"/>
+                ${cur ? `<rect x="${(p.x - 19).toFixed(1)}" y="${(p.y - 25).toFixed(1)}" width="38" height="17" rx="8.5" fill="#C86D51"/><text x="${p.x.toFixed(1)}" y="${(p.y - 13).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">현재</text>` : ''}
+                <text x="${p.x.toFixed(1)}" y="${(padT + plotH + 16).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="${cur ? '800' : '600'}" fill="${cur ? '#C86D51' : '#362C42'}">${STEMS_KR[p.it.s]}${BRANCHES_KR[p.it.b]}</text>
+                <text x="${p.x.toFixed(1)}" y="${(padT + plotH + 30).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#7A6D84">${p.it.age}세~</text>`;
+            }).join('')}
+          </svg>
+        </div>`;
+
+      document.getElementById('timelineBox').innerHTML = svgHtml + (isMinji
+        ? `<div style="font-size:13.5px; font-weight:800; color:#C86D51; margin-bottom:6px;">① 사주명리학 기준 (10년 대운 + 세운)</div>
+           <div class="dasha-row"><span>2014~2023</span><div class="dasha-bar"><span style="width:60%; background:#9B8E82"></span></div><span style="text-align:right; color:#666">신미 대운</span></div>
+           <div class="dasha-row"><strong>2024~2033 ★</strong><div class="dasha-bar"><span style="width:88%; background:#C86D51"></span></div><span style="text-align:right; color:#C86D51; font-weight:700">임신 대운</span></div>
+           <div class="dasha-row"><span>2034~2043</span><div class="dasha-bar"><span style="width:100%; background:#4A7C6F"></span></div><span style="text-align:right; color:#4A7C6F; font-weight:600">계유 대운</span></div>
+           <p style="font-size:12.5px; color:#5A4D66; margin:4px 0 14px;">현재 임신(壬申) 대운(정관·정재)으로 감수성을 ‘현실의 역할·수익’으로 전환하는 10년. 특히 <strong>2028 무신 · 2029 기유</strong>에 수익 결실이 또렷해져요.</p>
+
+           <div style="font-size:13.5px; font-weight:800; color:#6E56A3; margin-bottom:6px;">② 인도점성술(베딕) 기준 (빔쇼타리 다샤)</div>
+           <div class="dasha-row"><span>2019~26.03</span><div class="dasha-bar"><span style="width:45%; background:#9B8E82"></span></div><span style="text-align:right; color:#666">화성 대운</span></div>
+           <div class="dasha-row"><strong>2026~2044 ★</strong><div class="dasha-bar"><span style="width:90%; background:#6E56A3"></span></div><span style="text-align:right; color:#6E56A3; font-weight:700">라후 대운</span></div>
+           <div class="dasha-row"><span>2044~2060</span><div class="dasha-bar"><span style="width:100%; background:#4A7C6F"></span></div><span style="text-align:right; color:#4A7C6F; font-weight:600">목성 대운</span></div>
+           <p style="font-size:12.5px; color:#5A4D66; margin:4px 0 14px;">• <strong>2026.03~2028.11 (라후-라후 소운):</strong> 온라인·SNS·콘텐츠 실험 및 데이터 축적기<br />• <strong>2028.11~2031.04 (라후-목성 소운):</strong> 수익·평판·인연이 안정적으로 자리 잡는 시기<br />• <strong>2031.04~2034.02 (라후-토성 소운):</strong> 전문 브랜드·체계가 단단하게 굳는 시기</p>
+
+           <div style="font-size:13.5px; font-weight:800; color:#47689C; margin-bottom:6px;">③ 서양점성술 기준 (태양 양자리 · 성숙기 흐름)</div>
+           <div class="dasha-row"><span>30대 중반~</span><div class="dasha-bar"><span style="width:74%; background:#47689C"></span></div><span style="text-align:right; color:#47689C; font-weight:700">자립·재정비</span></div>
+           <div class="dasha-row"><span>40대 초반</span><div class="dasha-bar"><span style="width:95%; background:#C86D51"></span></div><span style="text-align:right; color:#C86D51; font-weight:700">영향력 확장</span></div>
+           <p style="font-size:12.5px; color:#5A4D66; margin:4px 0 0;">남의 기대에 맞추던 시기를 지나 <strong>‘내가 주도하는 내 삶의 판’</strong>을 직접 짜기 시작하는 전환점이에요. 작은 시도를 두려워하지 말고 양자리 특유의 첫 발을 먼저 떼어 보시는 게 핵심이에요.</p>`
+        : `<div style="font-size:13.5px; font-weight:800; color:#C86D51; margin-bottom:6px;">① 사주명리학 기준 (현재 대운)</div>
+           <div class="dasha-row"><strong>${curD.age}세~${curD.age+9}세</strong><div class="dasha-bar"><span style="width:82%; background:#C86D51"></span></div><span style="text-align:right; color:#C86D51; font-weight:700">${STEMS_KR[curD.s]}${BRANCHES_KR[curD.b]} 대운</span></div>
+           <p style="font-size:12.5px; color:#5A4D66; margin:4px 0 12px;">${DAEUN_THEME[curBEl]}</p>
+
+           <div style="font-size:13.5px; font-weight:800; color:#6E56A3; margin-bottom:6px;">② 인도점성술(베딕) 기준 (큰 물줄기)</div>
+           <p style="font-size:12.5px; color:#5A4D66; margin:0 0 12px;">현재 1~2년은 방향을 실험하고 내 리듬을 찾는 구간, 이후 3~5년은 검증된 영역에서 안정감과 신뢰가 쌓이는 흐름이에요. (정밀 출생 도시 반영 시 빔쇼타리 대운·소운 날짜까지 확정 가능)</p>
+
+           <div style="font-size:13.5px; font-weight:800; color:#47689C; margin-bottom:6px;">③ 서양점성술 기준 (${westSign} 에너지)</div>
+           <p style="font-size:12.5px; color:#5A4D66; margin:0;">${westSign}의 타고난 의지와 ${mbti}의 생활 습관이 맞물리는 시기예요. 남과 비교하기보다 내 속도에 맞는 작은 성취를 쌓을 때 가장 크게 빛나요.</p>`);
+
+      // Golden Peaks TOP 3 & Caution Periods
+      const rankedDaeun = daeun.items
+        .map((it, idx) => ({ it, sc: scores[idx] }))
+        .sort((a, b) => b.sc - a.sc);
+      const top3 = rankedDaeun.slice(0, 3);
+      const low2 = rankedDaeun.slice(-2).reverse();
+
+      document.getElementById('peakGrid').innerHTML = isMinji
+        ? `<div class="pk-card gold">
+             <div class="pk-title">🏆 인생 황금기 TOP 3</div>
+             <ul>
+               <li><strong>2034~2043 (46~55세 · 계유 대운)</strong> 원국에 비어 있던 금(재성)과 수(관성)가 완성되며 전문성과 수익이 가장 무르익는 전성기</li>
+               <li><strong>2028~2031 (라후-목성 소운 · 무신·기유년)</strong> 그동안 쌓은 콘텐츠·후기가 실제 매출·단골·안정된 인연으로 연결되는 도약기</li>
+               <li><strong>2024~2033 (36~45세 · 임신 대운)</strong> 감수성과 이야기 재능을 현실의 역할·내 브랜드로 전환시키는 결정적 10년</li>
+             </ul>
+           </div>
+           <div class="pk-card caution">
+             <div class="pk-title">⚠️ 조심할 구간 (번아웃·금전·관계)</div>
+             <ul>
+               <li><strong>생각 과부하 & 완벽주의 구간:</strong> 시작 전부터 너무 오래 재면 타이밍을 놓쳐요. “70% 완성으로 먼저 올리기”가 최고의 방어예요.</li>
+               <li><strong>감정노동 & 무료 퍼주기 주의:</strong> 딱한 사정 때문에 가격을 깎거나 무리한 요구를 받으면 금방 방전돼요. 경계선부터 먼저 세워 주세요.</li>
+               <li><strong>큰돈 묶이는 선택 신중:</strong> 2026~2027년은 큰 투자·보증보다 작은 현금흐름과 내 콘텐츠 자산을 가볍게 키우는 게 유리해요.</li>
+             </ul>
+           </div>`
+        : `<div class="pk-card gold">
+             <div class="pk-title">🏆 인생 황금기 TOP 3 (대운 점수 기준)</div>
+             <ul>
+               ${top3.map(x => `<li><strong>${x.it.age}세~${x.it.age+9}세 (${x.it.startY}~${x.it.endY}) · ${STEMS_KR[x.it.s]}${BRANCHES_KR[x.it.b]} 대운</strong> ${SIPSEONG_EASY[getSipseong(meStem, x.it.s)]}의 힘이 크게 살아나는 시기</li>`).join('')}
+             </ul>
+           </div>
+           <div class="pk-card caution">
+             <div class="pk-title">⚠️ 조심할 구간 (체력·균형 관리)</div>
+             <ul>
+               ${low2.map(x => `<li><strong>${x.it.age}세~${x.it.age+9}세 (${x.it.startY}~${x.it.endY}) · ${STEMS_KR[x.it.s]}${BRANCHES_KR[x.it.b]} 대운</strong> 무리한 확장보다 체력·관계 경계선·기본기를 다지면 오히려 다음 도약의 발판이 돼요.</li>`).join('')}
+               <li><strong>공통 팁:</strong> ${zeroKey ? ZERO_RX[zeroKey] : '무리하게 속도를 올리기보다 내 컨디션 리듬을 먼저 지켜 주세요.'}</li>
+             </ul>
+           </div>`;
+
+      // 2027 (정미년) 12개월 월운 (1월=辛丑(2026 丙午년 끝) · 2월=壬寅 ~ 12월=壬子)
+      const MONTHS_2027 = [
+        { m: '1월',  gz: '신축(辛丑)', s: 7, b: 1 },
+        { m: '2월',  gz: '임인(壬寅)', s: 8, b: 2 },
+        { m: '3월',  gz: '계묘(癸卯)', s: 9, b: 3 },
+        { m: '4월',  gz: '갑진(甲辰)', s: 0, b: 4 },
+        { m: '5월',  gz: '을사(乙巳)', s: 1, b: 5 },
+        { m: '6월',  gz: '병오(丙午)', s: 2, b: 6 },
+        { m: '7월',  gz: '정미(丁未)', s: 3, b: 7 },
+        { m: '8월',  gz: '무신(戊申)', s: 4, b: 8 },
+        { m: '9월',  gz: '기유(己酉)', s: 5, b: 9 },
+        { m: '10월', gz: '경술(庚戌)', s: 6, b: 10 },
+        { m: '11월', gz: '신해(辛亥)', s: 7, b: 11 },
+        { m: '12월', gz: '임자(壬子)', s: 8, b: 0 }
+      ];
+      const MONTH_ACTION = {
+        '식신': { cls: 'go',   lbl: 'GO',   tip: '콘텐츠·아이디어 표현력 UP! 새로 만들기 좋은 달' },
+        '상관': { cls: 'go',   lbl: 'GO',   tip: '반응·화제성 상승! 홍보·실험·전환 시도 추천' },
+        '편재': { cls: 'go',   lbl: 'GO',   tip: '수입 기회·활동 반경 확장! 부수입 체크' },
+        '정재': { cls: 'go',   lbl: 'GO',   tip: '알찬 결실·정산·예산 관리에 딱 맞는 달' },
+        '정관': { cls: 'go',   lbl: 'GO',   tip: '역할·신용 상승! 지원·계약·자격 마무리' },
+        '비견': { cls: 'mid',  lbl: '다짐', tip: '내 기준 재정비! 무리한 비교는 잠시 스톱' },
+        '정인': { cls: 'mid',  lbl: '다짐', tip: '공부·휴식·지원군 확보에 유리한 달' },
+        '편인': { cls: 'rest', lbl: 'REST', tip: '생각 과부하 주의! 기획 메모 후 푹 쉬어가기' },
+        '겁재': { cls: 'rest', lbl: 'REST', tip: '지출·감정 소모 조심! 큰 결정은 한 템포 늦추기' },
+        '편관': { cls: 'rest', lbl: 'REST', tip: '체력·멘탈 과부하 주의! 일 양을 줄이고 회복 우선' }
+      };
+
+      document.getElementById('monthGrid2027').innerHTML = MONTHS_2027.map(mo => {
+        const sip = getSipseong(meStem, mo.s);
+        const info = MONTH_ACTION[sip];
+        return `<div class="m-card ${info.cls}">
+          <div class="m-top">
+            <span class="m-num">2027.${mo.m}</span>
+            <span class="m-tag ${info.cls}">${info.lbl}</span>
+          </div>
+          <div class="m-gz">${mo.gz} · ${sip}</div>
+          <div class="m-tip">${info.tip}</div>
+        </div>`;
+      }).join('');
+
+      // Closing Life Manual Summary
+      document.getElementById('manualBox').innerHTML = isMinji
+        ? `<h3 class="manual-title">📖 민지님 인생 사용설명서 · 한 장 총정리</h3>
+           <ul class="manual-list">
+             <li><strong>타고난 무기</strong> 사람의 말 너머 속마음을 읽는 <strong>정화 촛불 + INFP 직관</strong>. 억지로 꾸미지 않은 진심 어린 이야기가 제일 큰 자산이에요.</li>
+             <li><strong>돈 버는 공식</strong> 몸을 갈아 넣는 노동이 아니라, <strong>글·음성·상담·콘텐츠</strong>로 공감 경험을 구조화해 온라인에 쌓을 때 가장 크게 열려요.</li>
+             <li><strong>사랑·관계 법칙</strong> 속으로 참다가 한 번에 끊지 말고, 서운함이 <strong>30%일 때 한 문장</strong>으로 먼저 말하면 오래 가는 따뜻한 인연만 남아요.</li>
+             <li><strong>에너지 관리</strong> 완벽주의가 올라오는 밤엔 생각을 멈추고 몸을 움직이는 취미(춤·산책·따뜻한 차)로 땅(토) 기운을 환기해 주세요.</li>
+             <li><strong>지금 당장 1가지</strong> 2027년은 완벽한 결과물보다 <strong>작은 시도 → 반응 수집 → 반복</strong>의 해! “70%만 돼도 먼저 올린다”를 올해의 주문으로 써 보세요.</li>
+           </ul>
+           <p class="manual-end">어둠이 깊을수록 촛불은 더 또렷하게 빛나요. 민지님의 속도는 틀린 게 아니라, 가장 오래 가는 빛의 속도예요.</p>`
+        : `<h3 class="manual-title">📖 ${callName} 인생 사용설명서 · 한 장 총정리</h3>
+           <ul class="manual-list">
+             <li><strong>타고난 무기</strong> ${dmInfo.img}의 결에 ${mbti}의 감각이 더해진 기질. 가장 잘하는 일을 나만의 말로 표현할 때 힘이 커져요.</li>
+             <li><strong>일·수익 공식</strong> 원국에서 가장 강한 <strong>${SIPSEONG_EASY[mainSip]}</strong>의 장점을 살려, 반복해서 쌓을 수 있는 작은 구조부터 만드는 게 유리해요.</li>
+             <li><strong>사랑·관계 법칙</strong> 갈등이 커지기 전에 감정을 한 문장으로 짧게 번역해 전하고, 나답지 않게 억지로 맞추는 관계에는 건강한 거리를 두세요.</li>
+             <li><strong>에너지 관리</strong> ${zeroKey ? ZERO_RX[zeroKey] : '과열되는 시기엔 속도를 살짝 낮추고 회복 루틴을 먼저 지켜 주세요.'}</li>
+             <li><strong>2027년 한 줄 전략</strong> 위의 월운에서 <strong>GO</strong>로 표시된 달에 실행·홍보·지원을 모으고, <strong>REST</strong> 달에는 쉬고 정비하며 리듬을 지켜 보세요.</li>
+           </ul>
+           <p class="manual-end">${callName}의 삶은 남과 같은 속도표로 재단할 필요가 없어요. 내 결을 아는 것만으로도 이미 절반은 성공이에요.</p>`;
+
+      // Apply lock state
+      document.querySelectorAll('.lockable').forEach(el => {
+        el.classList.toggle('is-locked', !isUnlocked);
+      });
+      const toggleBtn = document.getElementById('btnTogglePaid');
+      const statusEl = document.getElementById('tierStatus');
+      if (isUnlocked) {
+        toggleBtn.classList.add('unlocked');
+        toggleBtn.textContent = '🔒 고객 화면(잠금)으로 보기';
+        statusEl.innerHTML = '현재 화면: <strong>사장님 전체 미리보기 (유료 섹션 모두 열림)</strong>';
+      } else {
+        toggleBtn.classList.remove('unlocked');
+        toggleBtn.textContent = '🔓 사장님 미리보기 (전체 열기)';
+        statusEl.innerHTML = '현재 화면: <strong>고객 미리보기 (무료 공개 + 유료 잠금)</strong>';
+      }
+    }
+
+    document.getElementById('inNoTime').addEventListener('change', (e) => {
+      document.getElementById('inTime').disabled = e.target.checked;
+    });
+
+    document.getElementById('btnGenerate').addEventListener('click', () => {
+      render();
+      const nm = (document.getElementById('inName').value || '회원').trim();
+      const ds = document.getElementById('inDate').value || '';
+      const mb = document.getElementById('inMbti').value;
+      const fb = document.getElementById('genFeedback');
+      fb.textContent = `✅ ${nm}님 (${ds} · ${mb}) 보고서로 업데이트됐어요!`;
+      fb.style.display = 'block';
+      document.getElementById('letterHeadline').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('btnLoadMinji').addEventListener('click', () => {
+      document.getElementById('inName').value = '민지';
+      document.getElementById('inDate').value = '1989-04-17';
+      document.getElementById('inTime').value = '07:06';
+      document.getElementById('inCity').value = '서울';
+      document.getElementById('inNoTime').checked = false;
+      document.getElementById('inTime').disabled = false;
+      document.getElementById('inGender').value = 'F';
+      document.getElementById('inMbti').value = 'INFP';
+      const fb = document.getElementById('genFeedback');
+      fb.textContent = '✅ 민지님 예시(1989-04-17 · 정화 丁未 · INFP)로 돌아왔어요!';
+      fb.style.display = 'block';
+      render();
+    });
+
+    document.getElementById('btnTogglePaid').addEventListener('click', () => {
+      isUnlocked = !isUnlocked;
+      render();
+    });
+
+    const modal = document.getElementById('payModal');
+    const codeInput = document.getElementById('unlockCodeInput');
+    const codeError = document.getElementById('codeError');
+    document.querySelectorAll('.open-modal-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        codeError.style.display = 'none';
+        modal.classList.add('open');
+      });
+    });
+    document.getElementById('btnCloseModal').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('btnUnlockFromModal').addEventListener('click', () => {
+      const val = (codeInput.value || '').trim().toUpperCase();
+      if (val === ACCESS_CODE) {
+        isUnlocked = true;
+        localStorage.setItem('paidUnlocked', 'true');
+        codeError.style.display = 'none';
+        codeInput.value = '';
+        modal.classList.remove('open');
+        render();
+      } else {
+        codeError.style.display = 'block';
+      }
+    });
+    codeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btnUnlockFromModal').click();
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    if (location.search.indexOf('preview=1') !== -1) { document.getElementById('ownerTierBar').style.display = 'flex'; }
+    render();
+  </script>
+</body>
+</html>
