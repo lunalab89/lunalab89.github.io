@@ -2226,6 +2226,8 @@
         let chosen = (LAND_MATRIX[meEl] && LAND_MATRIX[meEl][seasonKey]) || 'landscape-dusk.jpg';
         if (meStem === 7) {
           chosen = `land-shin-${seasonKey}.jpg`;
+        } else if (meStem === 5) {
+          chosen = `land-gi-${seasonKey}.jpg`;
         } else if (meEl === 'wood' && seasonKey === 'winter' && counts.fire >= 2) {
           chosen = 'land-wood-winter-fire.jpg';
         }
@@ -2315,12 +2317,18 @@
             metal:  `${sKeyH}의 단단한 원석을 뜨겁게 녹여 보석으로 빚어 내는 불꽃 같은 분이에요`,
             none:   `${sKeyH}의 공기를 부드럽게 데우며 주변을 밝히는 따뜻한 촛불·등불 같은 분이에요`
           },
-          earth: {
-            fire:   `${sKeyH}의 뜨거운 햇살을 온몸에 품어 만물을 키워 내는 너른 대지 같은 분이에요`,
-            water:  `${sKeyH}의 맑은 물을 품어 풍요로운 정원으로 가꾸어 가는 촉촉한 흙 같은 분이에요`,
-            wood:   `${sKeyH}의 푸른 나무와 꽃을 든든하게 지켜 내는 비옥한 산맥 같은 분이에요`,
-            metal:  `${sKeyH}의 깊은 땅속에 귀한 보석과 원석을 품고 있는 묵직한 대지 같은 분이에요`,
-            none:   `${sKeyH}의 흔들림 속에서도 변치 않고 중심을 잡아 주는 넓은 땅 같은 분이에요`
+          earth: (meStem === 5) ? {
+            fire:   `${sKeyH}의 따스한 햇살 아래 꽃과 곡식을 알차게 키워 내는 비옥한 밭흙 같은 분이에요`,
+            water:  `${sKeyH}의 맑은 이슬과 물기를 머금어 생기 있게 가꾸어진 정원 같은 분이에요`,
+            wood:   `${sKeyH}의 어린 풀잎과 꽃나무를 다정하게 품어 키우는 따뜻한 논밭 같은 분이에요`,
+            metal:  `${sKeyH}의 고운 흙 속에 반짝이는 보석과 열매를 조용히 길러 내는 정원 흙 같은 분이에요`,
+            none:   `${sKeyH}의 잔잔한 온기 속에서 사람들을 편안하게 품어 주는 따뜻한 밭흙·정원 같은 분이에요`
+          } : {
+            fire:   `${sKeyH}의 뜨거운 햇살을 온몸에 품어 만물을 키워 내는 묵직한 큰 산 같은 분이에요`,
+            water:  `${sKeyH}의 맑은 계곡물을 품어 풍요로운 풍경을 이루는 너른 대지 같은 분이에요`,
+            wood:   `${sKeyH}의 울창한 숲과 나무를 든든하게 지켜 내는 비옥한 산맥 같은 분이에요`,
+            metal:  `${sKeyH}의 깊은 산속에 귀한 보석과 원석을 품고 있는 묵직한 바위산 같은 분이에요`,
+            none:   `${sKeyH}의 흔들림 속에서도 변치 않고 중심을 잡아 주는 넓은 산·대지 같은 분이에요`
           },
           metal: {
             fire:   `${sKeyH}의 뜨거운 불길 속에서 단단하게 제련되어 빛나는 보석 같은 분이에요`,
