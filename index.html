@@ -2236,10 +2236,13 @@
           ? 'fire'
           : ((subEntry && subEntry[1] >= 2) ? subEntry[0] : null);
         let chosen = (LAND_MATRIX[meEl] && LAND_MATRIX[meEl][seasonKey]) || 'landscape-dusk.jpg';
+        const monthIsWater = (STEM_EL[monthPillar.s] === 'water' || BRANCH_EL[monthPillar.b] === 'water');
         if (meStem === 7) {
           chosen = `land-shin-${seasonKey}.jpg`;
         } else if (meStem === 5) {
           chosen = `land-gi-${seasonKey}.jpg`;
+        } else if (meStem === 2) {
+          chosen = (seasonKey === 'winter' || monthIsWater) ? 'land-byeong-winter-sea.jpg' : `land-byeong-${seasonKey}.jpg`;
         } else if (meEl === 'wood' && seasonKey === 'winter' && counts.fire >= 2) {
           chosen = 'land-wood-winter-fire.jpg';
         }
