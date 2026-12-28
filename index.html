@@ -1482,7 +1482,7 @@
         <div class="letter-eyebrow" id="letterEyebrow">언니가 먼저 건네는 첫마디 · 무료 리포트</div>
         <h2 class="letter-headline" id="letterHeadline">보고서를 불러오는 중이에요...</h2>
         <p class="letter-body" id="letterBody"></p>
-        <img class="mulsa-art" src="img/landscape-dusk.jpg" alt="물상론으로 그린 풍경" />
+        <img id="mulsaArtImg" class="mulsa-art" src="img/landscape-dusk.jpg" alt="물상론으로 그린 풍경" />
         <div class="letter-mulsa" id="letterMulsa"></div>
         <div class="letter-sharp" id="letterSharp"></div>
       </article>
@@ -1987,6 +1987,12 @@
         const elFileMap = { wood: 'el-wood.jpg', fire: 'el-fire.jpg', earth: 'el-earth.jpg', metal: 'el-metal.jpg', water: 'el-water.jpg' };
         heroElImg.src = `img/${elFileMap[meEl] || 'el-fire.jpg'}`;
         heroElImg.alt = `${dmInfo.img} 오행 일러스트`;
+      }
+      const mulsaArtImg = document.getElementById('mulsaArtImg');
+      if (mulsaArtImg) {
+        const landMap = { wood: 'landscape-wood.jpg', fire: 'landscape-dusk.jpg', earth: 'landscape-earth.jpg', metal: 'landscape-metal.jpg', water: 'landscape-water.jpg' };
+        mulsaArtImg.src = `img/${landMap[meEl] || 'landscape-dusk.jpg'}`;
+        mulsaArtImg.alt = `${dmInfo.img} 물상론 풍경`;
       }
       document.getElementById('letterEyebrow').textContent = `${callName}에게 먼저 건네는 첫마디 · 무료 리포트`;
       if (isMinji) {
