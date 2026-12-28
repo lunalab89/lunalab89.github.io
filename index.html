@@ -2319,8 +2319,8 @@
         '괴강살':   { sharp: '부드러워 보여도 핵심에선 절대 흔들리지 않는 단단한 중심과 카리스마가 있어요.', career: '독립 사업·리드·전문 자격직처럼 내가 기준을 세우고 판을 주도할 때 가장 큰 성취가 따라와요.', love: '존경할 수 없는 사람한텐 쉽게 마음을 안 여는 편이라, 서로의 영역을 지켜 주는 대등한 관계에서 빛나요.' },
         '현침살':   { sharp: '한마디를 해도 핵심을 바늘처럼 콕 집어내는 예리한 시선을 가졌어요.', career: '글·편집·디자인·의료·상담·IT처럼 정교한 손길과 날카로운 분석이 필요한 분야에 잘 맞아요.', love: '서운할 때 말 한마디가 의도보다 날카롭게 나갈 수 있어, 감정 올라온 날엔 한 템포 쉬고 말하면 관계가 더 따뜻해져요.' }
       };
-      const _sharpShinsal = shinsalList.length
-        ? `<div style="margin-top:9px; padding-top:8px; border-top:1px dashed rgba(242,210,155,.32); font-size:12.6px; color:#F2D29B;">✨ <strong>신살 양념 (${shinsalList.slice(0,2).join(' · ')}):</strong> ${SHINSAL_META[shinsalList[0]].sharp}</div>`
+      const _easyShinsalLine = shinsalList.length
+        ? `\n• 신살 포인트 (${shinsalList.slice(0,3).join(' · ')}) — ${shinsalList.slice(0,2).map(s => `${s}: ${SHINSAL_META[s].sharp}`).join(' ')}`
         : '';
 
       document.getElementById('letterEyebrow').textContent = `${callName}에게 먼저 건네는 첫마디 · 무료 리포트`;
@@ -2333,7 +2333,7 @@
         document.getElementById('letterMulsa').innerHTML =
           `<strong>🎨 물상론으로 그린 민지님의 풍경 (만세력 8글자)</strong><br/>한낮의 열기를 품은 <strong>따뜻한 밭과 불씨(년주 기사·己巳)</strong>를 배경으로, 넓은 <strong>산과 수분 머금은 대지(월주 무진·戊辰)</strong>가 커다란 무대처럼 펼쳐져 있어요. 그 한가운데, 한여름 마른 정원 흙(<strong>일지 미·未</strong>) 위에 <strong>맑은 촛불·등불(일간 정·丁)</strong> 하나가 조용히 켜져 있는 풍경이에요. 그리고 말년과 속마음의 자리엔 새벽녘 <strong>맑은 이슬비(시간 계·癸)</strong>가 내려 <strong>어린 풀잎(시지 묘·卯)</strong>을 적시며 촛불 곁에서 잔잔히 숨을 불어 넣어 주고 있어요.<br/><br/>모아 놓고 보면 <em>“넓고 따뜻한 흙으로 둘러싸인 밤의 정원, 테이블 위 작은 등불 하나에 사람들이 마음의 겉옷을 벗고 속마음을 털어놓는 장면”</em>에 가까워요. 다만 흙(무·기·진·미)이 네 글자나 돼서, 혼자 생각과 걱정을 오래 굴리다 보면 정작 내 불빛(정화)이 빨리 지치기 쉬우니 <strong>계수(이슬)·묘목(풀잎)처럼 마음을 환기해 주는 글·대화·취미</strong>가 큰 숨통이 돼요.`;
         document.getElementById('letterSharp').innerHTML =
-          `⚡ <strong>촌철살인 한 마디:</strong> 겉으론 다 들어주고 공감해 주는 다정한 사람 같지만, 머릿속으론 이미 상대 말의 앞뒤 모순과 진심 여부까지 다 스캔해 둔 상태예요. 억지로 친절한 척은 오래 못 해서 한 번 마음이 식으면 소리도 없이 정리하고, 사실은 “나를 진짜로 아는 소수에게만 맨얼굴을 보여 주는” 꽤 까다로운 감성파예요. 혼자 다 짊어지려다 방전되지 않도록, 오늘은 내 마음의 불빛부터 먼저 돌봐 주세요.${_sharpShinsal}`;
+          `⚡ <strong>촌철살인 한 마디:</strong> 겉으론 다 들어주고 공감해 주는 다정한 사람 같지만, 머릿속으론 이미 상대 말의 앞뒤 모순과 진심 여부까지 다 스캔해 둔 상태예요. 억지로 친절한 척은 오래 못 해서 한 번 마음이 식으면 소리도 없이 정리하고, 사실은 “나를 진짜로 아는 소수에게만 맨얼굴을 보여 주는” 꽤 까다로운 감성파예요. 혼자 다 짊어지려다 방전되지 않도록, 오늘은 내 마음의 불빛부터 먼저 돌봐 주세요.`;
       } else {
         const STEM_IMG = ['큰 나무','어린 풀잎','태양','촛불','큰 산','밭흙','원석','보석','큰 강','이슬비'];
         const BR_IMG = ['한밤 샘물','얼어붙은 흙','초봄 숲','봄 꽃밭','촉촉한 대지','여름 불씨','한낮 들판','뜨거운 정원','단단한 바위','세공된 보석','가을 언덕','깊은 겨울 바다'];
@@ -2414,7 +2414,7 @@
         document.getElementById('letterMulsa').innerHTML =
           `<strong>🎨 물상론으로 그린 ${callName}의 풍경 (만세력 글자)</strong><br/>${MULSA_BY_STEM[meStem]}<br/><span style="display:block; margin-top:8px; font-size:12.6px; color:#5A4D66;">${pLine}</span>`;
         document.getElementById('letterSharp').innerHTML =
-          `⚡ <strong>촌철살인 한 마디:</strong> ${SHARP_BY_STEM[meStem]}${_sharpShinsal}`;
+          `⚡ <strong>촌철살인 한 마디:</strong> ${SHARP_BY_STEM[meStem]}`;
       }
 
       // 2. Pillars Grid
@@ -2470,8 +2470,8 @@
         : '없음 (오행이 골고루 균형을 이루어 한쪽으로 크게 치우치지 않는 편이에요.)';
 
       document.getElementById('sajuEasyNote').textContent = isMinji
-        ? `쉽게 풀어 보면요:\n• 토(흙) 4개 — 식신·상관 폭발! 말로 풀어내고, 글을 쓰고, 상대 감정을 스토리로 번역하는 재능이 진짜 커요. 억지로 참으면 속이 답답해지기 쉬우니까 ‘표현하는 일’이 숨통이에요.\n• 화(불) 2개 — 정화 촛불: 한 사람에게 집중할 때 온기가 가장 깊게 전해져요. 대량 공장식 일보다 진심 어린 1:1 공감이 훨씬 잘 맞아요.\n• 금(쇠) 0개 (표면) — 결단력과 선 긋기가 조금 무뎌지기 쉬워, 선택 앞에서 망설이거나 거절·마감·가격표 붙이기를 미루곤 해요. 체크리스트와 기준을 미리 적어 두면 훨씬 단단해져요.`
-        : `쉽게 풀어 보면요:\n• 가장 강한 기운: ${EL_INFO[topEl].name} (${counts[topEl]}개) — 평소 삶에서 ‘${EL_INFO[topEl].desc}’ 쪽으로 에너지가 자연스럽게 쏠려요.\n• 비어 있는 기운: ${zeroTraitText}\n• 일간(${STEMS[meStem]}) 핵심: ${dmInfo.kw}`;
+        ? `쉽게 풀어 보면요:\n• 토(흙) 4개 — 식신·상관 폭발! 말로 풀어내고, 글을 쓰고, 상대 감정을 스토리로 번역하는 재능이 진짜 커요. 억지로 참으면 속이 답답해지기 쉬우니까 ‘표현하는 일’이 숨통이에요.\n• 화(불) 2개 — 정화 촛불: 한 사람에게 집중할 때 온기가 가장 깊게 전해져요. 대량 공장식 일보다 진심 어린 1:1 공감이 훨씬 잘 맞아요.\n• 금(쇠) 0개 (표면) — 결단력과 선 긋기가 조금 무뎌지기 쉬워, 선택 앞에서 망설이거나 거절·마감·가격표 붙이기를 미루곤 해요. 체크리스트와 기준을 미리 적어 두면 훨씬 단단해져요.${_easyShinsalLine}`
+        : `쉽게 풀어 보면요:\n• 가장 강한 기운: ${EL_INFO[topEl].name} (${counts[topEl]}개) — 평소 삶에서 ‘${EL_INFO[topEl].desc}’ 쪽으로 에너지가 자연스럽게 쏠려요.\n• 비어 있는 기운: ${zeroTraitText}\n• 일간(${STEMS[meStem]}) 핵심: ${dmInfo.kw}${_easyShinsalLine}`;
 
       // 3-2. Detailed Saju Personality Cards
       const topSipCounts = {};
