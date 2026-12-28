@@ -1990,9 +1990,22 @@
       }
       const mulsaArtImg = document.getElementById('mulsaArtImg');
       if (mulsaArtImg) {
-        const landMap = { wood: 'landscape-wood.jpg', fire: 'landscape-dusk.jpg', earth: 'landscape-earth.jpg', metal: 'landscape-metal.jpg', water: 'landscape-water.jpg' };
-        mulsaArtImg.src = `img/${landMap[meEl] || 'landscape-dusk.jpg'}`;
-        mulsaArtImg.alt = `${dmInfo.img} 물상론 풍경`;
+        const mb = monthPillar.b;
+        const seasonKey = (mb === 2 || mb === 3 || mb === 4) ? 'spring'
+          : (mb === 5 || mb === 6 || mb === 7) ? 'summer'
+          : (mb === 8 || mb === 9 || mb === 10) ? 'autumn'
+          : 'winter';
+        const SEASON_LABEL = { spring: '봄', summer: '여름', autumn: '가을', winter: '겨울' };
+        const LAND_MATRIX = {
+          wood:  { spring: 'landscape-wood.jpg',       summer: 'land-wood-summer.jpg',  autumn: 'land-wood-autumn.jpg',  winter: 'land-wood-winter.jpg' },
+          fire:  { spring: 'landscape-dusk.jpg',       summer: 'land-fire-summer.jpg',  autumn: 'land-fire-autumn.jpg',  winter: 'land-fire-winter.jpg' },
+          earth: { spring: 'land-earth-spring.jpg',    summer: 'land-earth-summer.jpg', autumn: 'landscape-earth.jpg',   winter: 'land-earth-winter.jpg' },
+          metal: { spring: 'land-metal-spring.jpg',    summer: 'land-metal-summer.jpg', autumn: 'landscape-metal.jpg',   winter: 'land-metal-winter.jpg' },
+          water: { spring: 'land-water-spring.jpg',    summer: 'land-water-summer.jpg', autumn: 'land-water-autumn.jpg', winter: 'landscape-water.jpg' }
+        };
+        const chosen = (LAND_MATRIX[meEl] && LAND_MATRIX[meEl][seasonKey]) || 'landscape-dusk.jpg';
+        mulsaArtImg.src = `img/${chosen}`;
+        mulsaArtImg.alt = `${SEASON_LABEL[seasonKey]} · ${dmInfo.img} 물상론 풍경`;
       }
       document.getElementById('letterEyebrow').textContent = `${callName}에게 먼저 건네는 첫마디 · 무료 리포트`;
       if (isMinji) {
