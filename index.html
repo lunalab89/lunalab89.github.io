@@ -2098,12 +2098,20 @@
         const capEl = document.getElementById('mulsaCaption');
         if (capEl) {
           const mbChar = BRANCHES[monthPillar.b];
-          const heroImgLabel = meStem === 7 ? '세공된 보석·칼날(辛金)' : dmInfo.img;
+          const STEM_CAP_LABEL = [
+            '큰 나무(甲木)', '어린 풀잎·꽃(乙木)',
+            '따뜻한 태양·큰 불(丙火)', '은은한 촛불·등불(丁火)',
+            '묵직한 큰 산(戊土)', '따뜻한 밭흙·정원(己土)',
+            '단단한 원석·바위산(庚金)', '세공된 보석·칼날(辛金)',
+            '드넓은 강물·바다(壬水)', '맑은 이슬비·샘물(癸水)'
+          ];
+          const heroImgLabel = STEM_CAP_LABEL[meStem] || dmInfo.img;
           capEl.textContent = subEl
             ? `${SEASON_LABEL[seasonKey]}(${mbChar}월) · ${heroImgLabel} + 강한 ${SUB_NAME[subEl]} 기운`
             : `${SEASON_LABEL[seasonKey]}(${mbChar}월) · ${heroImgLabel} 물상론 풍경`;
         }
-        mulsaArtImg.alt = `${SEASON_LABEL[seasonKey]} · ${meStem === 7 ? '신금 보석·칼날' : dmInfo.img} 물상론 풍경`;
+        const ALT_STEM_LABEL = ['갑목 큰나무','을목 풀잎','병화 태양','정화 촛불·등불','무토 큰산','기토 밭흙','경금 바위산','신금 보석·칼날','임수 큰물','계수 이슬비'];
+        mulsaArtImg.alt = `${SEASON_LABEL[seasonKey]} · ${ALT_STEM_LABEL[meStem] || dmInfo.img} 물상론 풍경`;
       }
       document.getElementById('letterEyebrow').textContent = `${callName}에게 먼저 건네는 첫마디 · 무료 리포트`;
       if (isMinji) {
