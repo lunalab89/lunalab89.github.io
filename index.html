@@ -1537,6 +1537,8 @@
       }
     }
   </style>
+  <!-- Kakao JavaScript SDK (for direct KakaoTalk friend-picker share cards) -->
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous" defer></script>
 </head>
 <body class="mode-entry">
   <header class="hero">
@@ -3486,29 +3488,82 @@
       }
     }
 
+    // ===== Kakao SDK Direct Share Helper (graceful fallback to Web Share / Clipboard) =====
+    const KAKAO_JS_KEY = 'bc945a3515effee4db449b6ad21be3f2';
+    function ensureKakaoInit() {
+      try {
+        if (typeof window.Kakao === 'undefined') return false;
+        if (!window.Kakao.isInitialized()) {
+          window.Kakao.init(KAKAO_JS_KEY);
+        }
+        return window.Kakao.isInitialized();
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function sendKakaoFeedShare(url, title, description, buttonTitle, eventName, eventLabel, fallbackCopiedMsg) {
+      if (typeof gtag === 'function') {
+        gtag('event', eventName, { event_category: 'engagement', event_label: eventLabel });
+      }
+      if (ensureKakaoInit() && window.Kakao.Share && typeof window.Kakao.Share.sendDefault === 'function') {
+        try {
+          window.Kakao.Share.sendDefault({
+            objectType: 'feed',
+            content: {
+              title: title,
+              description: description,
+              imageUrl: 'https://lunalab89.github.io/img/og-moonlight.jpg',
+              link: {
+                mobileWebUrl: url,
+                webUrl: url
+              }
+            },
+            buttons: [
+              {
+                title: buttonTitle,
+                link: {
+                  mobileWebUrl: url,
+                  webUrl: url
+                }
+              }
+            ]
+          });
+          const statusEl = document.getElementById('shareStatus');
+          if (statusEl) statusEl.textContent = '카카오톡 공유 화면을 열었어요 💬';
+          return;
+        } catch (err) {
+          // Fall through cleanly to Web Share / Clipboard if Kakao SDK rejects
+        }
+      }
+      shareOrCopyLink(url, title, description, fallbackCopiedMsg, eventName + '_fallback', eventLabel);
+    }
+
     const shareReportBtn = document.getElementById('btnShareReport');
     if (shareReportBtn) shareReportBtn.addEventListener('click', () => {
       const nameVal = (document.getElementById('inName') ? document.getElementById('inName').value : '').trim();
       const shareUrl = buildShareReportUrl();
-      shareOrCopyLink(
+      sendKakaoFeedShare(
         shareUrl,
         nameVal ? `${nameVal}님의 달빛 인생보고서` : '달빛 인생보고서 결과',
-        nameVal ? `${nameVal}님의 무료 사주·물상론 인생보고서 결과예요!` : '내 무료 사주·물상론 인생보고서 결과예요!',
-        '내 보고서 링크를 복사했어요! 카톡에 붙여넣으면 바로 이 결과가 열려요 ✨',
+        nameVal ? `${nameVal}님의 무료 사주·물상론 풍경과 성격·관계 리포트 결과예요!` : '내 무료 사주·물상론 풍경과 성격·관계 리포트 결과예요!',
+        '보고서 결과 보기',
         'share_report_click',
-        'result_link'
+        'kakao_result_link',
+        '내 보고서 링크를 복사했어요! 카톡에 붙여넣으면 바로 이 결과가 열려요 ✨'
       );
     });
 
     const recommendBtn = document.getElementById('btnRecommendFriend');
     if (recommendBtn) recommendBtn.addEventListener('click', () => {
-      shareOrCopyLink(
+      sendKakaoFeedShare(
         getSiteEntryUrl(),
         '달빛 인생보고서',
-        '내 사주 물상론 풍경이랑 성격·관계 분석을 한 번에 볼 수 있어요! 너도 해 봐 ✨',
-        '추천 링크(초기화면)를 복사했어요! 친구에게 바로 보내 보세요 💌',
+        '내 사주 물상론 풍경이랑 성격·관계·인생 흐름을 한 번에 볼 수 있어요! 너도 해 봐 ✨',
+        '나도 보러 가기',
         'recommend_friend_click',
-        'entry_link'
+        'kakao_entry_link',
+        '추천 링크(초기화면)를 복사했어요! 친구에게 바로 보내 보세요 💌'
       );
     });
 
