@@ -1646,10 +1646,10 @@
           </div>
           <div class="lock-body">
             <h2 class="section-title">💗 연애 성향 심층 분석 <span class="tag tag-paid">유료 심화</span></h2>
-            <p class="section-sub" style="margin-bottom:10px;">사주명리학 × 서양점성술 × 심리 상담 관점의 애착·갈등 패턴 분석</p>
+            <p class="section-sub" style="margin-bottom:10px;">사주명리학 × 서양점성술로 풀어 보는 애착·갈등 패턴 분석</p>
             <p class="story-block" id="loveText"></p>
             <div class="consult-grid" id="loveDeepGrid"></div>
-            <h3 style="font-size:15px; margin:20px 0 6px;">🛋️ 연인과의 갈등 패턴 (상담실에서 들여다본 마음의 순서)</h3>
+            <h3 style="font-size:15px; margin:20px 0 6px;">💬 연인과의 갈등 패턴 (마음이 움직이는 순서)</h3>
             <div class="love-cycle" id="loveCycle"></div>
             <div class="rx-dialogue" id="loveDialogue"></div>
             <h3 style="font-size:15px; margin:18px 0 6px;">✨ 인연·타이밍 메모</h3>
@@ -2783,7 +2783,7 @@
            <div class="lc-step"><div class="lc-num">4</div><div class="lc-body"><strong>회복 포인트 (사실 + 감정 한 문장만)</strong>상대를 탓하지 않고 “이런 순간에 내가 조금 불안했어”라고 먼저 알려 주면 갈등이 훨씬 부드럽게 풀려요.</div></div>`;
 
       document.getElementById('loveDialogue').innerHTML = `
-        <div class="rd-k">💬 상담실에서 드리는 실전 대화 처방</div>
+        <div class="rd-k">💬 바로 써먹는 실전 대화 처방</div>
         <p><strong>❌ 참고 넘기거나 떠보는 말:</strong> “아니야, 괜찮아. 바쁘면 어쩔 수 없지.” (속은 이미 서운함 가득)</p>
         <p><strong>⭕ 내 마음을 안전하게 지키는 말:</strong> “화가 난 건 아닌데, 아까 말투가 평소랑 조금 달라서 내가 살짝 긴장했어요. 별일 아닌지 한 마디만 알려 주면 마음이 확 놓일 것 같아요.”</p>`;
 
@@ -2835,7 +2835,7 @@
       const relRec = RECOVER_BY_LOW_EL[lowElKey] || RECOVER_BY_LOW_EL.water;
 
       document.getElementById('relIntro').textContent = isMinji
-        ? `상담실에서 인간관계 고민을 듣다 보면, ${callName}처럼 마음이 여리고 공감력이 큰 분들이 유독 “내가 너무 차갑나?”, “왜 자꾸 지치지?” 하고 스스로를 탓하세요. 하지만 전혀 그렇지 않아요. 남의 감정을 스펀지처럼 흡수하다 보니, 몸과 마음이 먼저 ‘그만 쉬어야 해!’ 하고 스위치를 내리는 것뿐이거든요.`
+        ? `${callName}처럼 마음이 여리고 공감력이 큰 분들은 유독 “내가 너무 차갑나?”, “왜 자꾸 지치지?” 하고 스스로를 탓하기 쉬워요. 하지만 전혀 그렇지 않아요. 남의 감정을 스펀지처럼 흡수하다 보니, 몸과 마음이 먼저 ‘그만 쉬어야 해!’ 하고 스위치를 내리는 것뿐이거든요.`
         : `${callName}은 명리학상 ‘${mainSip}’ 기질과 서양점성술의 ‘${westSign}’(${wm.vibe}) 에너지가 함께 움직여요. 사람 사이에서 지치거나 갑자기 거리를 두고 싶을 때 “내가 성격이 이상한가?” 자책하실 필요 없어요. 이 조합이 내 마음을 지키려고 켜는 자연스러운 보호막이거든요.`;
 
       document.getElementById('relGrid').innerHTML = isMinji
@@ -2995,16 +2995,16 @@
       const rankedDaeun = daeun.items
         .map((it, idx) => ({ it, sc: scores[idx] }))
         .sort((a, b) => b.sc - a.sc);
-      const top3 = rankedDaeun.slice(0, 3);
-      const low2 = rankedDaeun.slice(-2).reverse();
+      const top3 = rankedDaeun.slice(0, 3).sort((a, b) => a.it.age - b.it.age);
+      const low2 = rankedDaeun.slice(-2).sort((a, b) => a.it.age - b.it.age);
 
       document.getElementById('peakGrid').innerHTML = isMinji
         ? `<div class="pk-card gold">
              <div class="pk-title">🏆 인생 황금기 TOP 3</div>
              <ul>
-               <li><strong>2034~2043 (46~55세 · 계유 대운)</strong> 원국에 비어 있던 금(재성)과 수(관성)가 완성되며 전문성과 수익이 가장 무르익는 전성기</li>
-               <li><strong>2028~2031 (라후-목성 소운 · 무신·기유년)</strong> 그동안 쌓은 콘텐츠·후기가 실제 매출·단골·안정된 인연으로 연결되는 도약기</li>
                <li><strong>2024~2033 (36~45세 · 임신 대운)</strong> 감수성과 이야기 재능을 현실의 역할·내 브랜드로 전환시키는 결정적 10년</li>
+               <li><strong>2028~2031 (라후-목성 소운 · 무신·기유년)</strong> 그동안 쌓은 콘텐츠·후기가 실제 매출·단골·안정된 인연으로 연결되는 도약기</li>
+               <li><strong>2034~2043 (46~55세 · 계유 대운)</strong> 원국에 비어 있던 금(재성)과 수(관성)가 완성되며 전문성과 수익이 가장 무르익는 전성기</li>
              </ul>
            </div>
            <div class="pk-card caution">
