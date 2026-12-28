@@ -1662,7 +1662,7 @@
       </div>
       <div style="margin-bottom:10px;">
         <label for="unlockCodeInput" style="display:block; font-size:12.2px; font-weight:700; color:#362C42; margin-bottom:5px;">2단계 · 받으신 열람 코드 입력</label>
-        <input id="unlockCodeInput" type="text" placeholder="예: MOON2027" autocomplete="off" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #D9CEC2; border-radius:10px; font-size:14px; font-family:inherit;" />
+        <input id="unlockCodeInput" type="text" placeholder="받으신 열람 코드 입력" autocomplete="off" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #D9CEC2; border-radius:10px; font-size:14px; font-family:inherit;" />
         <div id="codeError" style="display:none; color:#B03E3E; font-size:12px; margin-top:5px;">코드가 맞지 않아요. 다시 확인해 주세요!</div>
       </div>
       <div class="btn-row">
@@ -1941,6 +1941,9 @@
       return { solar: conv, label: `${tag} ${rawDateStr} (양력 ${conv})` };
     }
 
+    if (new URLSearchParams(window.location.search).get('lock') === '1') {
+      localStorage.removeItem('paidUnlocked');
+    }
     let isUnlocked = (localStorage.getItem('paidUnlocked') === 'true');
 
     function render() {
