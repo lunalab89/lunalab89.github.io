@@ -3460,7 +3460,7 @@
         ci: (document.getElementById('inCity') ? document.getElementById('inCity').value : '').trim(),
         m: (document.getElementById('inMbti') ? document.getElementById('inMbti').value : '').trim()
       };
-      return getSiteEntryUrl() + '#r=' + encodeSharePayload(payload);
+      return getSiteEntryUrl() + '?r=' + encodeSharePayload(payload);
     }
 
     async function shareOrCopyLink(url, title, text, copiedMsg, eventName, eventLabel) {
@@ -3521,7 +3521,9 @@
             content: {
               title: title,
               description: description,
-              imageUrl: 'https://lunalab89.github.io/img/og-moonlight.jpg',
+              imageUrl: 'https://lunalab89.github.io/img/kakao-thumb.jpg',
+              imageWidth: 800,
+              imageHeight: 800,
               link: {
                 mobileWebUrl: url,
                 webUrl: url
@@ -3575,12 +3577,14 @@
       );
     });
 
-    // Auto-open shared report when URL contains #r=...
+    // Auto-open shared report when URL contains ?r=... (or legacy #r=...)
     (function loadSharedReportFromHash() {
+      const qs = new URLSearchParams(window.location.search || '');
       const hash = window.location.hash || '';
-      if (!hash.startsWith('#r=')) return;
+      const rawPayload = qs.get('r') || (hash.startsWith('#r=') ? hash.slice(3) : '');
+      if (!rawPayload) return;
       try {
-        const data = decodeSharePayload(hash.slice(3));
+        const data = decodeSharePayload(rawPayload);
         if (!data || !data.d) return;
         const nameEl = document.getElementById('inName');
         const dateEl = document.getElementById('inDate');
