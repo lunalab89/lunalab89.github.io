@@ -2044,11 +2044,18 @@
         9: '잘 들어 주는 사람 역할을 자주 맡지만 정작 내 진짜 속마음을 아는 사람은 손에 꼽아요. 괜찮아 보여도 이미 혼자 정리 끝난 뒤일 때가 많아요.'
       };
 
+      const STEM_SHORT_LABEL = [
+        '큰 나무', '어린 풀잎·꽃', '따뜻한 태양', '은은한 촛불·등불',
+        '묵직한 큰 산', '따뜻한 밭흙·정원', '단단한 원석·바위산', '세공된 보석·칼날',
+        '드넓은 강물·바다', '맑은 이슬비·샘물'
+      ];
+      const stemImg = STEM_SHORT_LABEL[meStem] || dmInfo.img;
+
       const heroElImg = document.getElementById('elHeroImg');
       if (heroElImg) {
         const elFileMap = { wood: 'el-wood.jpg', fire: 'el-fire.jpg', earth: 'el-earth.jpg', metal: 'el-metal.jpg', water: 'el-water.jpg' };
         heroElImg.src = `img/${elFileMap[meEl] || 'el-fire.jpg'}`;
-        heroElImg.alt = `${dmInfo.img} 오행 일러스트`;
+        heroElImg.alt = `${stemImg} 오행 일러스트`;
       }
       const mulsaArtImg = document.getElementById('mulsaArtImg');
       if (mulsaArtImg) {
@@ -2259,7 +2266,7 @@
            <div class="sd-card"><div class="sd-k">혼자 있을 때 속마음</div><div class="sd-v">예리하게 곱씹고 정리하는 감성파</div><p>시주의 계묘(편관·편인)와 INFP 기질이 만나, 집에 돌아오면 낮에 있었던 말과 표정을 조용히 되새김질해요.</p></div>
            <div class="sd-card"><div class="sd-k">타고난 강점 (식상 중심)</div><div class="sd-v">감정을 생활 언어로 번역하는 힘</div><p>복잡한 사주·심리·관계 이야기를 상대가 “내 얘기 같아!” 하고 공감하게 풀어내는 스토리텔링 능력이 탁월해요.</p></div>
            <div class="sd-card"><div class="sd-k">지치기 쉬운 포인트</div><div class="sd-v">속으로만 삼키다 방전되는 패턴</div><p>겉으론 괜찮은 척 맞추다 보면 에너지가 확 꺾여요. 작은 불편함도 그때그때 가볍게 표현하고, 혼자 충전할 시간을 꼭 지켜 주세요.</p></div>`
-        : `<div class="sd-card"><div class="sd-k">겉으로 보이는 모습</div><div class="sd-v">${dmInfo.img} 같은 인상</div><p>처음 만났을 때 주변 사람들이 ${callName}에게서 ‘${dmInfo.kw}’의 결을 먼저 느껴요. 겉모습과 실제 말투의 온도가 맞아떨어지는 타입이에요.</p></div>
+        : `<div class="sd-card"><div class="sd-k">겉으로 보이는 모습</div><div class="sd-v">${stemImg} 같은 인상</div><p>처음 만났을 때 주변 사람들이 ${callName}에게서 ‘${dmInfo.kw}’의 결을 먼저 느껴요. 겉모습과 실제 말투의 온도가 맞아떨어지는 타입이에요.</p></div>
            <div class="sd-card"><div class="sd-k">가장 두드러진 십성</div><div class="sd-v">${mainSip} 기운 중심</div><p>${SIPSEONG_EASY[mainSip]} 성향이 일과 인간관계에서 반복적으로 켜져요. 억지로 다른 역할을 연기하기보다 이 결을 살릴 때 만족감이 훨씬 커요.</p></div>
            <div class="sd-card"><div class="sd-k">강한 오행이 실제로 작동하는 방식</div><div class="sd-v">${EL_INFO[topEl].name} (${counts[topEl]}개) 중심</div><p>${{
              wood:  '새 판을 구상하고 판을 벌이는 속도가 빨라요. 다만 벌여 둔 일이 많아지면 끝맺기 전에 다음 아이디어로 마음이 먼저 넘어가기 쉬워요.',
@@ -2561,7 +2568,7 @@
            <div class="mini-box"><div class="mb-k">자미두수 (성향 관점)</div><div class="mb-v">섬세한 감수성 · 표현과 치유의 결</div><p>타인의 감정을 거울처럼 비추고, 아름다운 것과 의미 있는 이야기로 마음을 회복하는 기질이에요.</p></div>
            <div class="mini-box"><div class="mb-k">인도점성술 (베딕)</div><div class="mb-v">양자리 상승 · 사자자리 달 · 라후 대운</div><p>2026년 3월부터 18년 라후 대운(11하우스)이 막 열렸어요. 온라인·SNS·커뮤니티로 영역을 넓히기 좋은 흐름!</p></div>
            <div class="mini-box"><div class="mb-k">서양점성술 + MBTI</div><div class="mb-v">양자리 태양 × INFP</div><p>양자리(불·개척자)의 ‘솔직한 도전 욕구’ 위에 INFP(내향·이상·공감·유연)가 얹힌 조합이에요. 겉으론 “일단 해 볼까?” 불꽃이 튀는데, 속으론 혼자 진심을 오래 곱씹고 의미가 맞아야 움직이는 매력적인 반전이 있어요.</p></div>`
-        : `<div class="mini-box"><div class="mb-k">사주명리학 (메인)</div><div class="mb-v">${STEMS[meStem]}${BRANCHES[dayPillar.b]} 일주 · ${dmInfo.img}</div><p>${dmInfo.vibe}. ${EL_INFO[topEl].desc} 에너지가 특히 두드러져요.</p></div>
+        : `<div class="mini-box"><div class="mb-k">사주명리학 (메인)</div><div class="mb-v">${STEMS[meStem]}${BRANCHES[dayPillar.b]} 일주 · ${stemImg}</div><p>${dmInfo.vibe}. ${EL_INFO[topEl].desc} 에너지가 특히 두드러져요.</p></div>
            <div class="mini-box"><div class="mb-k">자미두수 (명궁 주성)</div><div class="mb-v">${zwSnap.name} · ${zwSnap.tag}</div><p>${zwSnap.desc}</p></div>
            <div class="mini-box"><div class="mb-k">인도점성술 (베딕 흐름)</div><div class="mb-v">${curD.startY}~${curD.endY} · ${indianFocus}</div><p>${DAEUN_THEME[STEM_EL[curD.s]]}</p></div>
            <div class="mini-box"><div class="mb-k">서양점성술 + MBTI</div><div class="mb-v">${westSign} × ${mbti}</div><p>${westMbtiHtml}</p></div>`;
@@ -2736,7 +2743,7 @@
              <p>원국에 화·토(불·흙)가 6글자로 따뜻하고 생각이 많기 때문에, <strong>금(경금·신금·신·유)</strong>이나 <strong>수(임수·계수·해·자)</strong>가 1~2개 이상 든 사람이 최고의 짝이에요. 금 기운 상대는 민지님이 복잡하게 고민할 때 “핵심은 이거야” 하고 깔끔하게 중심을 잡아 주고, 수 기운 상대는 과열된 마음을 부드럽게 식혀 주며 깊은 대화를 통하게 해요. 반대로 화·토가 지나치게 강한 상대는 둘 다 감정·고집이 뜨거워지기 쉬워 속도 조절이 필요해요.</p>
            </div>`
         : `<div class="c-box">
-             <div class="cb-k fire">사주명리학 · ${STEMS[meStem]}(${dmInfo.img})의 애착 온도</div>
+             <div class="cb-k fire">사주명리학 · ${STEMS[meStem]}(${stemImg})의 애착 온도</div>
              <div class="cb-t">${dmInfo.kw}을(를) 존중받을 때 열리는 마음</div>
              <p>${callName}은 사랑할 때 겉표현보다 ‘상대가 내 기준과 진심을 얼마나 성실하게 대하나’를 중요하게 봐요. 말만 달콤한 사람보다 행동의 일관성이 느껴질 때 비로소 마음이 편해집니다.</p>
            </div>
@@ -3029,7 +3036,7 @@
            <p class="manual-end">어둠이 깊을수록 촛불은 더 또렷하게 빛나요. 민지님의 속도는 틀린 게 아니라, 가장 오래 가는 빛의 속도예요.</p>`
         : `<h3 class="manual-title">📖 ${callName} 인생 사용설명서 · 한 장 총정리</h3>
            <ul class="manual-list">
-             <li><strong>타고난 무기</strong> ${dmInfo.img}의 결에 ${mbti}의 감각이 더해진 기질. 가장 잘하는 일을 나만의 말로 표현할 때 힘이 커져요.</li>
+             <li><strong>타고난 무기</strong> ${stemImg}의 결에 ${mbti}의 감각이 더해진 기질. 가장 잘하는 일을 나만의 말로 표현할 때 힘이 커져요.</li>
              <li><strong>일·수익 공식</strong> 원국에서 가장 강한 <strong>${SIPSEONG_EASY[mainSip]}</strong>의 장점을 살려, 반복해서 쌓을 수 있는 작은 구조부터 만드는 게 유리해요.</li>
              <li><strong>사랑·관계 법칙</strong> 갈등이 커지기 전에 감정을 한 문장으로 짧게 번역해 전하고, 나답지 않게 억지로 맞추는 관계에는 건강한 거리를 두세요.</li>
              <li><strong>에너지 관리</strong> ${zeroKey ? ZERO_RX[zeroKey] : '과열되는 시기엔 속도를 살짝 낮추고 회복 루틴을 먼저 지켜 주세요.'}</li>
