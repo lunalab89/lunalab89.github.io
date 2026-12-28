@@ -2046,7 +2046,9 @@
           ? 'fire'
           : ((subEntry && subEntry[1] >= 2) ? subEntry[0] : null);
         let chosen = (LAND_MATRIX[meEl] && LAND_MATRIX[meEl][seasonKey]) || 'landscape-dusk.jpg';
-        if (meEl === 'wood' && seasonKey === 'winter' && counts.fire >= 2) {
+        if (meStem === 7) {
+          chosen = `land-shin-${seasonKey}.jpg`;
+        } else if (meEl === 'wood' && seasonKey === 'winter' && counts.fire >= 2) {
           chosen = 'land-wood-winter-fire.jpg';
         }
         mulsaArtImg.src = `img/${chosen}`;
@@ -2070,11 +2072,12 @@
         const capEl = document.getElementById('mulsaCaption');
         if (capEl) {
           const mbChar = BRANCHES[monthPillar.b];
+          const heroImgLabel = meStem === 7 ? '세공된 보석·칼날(辛金)' : dmInfo.img;
           capEl.textContent = subEl
-            ? `${SEASON_LABEL[seasonKey]}(${mbChar}월) · ${dmInfo.img} + 강한 ${SUB_NAME[subEl]} 기운`
-            : `${SEASON_LABEL[seasonKey]}(${mbChar}월) · ${dmInfo.img} 물상론 풍경`;
+            ? `${SEASON_LABEL[seasonKey]}(${mbChar}월) · ${heroImgLabel} + 강한 ${SUB_NAME[subEl]} 기운`
+            : `${SEASON_LABEL[seasonKey]}(${mbChar}월) · ${heroImgLabel} 물상론 풍경`;
         }
-        mulsaArtImg.alt = `${SEASON_LABEL[seasonKey]} · ${dmInfo.img} 물상론 풍경`;
+        mulsaArtImg.alt = `${SEASON_LABEL[seasonKey]} · ${meStem === 7 ? '신금 보석·칼날' : dmInfo.img} 물상론 풍경`;
       }
       document.getElementById('letterEyebrow').textContent = `${callName}에게 먼저 건네는 첫마디 · 무료 리포트`;
       if (isMinji) {
