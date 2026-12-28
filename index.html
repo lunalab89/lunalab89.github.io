@@ -1863,9 +1863,9 @@
           if (p.cy === ly && p.cm === lm && p.cd === ld) {
             let isLeap = p.isBis;
             if (!isLeap) {
-              const prevDt = new Date(dt.getTime() - 29 * 86400000);
-              const pp = getChineseParts(prevDt);
-              if (pp.cy === ly && pp.cm === lm) isLeap = true;
+              const firstOfMonth = new Date(dt.getTime() - (p.cd - 1) * 86400000);
+              const beforeMonth = getChineseParts(new Date(firstOfMonth.getTime() - 86400000));
+              if (beforeMonth.cy === ly && beforeMonth.cm === lm) isLeap = true;
             }
             if (Boolean(isLeap) === Boolean(wantLeap)) {
               const sy = dt.getUTCFullYear();
