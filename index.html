@@ -474,14 +474,14 @@
     }
 
     .letter-mulsa {
-      margin-top: 14px;
-      font-size: 13.8px;
-      color: #3E3349;
-      line-height: 1.74;
-      background: rgba(255,255,255,0.72);
-      border: 1px solid #EAE0D5;
-      border-radius: 12px;
-      padding: 13px 15px;
+      margin: 6px 0 14px;
+      font-size: 14.8px;
+      color: #2E2438;
+      line-height: 1.78;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid #E5D9CC;
+      border-radius: 13px;
+      padding: 15px 17px;
     }
     .letter-mulsa strong { color: #231A2E; }
     .letter-sharp {
@@ -1503,13 +1503,12 @@
         <div class="hero-el-wrap"><img id="elHeroImg" class="hero-el-img" src="img/el-fire.jpg" alt="일간 오행 이미지" /></div>
         <div class="letter-eyebrow" id="letterEyebrow">언니가 먼저 건네는 첫마디 · 무료 리포트</div>
         <h2 class="letter-headline" id="letterHeadline">보고서를 불러오는 중이에요...</h2>
-        <p class="letter-body" id="letterBody"></p>
+        <div class="letter-mulsa" id="letterMulsa"></div>
         <div class="mulsa-art-frame">
           <img id="mulsaArtImg" class="mulsa-art" src="img/landscape-dusk.jpg" alt="물상론으로 그린 풍경" />
           <div id="mulsaGlow" class="mulsa-glow"></div>
         </div>
         <div id="mulsaCaption" class="mulsa-caption"></div>
-        <div class="letter-mulsa" id="letterMulsa"></div>
         <div class="letter-sharp" id="letterSharp"></div>
       </article>
 
@@ -2070,7 +2069,8 @@
       if (isMinji) {
         document.getElementById('letterHeadline').textContent =
           `${callName}, 밤을 환히 밝히는 따뜻한 촛불 같은 분이에요`;
-        document.getElementById('letterBody').textContent =
+        const lbMinji = document.getElementById('letterBody');
+        if (lbMinji) lbMinji.textContent =
           `사주부터 보면 정화(丁火), 그러니까 어두운 밤을 은은하게 비추는 촛불·달빛 같은 불을 타고나셨어요. 크게 소리치지 않아도 주변 사람의 속마음을 살피고, 곁에 있으면 왠지 마음이 놓이는 온기를 가진 분이에요.`;
         document.getElementById('letterMulsa').innerHTML =
           `<strong>🎨 물상론으로 그린 민지님의 풍경 (만세력 8글자)</strong><br/>한낮의 열기를 품은 <strong>따뜻한 밭과 불씨(년주 기사·己巳)</strong>를 배경으로, 넓은 <strong>산과 수분 머금은 대지(월주 무진·戊辰)</strong>가 커다란 무대처럼 펼쳐져 있어요. 그 한가운데, 한여름 마른 정원 흙(<strong>일지 미·未</strong>) 위에 <strong>맑은 촛불·등불(일간 정·丁)</strong> 하나가 조용히 켜져 있는 풍경이에요. 그리고 말년과 속마음의 자리엔 새벽녘 <strong>맑은 이슬비(시간 계·癸)</strong>가 내려 <strong>어린 풀잎(시지 묘·卯)</strong>을 적시며 촛불 곁에서 잔잔히 숨을 불어 넣어 주고 있어요.<br/><br/>모아 놓고 보면 <em>“넓고 따뜻한 흙으로 둘러싸인 밤의 정원, 테이블 위 작은 등불 하나에 사람들이 마음의 겉옷을 벗고 속마음을 털어놓는 장면”</em>에 가까워요. 다만 흙(무·기·진·미)이 네 글자나 돼서, 혼자 생각과 걱정을 오래 굴리다 보면 정작 내 불빛(정화)이 빨리 지치기 쉬우니 <strong>계수(이슬)·묘목(풀잎)처럼 마음을 환기해 주는 글·대화·취미</strong>가 큰 숨통이 돼요.`;
@@ -2134,7 +2134,8 @@
         const poemMap = HERO_POEM[meEl] || HERO_POEM.fire;
         const heroPoem = poemMap[strongSub] || poemMap.none;
         document.getElementById('letterHeadline').textContent = `${callName}, ${heroPoem}`;
-        document.getElementById('letterBody').textContent =
+        const lbGen = document.getElementById('letterBody');
+        if (lbGen) lbGen.textContent =
           `${callName}의 사주는 ${STEMS_KR[meStem]}${meEl === 'fire' ? '화' : meEl === 'wood' ? '목' : meEl === 'earth' ? '토' : meEl === 'metal' ? '금' : '수'}(${STEMS[meStem]}), ${dmInfo.vibe}이에요.\n\n여기에 ${mbti} 기질과 ${westSign}의 색깔까지 더해져서, 나만의 리듬이 분명하고 마음의 깊이가 남달라요.`;
         document.getElementById('letterMulsa').innerHTML =
           `<strong>🎨 물상론으로 그린 ${callName}의 풍경 (만세력 글자)</strong><br/>${MULSA_BY_STEM[meStem]}<br/><span style="display:block; margin-top:8px; font-size:12.6px; color:#5A4D66;">${pLine}</span>`;
