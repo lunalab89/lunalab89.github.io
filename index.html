@@ -1824,7 +1824,7 @@
     function render() {
       const name = (document.getElementById('inName').value || '회원').trim();
       const dateStr = document.getElementById('inDate').value || '1989-04-17';
-      const timeStr = document.getElementById('inTime').value || '07:06';
+      const timeStr = document.getElementById('inTime').value || '';
       const cityStr = (document.getElementById('inCity').value || '서울').trim();
       const noTime = document.getElementById('inNoTime').checked;
       const gender = document.getElementById('inGender').value;
@@ -2581,6 +2581,14 @@
         err.textContent = '생년월일(양력)을 선택해 주세요.';
         err.style.display = 'block';
         document.getElementById('inDate').focus();
+        return;
+      }
+      const noTime = document.getElementById('inNoTime').checked;
+      const tm = (document.getElementById('inTime').value || '').trim();
+      if (!noTime && !tm) {
+        err.textContent = "태어난 시간을 입력하시거나, '태어난 시간을 몰라요'에 체크해 주세요.";
+        err.style.display = 'block';
+        document.getElementById('inTime').focus();
         return;
       }
       err.style.display = 'none';
