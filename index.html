@@ -2433,27 +2433,82 @@
       });
       const mainSip = Object.entries(topSipCounts).sort((a,b) => b[1] - a[1])[0][0];
 
-      document.getElementById('sajuDetailGrid').innerHTML = isMinji
-        ? `<div class="sd-card"><div class="sd-k">겉으로 보이는 모습</div><div class="sd-v">온화하고 센스 있는 분위기 메이커</div><p>정화(촛불)와 토(식상 4개) 덕분에 처음 만난 사람도 금세 편하게 느끼고 속마음을 털어놓기 쉬워요.</p></div>
-           <div class="sd-card"><div class="sd-k">혼자 있을 때 속마음</div><div class="sd-v">예리하게 곱씹고 정리하는 감성파</div><p>시주의 계묘(편관·편인)와 INFP 기질이 만나, 집에 돌아오면 낮에 있었던 말과 표정을 조용히 되새김질해요.</p></div>
-           <div class="sd-card"><div class="sd-k">타고난 강점 (식상 중심)</div><div class="sd-v">감정을 생활 언어로 번역하는 힘</div><p>복잡한 사주·심리·관계 이야기를 상대가 “내 얘기 같아!” 하고 공감하게 풀어내는 스토리텔링 능력이 탁월해요.</p></div>
-           <div class="sd-card"><div class="sd-k">지치기 쉬운 포인트</div><div class="sd-v">속으로만 삼키다 방전되는 패턴</div><p>겉으론 괜찮은 척 맞추다 보면 에너지가 확 꺾여요. 작은 불편함도 그때그때 가볍게 표현하고, 혼자 충전할 시간을 꼭 지켜 주세요.</p></div>`
-        : `<div class="sd-card"><div class="sd-k">겉으로 보이는 모습</div><div class="sd-v">${stemImg} 같은 인상</div><p>처음 만났을 때 주변 사람들이 ${callName}에게서 ‘${dmInfo.kw}’의 결을 먼저 느껴요. 겉모습과 실제 말투의 온도가 맞아떨어지는 타입이에요.</p></div>
-           <div class="sd-card"><div class="sd-k">가장 두드러진 십성</div><div class="sd-v">${mainSip} 기운 중심</div><p>${SIPSEONG_EASY[mainSip]} 성향이 일과 인간관계에서 반복적으로 켜져요. 억지로 다른 역할을 연기하기보다 이 결을 살릴 때 만족감이 훨씬 커요.</p></div>
-           <div class="sd-card"><div class="sd-k">강한 오행이 실제로 작동하는 방식</div><div class="sd-v">${EL_INFO[topEl].name} (${counts[topEl]}개) 중심</div><p>${{
-             wood:  '새 판을 구상하고 판을 벌이는 속도가 빨라요. 다만 벌여 둔 일이 많아지면 끝맺기 전에 다음 아이디어로 마음이 먼저 넘어가기 쉬워요.',
-             fire:  '분위기를 단숨에 끌어올리고 직관으로 핵심을 짚어 내요. 대신 열정이 과열되면 에너지가 훅 꺼져 버리니 충전 구간이 꼭 필요해요.',
-             earth: '흩어진 사람과 정보를 모아 한자리에 단단히 붙들어 매는 힘이 강해요. 반대로 참고 품어 주다 보면 내 속만 무거워지고 결정이 늦어지기 쉬워요.',
-             metal: '군더더기를 쳐내고 본질·원칙을 칼같이 정리해요. 다만 내 기준이 높다 보니 스스로에게도 남에게도 쉽게 엄격해질 수 있어요.',
-             water: '남들이 못 보는 맥락과 감정의 결을 깊게 읽어 내요. 다만 생각이 꼬리를 물기 시작하면 행동으로 옮기기까지 시간이 오래 걸려요.'
-           }[topEl]}</p></div>
-           <div class="sd-card"><div class="sd-k">지치기 쉬운 포인트 & 보완법</div><div class="sd-v">${zeroEls.length ? `${zeroEls[0]} 기운 의식적 보완` : '선택과 집중이 핵심'}</div><p>${zeroEls.length ? ({
-             wood:  '시작 버튼이 무거워질 땐 완벽한 계획 대신 ‘5분만 해 보기’로 첫 발을 떼 보세요. 작은 움직임이 막힌 흐름을 확 뚫어 줍니다.',
-             fire:  '속마음을 혼자 삼키면 무기력이 찾아오기 쉬워요. 가벼운 대화나 기록으로 감정과 의견을 밖으로 꺼내 표현해 보세요.',
-             earth: '마음이 들뜨고 산만해질 땐 밥·수면·정리정돈처럼 몸이 바로 체감하는 현실 루틴으로 중심을 다시 잡아 주세요.',
-             metal: '열심히 베풀고도 결과가 흐릿해지기 쉬워요. 가격표·마감 시한·‘여기까지’라는 선을 바깥에 적어 두면 훨씬 가벼워져요.',
-             water: '과열된 긴장을 식힐 브레이크가 필요해요. 따뜻한 샤워, 산책, 폰 알림 끄기 같은 고요한 리셋 시간을 일정에 미리 박아 두세요.'
-           }[zeroKey] || `원국 표면에 비어 있는 ${zeroEls[0]}의 기운을 의식적으로 챙기면 마음이 훨씬 편안해지고 흐름이 매끄러워져요.`) : '오행이 고른 편이라 크게 흔들리지 않지만, 지금 가장 밀고 싶은 강점 1~2개를 의식적으로 뾰족하게 드러내면 존재감이 확 커져요.'}</p></div>`;
+      const SIP_STORY_PRO = {
+        '비견': '누군가 눈치를 보느라 선뜻 결정을 못 내릴 때, 차분하게 “나는 이 방향이 맞는 것 같아” 하고 내 중심을 세워 주는 순간에 가장 빛나요. 흔들리지 않는 단단한 태도 덕분에 주변도 은근히 의지하게 돼요.',
+        '겁재': '다들 “에이, 그게 되겠어?” 하며 망설일 때 먼저 팔을 걷어붙이고 첫 발을 떼는 순간에 매력이 폭발해요. 승부욕과 추진력이 켜지면 막혀 있던 판이 단숨에 움직이거든요.',
+        '식신': '급하게 결과만 찍어 내기보다, 좋아하는 일이나 취향을 꾸준히 다듬어 나만의 색깔로 완성할 때 사람들이 “이건 역시 너답다” 하고 자연스럽게 찾아와요.',
+        '상관': '남들이 다 지나친 어색한 지점이나 복잡한 감정을 재치 있고 정확한 말로 콕 짚어 낼 때 진짜 빛이 나요. 회의나 대화에서 “어, 딱 그 말 하고 싶었는데!”라는 반응을 자주 듣는 타입이에요.',
+        '편재': '서로 다른 사람이나 아이디어 사이를 가볍게 이어 주고, 판의 분위기를 빠르게 읽어서 새 기회를 만들 때 에너지가 확 올라가요. 움직이는 만큼 재미와 성과가 따라오죠.',
+        '정재': '들뜨지 않고 일정·예산·디테일을 차곡차곡 챙겨 두어서, 마감 직전에 다들 우왕좌왕할 때도 조용히 “그건 이미 정리해 뒀어요”라고 말할 수 있는 든든함이 큰 장점이에요.',
+        '편관': '갑자기 일정이 꼬이거나 예상 못한 문제가 터졌을 때, 당황하면서도 오히려 눈빛이 또렷해져 문제를 해결해 내는 힘이 강해요. 책임감이 커서 위기 때 제일 먼저 떠오르는 사람이에요.',
+        '정관': '작은 약속도 허투루 넘기지 않고 공정하게 기준을 지켜 내는 모습에서 깊은 신뢰가 쌓여요. 시간이 지날수록 “저 사람한테 맡기면 안심이 되지”라는 평판이 단단히 따라와요.',
+        '편인': '남들이 뻔한 답만 주고받을 때 혼자 조용히 한 발 뒤로 물러나 맥락을 짚어 내고, “사실 핵심은 이쪽 아닐까?” 하는 의외의 통찰을 꺼낼 때 돋보여요.',
+        '정인': '상대의 이야기를 재촉하지 않고 끝까지 들어 주며, 배운 것과 경험을 따뜻하게 나눠 줄 때 빛나요. 곁에 있는 것만으로도 마음이 놓인다는 말을 자주 듣죠.'
+      };
+      const EL_STORY_CON = {
+        wood:  '머릿속에 재미있는 계획이 한꺼번에 떠오르다 보니, 막상 벌여 둔 일이 많아지면 끝까지 마무리하기 전에 마음이 다음 아이디어로 훌쩍 넘어가기 쉬워요. 책상에 미완성 메모나 열어 둔 탭이 잔뜩 쌓였을 때 문득 지치곤 하죠.',
+        fire:  '한 번 마음이 움직이면 열정이 확 타올라 몰입도가 대단하지만, 그만큼 브레이크를 밟지 못하고 달리다가 어느 날 갑자기 배터리 1%처럼 훅 방전되기 쉬워요. 약속이나 일을 신나게 잡아 놓고 당일 아침에 기력이 뚝 떨어질 때도 있을 거예요.',
+        earth: '모임이나 단톡방에서 어색한 분위기가 싫어 불편한 마음을 먼저 삼키다 보면, 겉으론 멀쩡해 보여도 속으로 생각과 걱정이 무겁게 쌓여요. 참고 품어 주다가 어느 순간 결정 자체가 버거워지고 말수가 줄어들기 쉽죠.',
+        metal: '내 안의 기준과 눈높이가 분명하다 보니, 사소한 실수나 흐릿한 일 처리를 그냥 넘기기 어렵고 스스로에게도 꽤 엄격해지기 쉬워요. 잘 해내고도 “조금 더 깔끔할 수 있었는데” 하며 혼자 아쉬움을 곱씹는 날이 있을 거예요.',
+        water: '말투나 표정의 미세한 변화까지 다 읽다 보니, 상대가 별뜻 없이 한 말에도 “혹시 내가 뭐 잘못했나?” 하고 생각이 꼬리에 꼬리를 물기 쉬워요. 머릿속 시뮬레이션이 길어지면 정작 첫 행동을 떼는 데 시간이 오래 걸리죠.'
+      };
+      const EL_STORY_CARE = {
+        wood:  '완벽한 계획을 세우느라 시작이 무거워질 땐, “딱 5분만 해 보기”로 가볍게 첫 발만 떼어 보세요. 작은 움직임 하나가 막혀 있던 흐름을 생각보다 훨씬 시원하게 뚫어 준답니다.',
+        fire:  '속마음을 혼자 삼키면 온기가 식고 무기력이 빨리 찾아와요. 거창한 해결책이 아니어도 좋으니, 편한 사람과의 짧은 수다나 한 줄 메모로 오늘 느낀 마음을 그때그때 밖으로 꺼내 주세요.',
+        earth: '마음이 들뜨고 생각이 산만해질 땐 밥 잘 챙겨 먹기, 개운하게 잠자기, 책상 위 5분 정리처럼 몸이 바로 체감하는 현실 루틴으로 중심을 다시 잡아 주세요. 그게 제일 든든한 휴식이에요.',
+        metal: '열심히 베풀고도 결과가 흐릿해지면 쉽게 허탈해져요. “오늘은 여기까지”, “이 일은 이 금액부터”처럼 기준선과 마감을 눈에 보이게 적어 두면 마음이 훨씬 가볍고 단단해져요.',
+        water: '과열된 긴장을 식혀 줄 나만의 브레이크가 꼭 필요해요. 따뜻한 샤워, 알림 꺼 둔 산책, 좋아하는 음악 15분처럼 아무도 나를 찾지 않는 고요한 리셋 시간을 일정에 미리 남겨 두세요.'
+      };
+      const HERO_FIRST_IMPRESSION = {
+        wood:  '처음 만난 자리에서 자연스럽고 생기 있는 공기를 만들어, 대화가 편안하게 흘러가게 만드는 편이에요.',
+        fire:  '처음 만난 사람도 금세 마음의 긴장을 풀 만큼 따뜻하고 또렷한 온기를 건네는 편이에요.',
+        earth: '서두르지 않는 차분한 분위기 덕분에, 주변 사람들이 어느새 편안하게 기대어 이야기하기 쉬운 편이에요.',
+        metal: '말 한마디에도 깔끔한 정리감과 신뢰가 묻어나, 첫인상부터 “센스 있고 야무지다”는 느낌을 주는 편이에요.',
+        water: '부드럽게 귀 기울여 주는 유연함 덕분에, 처음 본 사람도 은근히 속마음까지 털어놓게 되는 편이에요.'
+      };
+      const elStoryCareText = zeroEls.length
+        ? (EL_STORY_CARE[zeroKey] || `원국 표면에 비어 있는 ${zeroEls[0]}의 기운을 일상 속 작은 루틴으로 챙겨 주시면 마음이 훨씬 편안해지고 흐름이 매끄러워져요.`)
+        : '오행이 고르게 자리 잡은 편이라 크게 흔들리지 않지만, 지금 가장 밀고 싶은 강점 한두 가지만 의식적으로 또렷하게 꺼내 주셔도 존재감이 훨씬 부드럽고 단단해져요.';
+
+      const storyBox = document.getElementById('sajuDetailGrid');
+      storyBox.style.gridTemplateColumns = '1fr';
+      storyBox.innerHTML = isMinji
+        ? `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.82;">
+             <div style="margin-bottom:13px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">처음 만난 자리에서</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">정화(촛불)의 온기와 흙(식상 4개)의 부드러움 덕분에, 처음 만난 사람도 금세 경계를 풀고 속마음까지 꺼내곤 해요. 겉으로는 편안하게 분위기를 맞추며 잘 웃지만, 정작 집에 돌아오는 길에는 “아까 내가 한 그 말은 괜찮았나?” 하고 낮의 표정과 말투를 혼자 조용히 되감아 보기도 하시죠.</p>
+             </div>
+             <div style="margin-bottom:13px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">장점이 확 빛나는 순간</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">누군가 복잡한 감정을 횡설수설 털어놓을 때예요. 상대가 스스로도 말로 못하던 마음을 콕 짚어 “사실 이런 부분이 서운했던 거잖아” 하고 생활 언어로 다정하게 번역해 주니까, 사주·심리·관계 이야기를 풀어낼 때 “어, 이거 진짜 내 얘기 같아!”라는 반응이 자연스럽게 따라와요.</p>
+             </div>
+             <div style="margin-bottom:13px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">반대로 지치기 쉬운 순간</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">회의나 단톡방에서 어색한 분위기가 싫어 내 불편함을 먼저 삼키다 보면, 어느 날 갑자기 톡 답장할 힘조차 쭉 빠져 버리곤 해요. 속으로는 이미 많이 쌓였는데 겉으론 괜찮은 척 맞추다 보니 나도 모르게 방전이 빨리 찾아오는 패턴이에요.</p>
+             </div>
+             <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
+               <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">마음을 지키는 작은 약속</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">억지로 더 단단해지려 애쓰지 않으셔도 돼요. 작은 불편함은 그날 가볍게 한 마디로 꺼내 두고, <strong>혼자 숨 돌리며 마음을 정리할 시간</strong>과 가격·마감 같은 선명한 기준(금 기운)만 곁에 챙겨 주시면 지금 가진 따뜻한 불빛이 훨씬 오래가요.</p>
+             </div>
+           </div>`
+        : `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.82;">
+             <div style="margin-bottom:13px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">처음 만난 자리에서</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">${callName}은 ${stemImg} 같은 인상을 지닌 분이에요. ${HERO_FIRST_IMPRESSION[meEl]} 겉모습과 말투의 온도가 자연스럽게 어울려서, 억지로 다른 역할을 연기하지 않아도 ‘${dmInfo.kw}’의 결이 그대로 전해져요.</p>
+             </div>
+             <div style="margin-bottom:13px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">장점이 확 빛나는 순간 · ${mainSip}</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">${SIP_STORY_PRO[mainSip]} 평소 일과 관계에서 <strong>${SIPSEONG_EASY[mainSip]}</strong> 성향이 자연스럽게 켜지는 분이라, 이 결을 마음껏 쓸 수 있는 자리에 있을 때 만족감이 훨씬 커요.</p>
+             </div>
+             <div style="margin-bottom:13px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">반대로 지치기 쉬운 순간 · ${EL_INFO[topEl].name} (${counts[topEl]}개)</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">${EL_STORY_CON[topEl]}</p>
+             </div>
+             <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
+               <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">마음을 지키는 작은 약속</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">${elStoryCareText}</p>
+             </div>
+           </div>`;
 
       // 3-2b. 3대 고전 (적천수·자평진전·궁통보감)
       const mStemSip = getSipseong(meStem, monthPillar.s);
@@ -2486,42 +2541,43 @@
       };
       const lackName = zeroEls.length ? zeroEls[0] : null;
 
-      document.getElementById('classicGrid').innerHTML = isMinji
-        ? `<div class="cl-card">
-             <div class="cl-badge">『적천수』 · 기세와 균형</div>
-             <div class="cl-title">토다화회(土多火晦) 주의보</div>
-             <p>불빛(정화) 주변을 흙(무·기·진·미 4글자)이 넉넉히 감싸고 있어요. 마음과 표현 재능이 풍부한 대신, <strong>생각·걱정·책임을 혼자 오래 끌어안으면 불빛이 흙에 덮여 흐려지기 쉬운 구조</strong>예요.</p>
-             <div class="cl-tip"><strong>인생 사용법:</strong> 고민이 많아질수록 머릿속에 두지 말고 글·음성·대화·춤으로 바로 꺼내 흘려보내야 내 빛이 다시 선명해져요.</div>
-           </div>
-           <div class="cl-card jp">
-             <div class="cl-badge">『자평진전』 · 격국과 재능</div>
-             <div class="cl-title">상관격(傷官格) · 언어의 연금술사</div>
-             <p>월주 무진(戊辰)이 투간된 전형적인 <strong>상관격</strong>이에요. 상명하복·단순 반복·관리직보다 <strong>내 언어와 공감으로 사람의 마음을 움직여 가치를 만드는 판</strong>에서 격이 가장 크게 살아나요.</p>
-             <div class="cl-tip"><strong>인생 사용법:</strong> 시주의 계수(기준)·묘목(배움)이 격을 다듬어 주니, 감성 이야기를 자격·매뉴얼·상품 구조로 정리하면 신뢰와 단가가 확 올라가요.</div>
-           </div>
-           <div class="cl-card gt">
-             <div class="cl-badge">『궁통보감』 · 계절과 온도</div>
-             <div class="cl-title">늦봄(진월) 정화의 처방전</div>
-             <p>늦봄 습한 대지 위의 촛불이라 <strong>따뜻한 감수성(묘목)과 맑은 이슬(계수)</strong>은 이미 갖췄지만, 불빛이 오래 타고 현실의 열매를 맺으려면 <strong>명확한 칼날(금·결단)</strong>이 더해져야 해요.</p>
-             <div class="cl-tip"><strong>인생 사용법:</strong> ‘가격표 붙이기·마감일 정하기·안 맞는 일 거절하기’처럼 선명한 기준 3가지만 세워도 촛불이 꺼지지 않고 멀리 비춰요.</div>
+      const JC_STORY = {
+        wood:  '나무가 햇빛을 향해 가지를 뻗듯, 새로운 판을 벌이고 배우는 데 거침이 없어요. 다만 한 번에 여러 곳에 마음을 두다 보면, 정작 뿌리를 깊게 내릴 때 힘을 나눠 쓰다 지치기 쉬워요. 중요한 일 하나에 물을 몰아 주실 때 훨씬 튼튼하게 자라나요.',
+        fire:  '불꽃이 한 번 붙으면 주변을 환하게 밝힐 만큼 몰입과 열정이 대단해요. 다만 쉼 없이 달리다 보면 기운이 확 꺼지는 날이 찾아와요. 열정을 아끼기보다 중간중간 한 템포 식혀 주는 쉼표가 불빛을 오래 지키게 해 줘요.',
+        earth: '넓은 대지처럼 사람과 이야기를 품어 안는 힘이 커요. 주변이 흔들려도 중심을 지켜 주는 든든함이 있죠. 다만 남의 걱정까지 다 떠안아 버리면 마음이 무거워지니, 가끔은 내 감정을 밖으로 꺼내 환기해 주는 시간이 꼭 필요해요.',
+        metal: '필요 없는 걸 깔끔하게 쳐내고 핵심을 뽑아내는 힘이 또렷해요. 복잡한 문제도 금방 정리해 내는 시원함이 있죠. 다만 나 스스로에게도 잣대가 높아서, 잘 해내고도 마음에 안 차는 날엔 조금 더 부드럽게 다독여 주셔도 괜찮아요.',
+        water: '잔잔한 물처럼 남들이 스쳐 지나간 맥락과 감정의 결을 깊게 읽어 내요. 생각의 폭이 참 넓은 분이에요. 다만 생각이 꼬리에 꼬리를 물면 마음이 무거워지기 쉬우니, 작은 행동 하나부터 먼저 옮기면 막힌 물길이 시원하게 트여요.'
+      };
+      const classicBox = document.getElementById('classicGrid');
+      classicBox.style.gridTemplateColumns = '1fr';
+      classicBox.innerHTML = isMinji
+        ? `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.82;">
+             <div style="margin-bottom:14px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">『적천수』로 본 기세 · 토다화회(土多火晦)</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">정화(촛불) 주변을 흙(무·기·진·미 4글자)이 넉넉히 감싸고 있어요. 누군가를 이해하고 이야기로 풀어내는 재능이 정말 풍부한 대신, <strong>고민과 책임을 혼자 오래 품고 있으면 불빛이 흙에 덮여 흐려지기 쉬운 구조</strong>예요. 밤늦게 침대에 누워 “어쩌지…” 하며 생각을 굴릴수록 기운이 더 가라앉곤 하시죠. 그럴 땐 머릿속에만 두지 말고 글·음성·대화·춤처럼 몸 밖으로 꺼내 흘려보내 주셔야 민지님의 빛이 다시 선명해져요.</p>
+             </div>
+             <div style="margin-bottom:14px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">『자평진전』으로 본 격국 · 상관격(傷官格)</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">월주 무진(戊辰)이 드러난 전형적인 <strong>상관격</strong>이에요. 위에서 시키는 대로만 움직이거나 실적 압박만 강한 자리에서는 “내가 왜 여기 있지…” 하며 힘이 두 배로 빠지기 쉬워요. 반대로 <strong>내 언어와 공감으로 사람의 마음을 움직여 가치를 만드는 무대</strong>에 서면 격이 살아나요. 여기에 시주의 계수·묘목이 중심을 잡아 주니까, 감성 이야기를 자격·매뉴얼·상품 구조로 차곡차곡 정리해 두시면 신뢰와 보상이 함께 커져요.</p>
+             </div>
+             <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
+               <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">『궁통보감』으로 본 계절 · 늦봄 정화의 처방전</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">늦봄의 습한 대지 위에 놓인 촛불이라 따뜻한 감수성(묘목)과 맑은 이슬(계수)은 이미 충분히 갖고 계세요. 다만 불빛이 오래 타고 현실의 열매로 이어지려면 <strong>또렷한 칼날(금·결단)</strong> 한 스푼이 더해져야 해요. ‘가격표 붙이기 · 마감일 정하기 · 안 맞는 일 가볍게 거절하기’ 같은 선명한 기준 세 가지만 지켜 주셔도 그 따뜻한 불빛이 꺼지지 않고 멀리까지 비춰 줄 거예요.</p>
+             </div>
            </div>`
-        : `<div class="cl-card">
-             <div class="cl-badge">『적천수』 · 기세와 균형</div>
-             <div class="cl-title">${EL_INFO[topEl].name} 에너지가 주도하는 흐름</div>
-             <p>원국에서 가장 힘이 실린 <strong>${EL_INFO[topEl].name}</strong>(${counts[topEl]}개) 덕분에 ‘${EL_INFO[topEl].desc}’이 삶의 중심축으로 작동해요. 이 힘이 과열되지 않게 반대·보완 기운을 의식적으로 챙기면 훨씬 편안해져요.</p>
-             <div class="cl-tip"><strong>인생 사용법:</strong> ${lackName ? `비어 있는 <strong>${lackName}</strong> 기운을 습관·환경으로 보태면 막히던 흐름이 훨씬 부드럽게 풀려요.` : '오행이 고르게 모여 있어 과하게 치우치는 날에만 리듬을 조절하면 충분해요.'}</div>
-           </div>
-           <div class="cl-card jp">
-             <div class="cl-badge">『자평진전』 · 격국과 재능</div>
-             <div class="cl-title">${mStemSip} 중심의 사회적 무기</div>
-             <p>월주(${STEMS_KR[monthPillar.s]}${BRANCHES_KR[monthPillar.b]})에서 드러나는 중심 역할은 <strong>${mStemSip}</strong>이에요. ${GEOK_EASY[mStemSip]}에 가까워서, 남들과 똑같은 성공 공식보다 내 격에 맞는 무대를 고르는 게 훨씬 빨라요.</p>
-             <div class="cl-tip"><strong>인생 사용법:</strong> 강점인 <strong>${SIPSEONG_EASY[mainSip]}</strong>을(를) 반복 가능한 결과물(글·업무 시스템·관계 신뢰)로 남겨 두면 운이 크게 따라줘요.</div>
-           </div>
-           <div class="cl-card gt">
-             <div class="cl-badge">『궁통보감』 · 계절과 온도</div>
-             <div class="cl-title">${seasonInfo.name}에 태어난 컨디션 지도</div>
-             <p>${seasonInfo.tone}</p>
-             <div class="cl-tip"><strong>인생 사용법:</strong> ${seasonInfo.tip}</div>
+        : `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.82;">
+             <div style="margin-bottom:14px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">『적천수』로 본 기세 · ${EL_INFO[topEl].name} (${counts[topEl]}개) 중심</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">${JC_STORY[topEl]} ${lackName ? `특히 원국 표면에 비어 있는 <strong>${lackName}</strong>의 기운을 일상 속 작은 습관이나 환경으로 살짝 보태 주시면, 막혔던 흐름이 한결 부드럽게 풀리기 시작할 거예요.` : '오행이 고르게 모여 있어서 크게 흔들리지는 않으니, 마음이 유독 무거운 날에만 생활 리듬을 한 템포 늦춰 주셔도 충분해요.'}</p>
+             </div>
+             <div style="margin-bottom:14px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">『자평진전』으로 본 격국 · ${mStemSip}의 무대</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">월주(${STEMS_KR[monthPillar.s]}${BRANCHES_KR[monthPillar.b]})에서 가장 또렷하게 드러나는 사회적 역할은 <strong>${mStemSip}</strong>이에요. 쉽게 말하면 <em>“${GEOK_EASY[mStemSip]}”</em> 쪽에 가까운 분이죠. 그래서 남들이 다 좋다는 공식을 억지로 따라가기보다, 강점인 <strong>${SIPSEONG_EASY[mainSip]}</strong>을(를) 글이나 업무 방식, 신뢰처럼 손에 잡히는 결과물로 차곡차곡 남겨 둘 때 운이 훨씬 빠르게 편을 들어 줘요.</p>
+             </div>
+             <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
+               <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">『궁통보감』으로 본 계절 · ${seasonInfo.name}의 온도</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">${seasonInfo.tone} 일상에서는 거창한 다짐보다 이렇게 챙겨 보세요 — ${seasonInfo.tip}</p>
+             </div>
            </div>`;
 
       // 3-3. Saju Daeun Timeline
@@ -2544,14 +2600,81 @@
       const curSEl = STEM_EL[curD.s];
       const curBEl = BRANCH_EL[curD.b];
 
-      document.getElementById('daeunNote').textContent = isMinji
-        ? `현재 대운: ${curD.age}세(${curD.startY}~${curD.endY}) · 임신(壬申) 대운\n` +
-          `지금은 원국 표면에 없던 수(壬·정관)와 금(申·정재)이 한꺼번에 들어오는 아주 중요한 10년이에요.\n` +
-          `• 큰 틀의 변화: 그동안 쌓아 온 감수성과 이야기 재능(식상 4개)을 ‘현실의 역할(정관)’과 ‘실질적인 수익·결실(정재)’로 연결하는 시기예요.\n` +
-          `• 꼭 기억할 포인트: 남이 정해 준 틀에 억지로 끼워 맞추려 하면 답답할 수 있지만, 내 속도로 작은 가격표·규칙·루틴을 세워 나가면 훨씬 단단하게 자리 잡을 수 있어요.`
-        : `현재 대운: ${curD.age}세(${curD.startY}~${curD.endY}) · ${STEMS_KR[curD.s]}${BRANCHES_KR[curD.b]}(${STEMS[curD.s]}${BRANCHES[curD.b]}) 대운\n` +
-          `• 천간(${STEMS[curD.s]} · ${curSSip}): ${SIPSEONG_EASY[curSSip]} 쪽으로 마음이 많이 움직이는 시기예요.\n` +
-          `• 지지(${BRANCHES[curD.b]} · ${curBSip}): ${DAEUN_THEME[curBEl]}`;
+      const DAEUN_STAGE_TIP = (age, sSip, bSip) => {
+        const pair = [sSip, bSip];
+        const has = (...xs) => xs.some(x => pair.includes(x));
+        if (age < 16) {
+          if (has('정인','편인')) return ['학업', '책·영상·예술 등 좋아하는 분야를 깊이 파며 감수성과 이해력이 쑥쑥 자라는 시기예요.'];
+          if (has('식신','상관')) return ['학업 · 표현', '암기식 공부보다 직접 만들어 보고 말해 보는 활동에서 재능이 먼저 드러나요.'];
+          return ['학업 · 관계', '또래 친구들과 어울리고 다양한 경험을 쌓으며 내 성향의 기초를 다지는 시기예요.'];
+        }
+        if (age < 26) {
+          if (has('편관','정관')) return ['학업 · 진로', '시험·자격·첫 조직 경험처럼 규칙과 목표가 분명한 무대에서 실력이 단단해져요.'];
+          if (has('식신','상관')) return ['진로 · 연애', '나만의 표현 방식과 취향을 찾아가고, 설렘이 큰 인연이나 새로운 모임이 활발해져요.'];
+          if (has('편재','정재')) return ['진로 · 직장', '아르바이트·현장 경험으로 일과 돈의 감각을 빠르게 익히며 현실 시야가 넓어져요.'];
+          return ['학업 · 인간관계', '배움과 사람 사이를 오가며 “나는 어떤 환경에서 편한가”를 알아 가는 시기예요.'];
+        }
+        if (age < 46) {
+          if (has('정재','편재')) return ['직장 · 사업', '일한 만큼 수익과 기회가 눈에 보이게 커지는 흐름이에요. 작은 사업·부업·이직 제안이 잦아져요.'];
+          if (has('정관','편관')) return ['직장 · 연애', '사회적 역할과 책임이 무거워지는 대신 신뢰와 자리가 단단해져요. 진지한 인연·결혼운도 잘 열려요.'];
+          if (has('식신','상관')) return ['직장 · 표현', '기존 틀에 묶이기보다 내 콘텐츠·전문성·목소리로 판을 바꿀 때 성과와 팬이 따라와요.'];
+          if (has('정인','편인')) return ['학업 · 인간관계', '자격증·공부·멘토를 통해 내공을 다시 쌓는 시기예요. 마음 맞는 소수 인연이 큰 힘이 돼요.'];
+          return ['직장 · 인간관계', '내 페이스와 독립성을 지키며 새로운 동업자나 동료 관계를 다시 정리하게 돼요.'];
+        }
+        if (age < 62) {
+          if (has('정재','편재','정관')) return ['직장 · 자산', '그동안 쌓은 경력과 신뢰가 안정된 자리·자산으로 굳어지는 결실의 시기예요.'];
+          if (has('식신','상관')) return ['사업 · 관계', '나다운 표현·강의·상담·취미가 제2의 커리어와 좋은 인연으로 자연스럽게 이어져요.'];
+          if (has('정인','편인')) return ['학업 · 인간관계', '인생의 깊이가 한층 깊어지며 공부·봉사·상담 등 사람을 살리는 역할이 빛나요.'];
+          return ['직장 · 건강', '무리하게 판을 키우기보다 체력과 내 페이스를 챙기며 내실을 다지는 시기예요.'];
+        }
+        if (has('식신','정인')) return ['인간관계 · 여유', '마음이 편안한 사람들과 취향·지혜를 나누며 여유로운 일상을 즐기기 좋은 시기예요.'];
+        if (has('정재','편재')) return ['자산 · 관계', '생활의 안정을 지키며 소소한 수익 활동이나 모임이 활력을 더해 줘요.'];
+        return ['인간관계 · 휴식', '복잡한 책임은 내려놓고 나와 가까운 인연·건강·마음의 평안에 집중할수록 빛나요.'];
+      };
+
+      const MINJI_DAEUN_SUMMARY = [
+        { tag: '학업 · 감수성', text: '말과 글, 감성 표현이 일찍 트이지만 주변 시선을 의식해 속으로 혼자 정리하는 습관이 함께 자리 잡아요.' },
+        { tag: '진로 · 연애', text: '좋아하는 분야와 춤·모임 같은 취미가 살아나고, 설레고 드라마틱한 인연과 인간관계를 크게 겪는 시기예요.' },
+        { tag: '직장 · 변화', text: '직장·업무·환경을 여러 번 옮기며 “내게 안 맞는 틀”을 걸러 내고 진짜 무기를 찾아가는 탐색기예요.' },
+        { tag: '직장 · 사업 · 연애', text: '원국에 없던 수(정관)·금(정재)이 들어와 내 이야기·감성 재능을 실제 수익·자격·안정된 역할로 바꾸는 전환기예요. 진지한 인연운도 함께 열려요.' },
+        { tag: '사업 · 인간관계', text: '나만의 브랜드·콘텐츠·상담 분야가 깊어지고, 결이 맞는 사람들과 오래 가는 든든한 네트워크가 쌓여요.' },
+        { tag: '직장 · 명예', text: '경험과 연륜이 신뢰로 이어져 조언자·멘토·강사처럼 사람을 이끌고 돕는 자리에 자연스럽게 서게 돼요.' },
+        { tag: '자산 · 여유', text: '일과 생활의 균형이 안정되고, 그동안 다져 둔 결과물이 꾸준한 여유와 편안한 인간관계로 돌아와요.' },
+        { tag: '인간관계 · 평온', text: '복잡한 경쟁에서 벗어나 마음이 편안한 소수의 사람들과 취미·지혜를 나누는 따뜻한 시기예요.' }
+      ];
+
+      const daeunNoteEl = document.getElementById('daeunNote');
+      const currentHeaderHtml = isMinji
+        ? `<div style="padding:12px 14px; border-radius:12px; background:rgba(200,109,81,0.09); border:1px solid rgba(200,109,81,0.28); margin-bottom:12px;">
+             <div style="font-size:13px; font-weight:800; color:#C86D51; margin-bottom:4px;">✨ 현재 대운 · ${curD.age}세(${curD.startY}~${curD.endY}) 임신(壬申)</div>
+             <div style="font-size:13px; color:#3F322A; line-height:1.68;">원국 표면에 없던 <strong>수(壬·정관)</strong>와 <strong>금(申·정재)</strong>이 한꺼번에 들어오는 10년이에요. 쌓아 둔 감수성과 이야기 재능을 현실의 역할·수익·결실로 연결하는 중요한 전환기랍니다.</div>
+           </div>`
+        : `<div style="padding:12px 14px; border-radius:12px; background:rgba(200,109,81,0.09); border:1px solid rgba(200,109,81,0.28); margin-bottom:12px;">
+             <div style="font-size:13px; font-weight:800; color:#C86D51; margin-bottom:4px;">✨ 현재 대운 · ${curD.age}세(${curD.startY}~${curD.endY}) ${STEMS_KR[curD.s]}${BRANCHES_KR[curD.b]}(${STEMS[curD.s]}${BRANCHES[curD.b]})</div>
+             <div style="font-size:13px; color:#3F322A; line-height:1.68;">천간(${curSSip})은 <strong>${SIPSEONG_EASY[curSSip]}</strong> 쪽으로, 지지(${curBSip})는 ${DAEUN_THEME[curBEl]}</div>
+           </div>`;
+
+      const allDaeunRowsHtml = daeun.items.map((it, idx) => {
+        const sSip = getSipseong(meStem, it.s);
+        const bSip = getSipseong(meStem, BRANCH_MAIN_STEM[it.b]);
+        const [tag, text] = isMinji && MINJI_DAEUN_SUMMARY[idx]
+          ? [MINJI_DAEUN_SUMMARY[idx].tag, MINJI_DAEUN_SUMMARY[idx].text]
+          : DAEUN_STAGE_TIP(it.age, sSip, bSip);
+        const bg = it.isCurrent ? 'background:#FFF6F0; border:1px solid #E8B8A4;' : 'background:#FFFDF9; border:1px solid #ECE2D5;';
+        const badge = it.isCurrent ? `<span style="margin-left:6px; font-size:10.5px; font-weight:800; color:#fff; background:#C86D51; padding:1px 6px; border-radius:99px;">현재</span>` : '';
+        return `<div style="padding:10px 12px; border-radius:11px; ${bg} margin-bottom:7px; line-height:1.62;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px;">
+                    <span style="font-size:12.6px; font-weight:800; color:#3A2E26;">${it.age}세~ (${it.startY}~${it.endY}) · ${STEMS_KR[it.s]}${BRANCHES_KR[it.b]}(${STEMS[it.s]}${BRANCHES[it.b]})${badge}</span>
+                    <span style="font-size:11px; font-weight:700; color:#6E4F8E; background:#F3EEF8; padding:1px 7px; border-radius:99px;">${tag}</span>
+                  </div>
+                  <div style="font-size:12.7px; color:#54463C;">${text}</div>
+                </div>`;
+      }).join('');
+
+      daeunNoteEl.style.whiteSpace = 'normal';
+      daeunNoteEl.innerHTML = currentHeaderHtml +
+        `<div style="font-size:12px; font-weight:800; color:#7A6A5C; margin:2px 0 7px;">전체 8개 대운 한눈에 보기 (학업 · 직장 · 연애 · 인간관계)</div>` +
+        allDaeunRowsHtml;
 
       // 3-4. Sharp Inner Truth (촌철살인 · 무료 공개)
       const isIntrovert = mbti.startsWith('I');
