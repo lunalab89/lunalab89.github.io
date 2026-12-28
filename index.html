@@ -13,6 +13,55 @@
   <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <style>
+    /* Two-step entry -> report layout */
+    body.mode-entry .main-grid {
+      display: block !important;
+      max-width: 520px;
+      margin: 26px auto 48px;
+    }
+    body.mode-entry .report-col {
+      display: none !important;
+    }
+    body.mode-report .main-grid {
+      display: block !important;
+      max-width: 820px;
+      margin: 20px auto 56px;
+    }
+    body.mode-report .form-card {
+      display: none !important;
+    }
+    .back-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-back {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      color: #362C42;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-back:active { transform: scale(0.98); }
+    .form-error {
+      display: none;
+      margin-top: 8px;
+      font-size: 12.8px;
+      color: #A63A3A;
+      background: #FDF1F1;
+      border: 1px solid #ECCACA;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 600;
+    }
     /*
      * 3 directions considered:
      * 1. Cold clinical PDF psychology report (white & slate gray)
@@ -1272,7 +1321,7 @@
     .modal .m-ok { border: none; background: var(--fire); color: #fff; }
   </style>
 </head>
-<body>
+<body class="mode-entry">
   <header class="hero">
     <div class="wrap">
       <div class="hero-top">
@@ -1299,13 +1348,13 @@
 
       <div class="field">
         <label for="inName">이름 (또는 별명)</label>
-        <input id="inName" type="text" placeholder="예: 민지" value="민지" />
+        <input id="inName" type="text" placeholder="이름이나 별명을 입력해 주세요" value="" />
       </div>
 
       <div class="row-2">
         <div class="field">
           <label for="inDate">생년월일 (양력)</label>
-          <input id="inDate" type="date" value="1989-04-17" />
+          <input id="inDate" type="date" value="" />
         </div>
         <div class="field">
           <label for="inGender">성별</label>
@@ -1318,7 +1367,7 @@
 
       <div class="field">
         <label for="inTime">태어난 시간</label>
-        <input id="inTime" type="time" value="07:06" />
+        <input id="inTime" type="time" value="" />
         <label class="check-inline">
           <input id="inNoTime" type="checkbox" />
           태어난 시간을 몰라요 (삼주 기준으로 보기)
@@ -1366,15 +1415,20 @@
       </div>
 
       <button type="button" class="btn-primary" id="btnGenerate">내 보고서 펼치기</button>
+      <div class="form-error" id="formError"></div>
       <div id="genFeedback" style="display:none; margin-top:8px; font-size:12.5px; color:#2D6153; background:#E7F2EE; padding:8px 11px; border-radius:10px; text-align:center; font-weight:600;"></div>
-      <button type="button" class="btn-ghost" id="btnLoadMinji">민지 님 예시(정화·丁未·INFP) 불러오기</button>
-      <p class="sample-note">
-        * 민지 님 예시(1989-04-17 07:06)는 실제 만세력·인도점성술 계산값으로 채워져 있어요. 다른 생년월일을 넣으면 일주·오행·서양 별자리 기준으로 리포트가 즉시 바뀌어요.
+      <button type="button" class="btn-ghost" id="btnLoadMinji" style="display:none;">예시 정보 불러오기</button>
+      <p class="sample-note" id="sampleNote">
+        * 입력하신 정보는 브라우저 안에서만 계산되며 외부 서버로 저장·전송되지 않아요.
       </p>
     </section>
 
     <!-- Right / Report Output -->
     <section class="report-col" aria-label="인생 보고서 결과">
+      <div class="back-bar">
+        <button type="button" class="btn-back" id="btnBackToForm">← 정보 다시 입력하기</button>
+        <span style="font-size:12px; color:var(--ink-muted);" id="reportHeaderMeta"></span>
+      </div>
       <!-- Free / Paid Preview Switch -->
       <div class="tier-bar" id="ownerTierBar" style="display:none;">
         <div class="tier-info" id="tierStatus">
@@ -2513,15 +2567,37 @@
       document.getElementById('inTime').disabled = e.target.checked;
     });
 
-    document.getElementById('btnGenerate').addEventListener('click', () => {
-      render();
-      const nm = (document.getElementById('inName').value || '회원').trim();
+    function showReportView() {
+      const nm = (document.getElementById('inName').value || '').trim();
       const ds = document.getElementById('inDate').value || '';
+      const err = document.getElementById('formError');
+      if (!nm) {
+        err.textContent = '이름이나 별명을 입력해 주세요.';
+        err.style.display = 'block';
+        document.getElementById('inName').focus();
+        return;
+      }
+      if (!ds) {
+        err.textContent = '생년월일(양력)을 선택해 주세요.';
+        err.style.display = 'block';
+        document.getElementById('inDate').focus();
+        return;
+      }
+      err.style.display = 'none';
       const mb = document.getElementById('inMbti').value;
-      const fb = document.getElementById('genFeedback');
-      fb.textContent = `✅ ${nm}님 (${ds} · ${mb}) 보고서로 업데이트됐어요!`;
-      fb.style.display = 'block';
-      document.getElementById('letterHeadline').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      render();
+      document.getElementById('reportHeaderMeta').textContent = `${nm}님 · ${ds} · ${mb}`;
+      document.body.classList.remove('mode-entry');
+      document.body.classList.add('mode-report');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('btnGenerate').addEventListener('click', showReportView);
+
+    document.getElementById('btnBackToForm').addEventListener('click', () => {
+      document.body.classList.remove('mode-report');
+      document.body.classList.add('mode-entry');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     document.getElementById('btnLoadMinji').addEventListener('click', () => {
@@ -2533,10 +2609,7 @@
       document.getElementById('inTime').disabled = false;
       document.getElementById('inGender').value = 'F';
       document.getElementById('inMbti').value = 'INFP';
-      const fb = document.getElementById('genFeedback');
-      fb.textContent = '✅ 민지님 예시(1989-04-17 · 정화 丁未 · INFP)로 돌아왔어요!';
-      fb.style.display = 'block';
-      render();
+      showReportView();
     });
 
     document.getElementById('btnTogglePaid').addEventListener('click', () => {
@@ -2574,8 +2647,11 @@
       if (e.target === modal) modal.classList.remove('open');
     });
 
-    if (location.search.indexOf('preview=1') !== -1) { document.getElementById('ownerTierBar').style.display = 'flex'; }
-    render();
+    if (location.search.indexOf('preview=1') !== -1) {
+      document.getElementById('ownerTierBar').style.display = 'flex';
+      document.getElementById('btnLoadMinji').style.display = 'block';
+    }
+    // Start cleanly on Step 1 (basic info form only); render runs when user clicks '내 보고서 펼치기'
   </script>
 </body>
 </html>
