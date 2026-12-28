@@ -3121,15 +3121,45 @@
         ? `${callName}처럼 마음이 여리고 공감력이 큰 분들은 유독 “내가 너무 차갑나?”, “왜 자꾸 지치지?” 하고 스스로를 탓하기 쉬워요. 하지만 전혀 그렇지 않아요. 남의 감정을 스펀지처럼 흡수하다 보니, 몸과 마음이 먼저 ‘그만 쉬어야 해!’ 하고 스위치를 내리는 것뿐이거든요.`
         : `${callName}은 명리학상 ‘${mainSip}’ 기질과 서양점성술의 ‘${westSign}’(${wm.vibe}) 에너지가 함께 움직여요. 사람 사이에서 지치거나 갑자기 거리를 두고 싶을 때 “내가 성격이 이상한가?” 자책하실 필요 없어요. 이 조합이 내 마음을 지키려고 켜는 자연스러운 보호막이거든요.`;
 
-      document.getElementById('relGrid').innerHTML = isMinji
-        ? `<div class="mini-box"><div class="mb-k">인간관계를 맺는 방식</div><div class="mb-v">넓고 얕은 모임보다 깊고 소수 정예</div><p>겉으론 누구와도 부드럽게 어울리지만, 진짜 에너지는 결이 맞는 소수의 사람과 진하게 연결될 때만 채워져요. 억지 인맥을 늘리면 오히려 우울감이 올라오기 쉽습니다.</p></div>
-           <div class="mini-box"><div class="mb-k">갈등 해결 방식</div><div class="mb-v">참아 주다가 조용히 정리하는 패턴</div><p>큰 소리를 내고 싸우는 게 불편해서 대개 먼저 웃으며 넘어가세요. 하지만 선을 넘는 무례가 반복되면 말없이 거리를 두고 관계를 닫아 버리는 단호한 끝맺음이 작동해요.</p></div>
-           <div class="mini-box"><div class="mb-k">무의식 방어기제</div><div class="mb-v">과한 생각 곱씹기 & 잠수 충전</div><p>마음이 버거워지면 스마트폰 알림부터 끄고 혼자만의 동굴로 들어가세요(시주 계묘 편관·편인 + INFP). 이건 이기적인 게 아니라 과열된 신경을 식히는 필수 안전장치예요.</p></div>
-           <div class="mini-box"><div class="mb-k">마음 회복 버튼</div><div class="mb-v">몸을 쓰는 취미 + 감정 밖으로 꺼내기</div><p>머릿속으로만 생각하면 끝없이 꼬리물기를 해요. 춤·산책처럼 몸의 감각으로 내려놓고, “오늘 내가 불편했던 건 이 한 가지야”라고 종이에 적어 두면 금방 개운해져요.</p></div>`
-        : `<div class="mini-box"><div class="mb-k">인간관계를 맺는 방식 (명리학 · ${mainSip})</div><div class="mb-v">${relSip.style}</div><p>${relSip.desc}</p></div>
-           <div class="mini-box"><div class="mb-k">갈등 해결 방식 (서양점성술 · ${westSign})</div><div class="mb-v">${relConf.title}</div><p>${relConf.desc}</p></div>
-           <div class="mini-box"><div class="mb-k">무의식 방어기제 (${EL_INFO[topEl].name} 과다)</div><div class="mb-v">${relDef.title}</div><p>${relDef.desc}</p></div>
-           <div class="mini-box"><div class="mb-k">마음 회복 버튼 (${EL_INFO[lowElKey].name} 보완)</div><div class="mb-v">${relRec.title}</div><p>${relRec.desc}</p></div>`;
+      const relGridEl = document.getElementById('relGrid');
+      relGridEl.style.gridTemplateColumns = '1fr';
+      relGridEl.innerHTML = isMinji
+        ? `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.82;">
+             <div style="margin-bottom:13px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">사람들과 가까워지는 방식 · 명리학(식상 4개)</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">겉으로는 누구와도 부드럽게 웃으며 잘 어울리는 편이에요. 그런데 정작 모임이 끝나고 집에 오면 “오늘 내가 진짜 편했던 사람은 누구지?” 하고 조용히 마음을 되짚게 되죠. 명리학적으로 표현·공감의 <strong>식상(흙) 기운이 풍부</strong>해서 얕고 넓은 인맥을 억지로 늘리기보다, 결이 맞는 소수와 진하게 이어질 때 비로소 숨이 트이고 마음이 채워져요.</p>
+             </div>
+             <div style="margin-bottom:13px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">부딪힐 때의 모습 · 서양점성술(양자리)과 시주 계묘</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">큰 소리로 다투는 분위기가 불편해서 대개는 먼저 웃으며 넘어가 주세요. 하지만 마음속 서운함이 쌓이거나 선을 넘는 무례가 반복되면, 어느 날 갑자기 미련 없이 문을 닫아 버리는 단호함이 켜져요. 상대 입장에선 “어? 갑자기 왜?” 싶겠지만, 사실은 <strong>혼자 수없이 참다가 조용히 정리를 끝낸 뒤</strong>라서 더 단단한 끝맺음이 작동하는 거예요.</p>
+             </div>
+             <div style="margin-bottom:13px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">마음을 지키려는 방어기제 · 토(土) 과다 × INFP</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">마음이 버거워지면 알림부터 끄고 혼자만의 동굴로 들어가 낮에 있었던 말과 표정을 오래 곱씹으시곤 해요. 이건 이기적이거나 차가운 게 아니라, <strong>과열된 신경을 식히려는 자연스러운 안전장치</strong>예요. 다만 생각만 오래 굴리면 흙 기운이 불빛을 덮어 더 무거워지기 쉬우니, 며칠씩 혼자 삭히기 전에 가볍게 밖으로 꺼내는 게 훨씬 좋아요.</p>
+             </div>
+             <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
+               <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">다시 충전되는 순간 · 몸의 감각과 선명한 기준(금·수 보완)</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">머릿속으로만 고민할 땐 끝이 안 나다가도, 춤이나 산책처럼 몸을 움직여 감각으로 내려놓으면 기분이 금세 가벼워져요. 그 뒤에 “오늘 내가 불편했던 건 딱 이 한 가지야” 하고 종이에 짧게 적어 두시면, 감정도 정리되고 다음 관계에서 지킬 선도 훨씬 편안하게 그을 수 있어요.</p>
+             </div>
+           </div>`
+        : `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.82;">
+             <div style="margin-bottom:13px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">사람들과 가까워지는 방식 · 명리학 ${mainSip}</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">명리학적으로 <strong>${mainSip}</strong> 기운이 중심이라, 관계에서는 <strong>“${relSip.style}”</strong>에 가까워요. ${relSip.desc}</p>
+             </div>
+             <div style="margin-bottom:13px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">부딪힐 때의 모습 · 서양점성술 ${westSign}</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">갈등이 생기면 서양점성술의 <strong>${relConf.title}</strong> 흐름이 자연스럽게 켜져요. ${relConf.desc}</p>
+             </div>
+             <div style="margin-bottom:13px;">
+               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">마음을 지키려는 방어기제 · ${EL_INFO[topEl].name} 과다</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">마음이 지치거나 상처받을 것 같을 때는 <strong>${relDef.title}</strong> 방식으로 스스로를 보호하려 해요. ${relDef.desc}</p>
+             </div>
+             <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
+               <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">다시 충전되는 순간 · ${EL_INFO[lowElKey].name} 보완</div>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">억지로 버티기보다 <strong>${relRec.title}</strong>처럼 작은 리셋 버튼을 눌러 보세요. ${relRec.desc}</p>
+             </div>
+           </div>`;
 
       document.getElementById('relDialogue').innerHTML = isMinji
         ? `<div class="rd-k">🛡️ 관계에서 나를 지키는 한 줄 경계 문장</div>
