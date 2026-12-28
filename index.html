@@ -397,6 +397,33 @@
     .tag-paid { background: #F5E6DC; color: #9F4A31; }
 
     /* Intro Letter Card */
+    .hero-el-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 14px;
+    }
+
+    .hero-el-img {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 10px 26px rgba(38, 31, 49, 0.16);
+      display: block;
+    }
+
+    .mulsa-art {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 14px;
+      margin: 10px 0 12px;
+      border: 1px solid rgba(110, 90, 70, 0.14);
+      box-shadow: 0 6px 18px rgba(38, 31, 49, 0.08);
+      display: block;
+    }
+
     .letter-card {
       background: linear-gradient(180deg, #FFFDF9 0%, #F9F2E8 100%);
       border: 1px solid #E8D9C6;
@@ -1451,9 +1478,11 @@
 
       <!-- FREE 1: Opening Letter -->
       <article class="card letter-card">
+        <div class="hero-el-wrap"><img id="elHeroImg" class="hero-el-img" src="img/el-fire.jpg" alt="일간 오행 이미지" /></div>
         <div class="letter-eyebrow" id="letterEyebrow">언니가 먼저 건네는 첫마디 · 무료 리포트</div>
         <h2 class="letter-headline" id="letterHeadline">보고서를 불러오는 중이에요...</h2>
         <p class="letter-body" id="letterBody"></p>
+        <img class="mulsa-art" src="img/landscape-dusk.jpg" alt="물상론으로 그린 풍경" />
         <div class="letter-mulsa" id="letterMulsa"></div>
         <div class="letter-sharp" id="letterSharp"></div>
       </article>
@@ -1953,6 +1982,12 @@
         9: '잘 들어 주는 사람 역할을 자주 맡지만 정작 내 진짜 속마음을 아는 사람은 손에 꼽아요. 괜찮아 보여도 이미 혼자 정리 끝난 뒤일 때가 많아요.'
       };
 
+      const heroElImg = document.getElementById('elHeroImg');
+      if (heroElImg) {
+        const elFileMap = { wood: 'el-wood.jpg', fire: 'el-fire.jpg', earth: 'el-earth.jpg', metal: 'el-metal.jpg', water: 'el-water.jpg' };
+        heroElImg.src = `img/${elFileMap[meEl] || 'el-fire.jpg'}`;
+        heroElImg.alt = `${dmInfo.img} 오행 일러스트`;
+      }
       document.getElementById('letterEyebrow').textContent = `${callName}에게 먼저 건네는 첫마디 · 무료 리포트`;
       if (isMinji) {
         document.getElementById('letterHeadline').textContent =
