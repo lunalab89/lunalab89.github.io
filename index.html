@@ -1495,18 +1495,20 @@
         <div id="truthBody"></div>
       </article>
 
-      <!-- FREE 3: 4-System Snapshot -->
+      <!-- FREE 3: Relationships, Conflict, Defense Mechanism -->
       <article class="card">
-        <h2 class="section-title">🧭 4대 명리·점성술 한눈에 보기 <span class="tag tag-free">무료</span></h2>
-        <p class="section-sub">서로 다른 4가지 지도가 같은 사람을 어떻게 말하고 있는지 비교해 봤어요.</p>
-        <div class="four-grid" id="fourGrid"></div>
+        <h2 class="section-title">🤝 인간관계 · 갈등 해결 · 방어기제 <span class="tag tag-free">무료</span></h2>
+        <p class="section-sub" style="margin-bottom:10px;">심리 상담실에서 들여다보는 나의 관계 반경, 무의식 방어 반응, 회복 루틴</p>
+        <p class="story-block" id="relIntro" style="margin-bottom:14px;"></p>
+        <div class="four-grid" id="relGrid"></div>
+        <div class="rx-dialogue" id="relDialogue"></div>
       </article>
 
       <!-- Paid Section Header Banner -->
       <div class="paid-banner">
         <div>
           <h3>✨ 여기서부터는 심화 인생 보고서예요</h3>
-          <p>적성·직업 추천, 연애 성향, 인간관계 패턴, 갈등 해결, 방어기제, 대운 로드맵까지 전부 풀어 드려요.</p>
+          <p>적성·직업 추천, 연애 성향 심층 분석, 종합 시너지 & 대운 로드맵까지 전부 풀어 드려요.</p>
         </div>
         <div class="paid-price">
           <span class="won">19,000원</span>
@@ -1557,23 +1559,7 @@
           </div>
         </article>
 
-        <!-- PAID 3: Relationships, Conflict, Defense Mechanism -->
-        <article class="card lockable is-locked">
-          <div class="lock-overlay">
-            <div class="lock-chip">
-              <p>🛡️ 인간관계 방식 · 갈등 해결 · 무의식 방어기제가 담겨 있어요</p>
-            </div>
-          </div>
-          <div class="lock-body">
-            <h2 class="section-title">🤝 인간관계 · 갈등 해결 · 방어기제 <span class="tag tag-paid">유료 심화</span></h2>
-            <p class="section-sub" style="margin-bottom:10px;">심리 상담실에서 들여다보는 나의 관계 반경, 무의식 방어 반응, 회복 루틴</p>
-            <p class="story-block" id="relIntro" style="margin-bottom:14px;"></p>
-            <div class="four-grid" id="relGrid"></div>
-            <div class="rx-dialogue" id="relDialogue"></div>
-          </div>
-        </article>
-
-        <!-- PAID 4: Combined Flow / Timeline -->
+        <!-- PAID 3: Combined Flow / Timeline -->
         <article class="card lockable is-locked">
           <div class="lock-overlay">
             <div class="lock-chip">
@@ -2343,7 +2329,8 @@
       }
       const westMbtiHtml = `${westSign}(${wm.vibe})의 ‘${wm.trait}’ 위에 <strong>${mbti}</strong>(${mbtiStyle})가 얹힌 조합이에요. ${crossNote}`;
 
-      document.getElementById('fourGrid').innerHTML = isMinji
+      const fourGridEl = document.getElementById('fourGrid');
+      if (fourGridEl) fourGridEl.innerHTML = isMinji
         ? `<div class="mini-box"><div class="mb-k">사주명리학 (메인)</div><div class="mb-v">丁未 일주 · 정화(丁火) + 식상 4개</div><p>따뜻한 공감과 스토리텔링의 사람. 속마음은 섬세하고 예리해서 ‘사람 이야기’를 다루는 일에 강해요.</p></div>
            <div class="mini-box"><div class="mb-k">자미두수 (성향 관점)</div><div class="mb-v">섬세한 감수성 · 표현과 치유의 결</div><p>타인의 감정을 거울처럼 비추고, 아름다운 것과 의미 있는 이야기로 마음을 회복하는 기질이에요.</p></div>
            <div class="mini-box"><div class="mb-k">인도점성술 (베딕)</div><div class="mb-v">양자리 상승 · 사자자리 달 · 라후 대운</div><p>2026년 3월부터 18년 라후 대운(11하우스)이 막 열렸어요. 온라인·SNS·커뮤니티로 영역을 넓히기 좋은 흐름!</p></div>
