@@ -1416,34 +1416,51 @@
     .modal .m-cancel { border: 1px solid var(--line); background: #fff; color: var(--ink); }
     .modal .m-ok { border: none; background: var(--fire); color: #fff; }
 
-    /* Free Summary Card Share & Paid PDF Download Buttons */
+    /* Free Section End Share/Recommend Bar & Paid PDF Download Button */
     .share-card-bar {
       display: flex;
       justify-content: center;
-      margin: 14px 0 4px;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 6px 0 8px;
+      padding: 16px 18px;
+      background: #FAF5EE;
+      border: 1px solid #E7DACE;
+      border-radius: 16px;
     }
-    .btn-share-card {
+    .btn-share-card, .btn-recommend-friend {
+      flex: 1 1 180px;
+      max-width: 240px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn-share-card {
       background: #2C2134;
       color: #FFF7EE;
       border: none;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 13.3px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(44, 33, 52, 0.16);
-      transition: transform 0.12s ease, opacity 0.12s ease;
+      box-shadow: 0 4px 12px rgba(44, 33, 52, 0.15);
     }
-    .btn-share-card:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-share-card:active { transform: translateY(0); }
+    .btn-recommend-friend {
+      background: #FFFFFF;
+      color: #6E4F8E;
+      border: 1.5px solid #D7C5E3;
+    }
+    .btn-share-card:hover, .btn-recommend-friend:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-share-card:active, .btn-recommend-friend:active { transform: translateY(0); }
     .share-status {
+      width: 100%;
       text-align: center;
-      font-size: 12px;
+      font-size: 12.2px;
       color: #5C4F68;
-      margin: 6px 0 0;
+      margin: 4px 0 0;
       min-height: 16px;
     }
     .pdf-download-bar {
@@ -1657,10 +1674,6 @@
           <div id="mulsaGlow" class="mulsa-glow"></div>
         </div>
         <div id="mulsaCaption" class="mulsa-caption"></div>
-        <div class="share-card-bar">
-          <button type="button" class="btn-share-card" id="btnShareSummaryCard">📸 내 요약 카드 이미지 저장/공유</button>
-        </div>
-        <p class="share-status" id="shareStatus" aria-live="polite"></p>
         <div class="letter-sharp" id="letterSharp"></div>
       </article>
 
@@ -1711,6 +1724,13 @@
       </article>
 
       <!-- Paid Section Header Banner -->
+      <!-- Free Section End: Share Result Link & Recommend Entry Page -->
+      <div class="share-card-bar" id="freeShareBar">
+        <button type="button" class="btn-share-card" id="btnShareReport">🔗 내 보고서 공유하기</button>
+        <button type="button" class="btn-recommend-friend" id="btnRecommendFriend">💌 친구에게 추천하기</button>
+        <p class="share-status" id="shareStatus" aria-live="polite"></p>
+      </div>
+
       <div class="paid-banner">
         <div>
           <h3>✨ 여기서부터는 심화 인생 보고서예요</h3>
@@ -3395,178 +3415,141 @@
       document.getElementById('btnLoadMinji').style.display = 'block';
     }
     // Start cleanly on Step 1 (basic info form only); render runs when user clicks '내 보고서 펼치기'
-    // ===== Free Summary Card Image Share/Download (1080x1350) & Paid Full PDF Download =====
-    function wrapCanvasLines(ctx, text, maxWidth) {
-      const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
-      const lines = [];
-      let line = '';
-      for (let i = 0; i < words.length; i++) {
-        const test = line ? line + ' ' + words[i] : words[i];
-        if (ctx.measureText(test).width > maxWidth && line) {
-          lines.push(line);
-          line = words[i];
-        } else {
-          line = test;
-        }
-      }
-      if (line) lines.push(line);
-      return lines;
+    // ===== Free Report Link Sharing & Friend Recommend (No Image Generation) + Hash Auto-Load =====
+    function encodeSharePayload(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
 
-    async function shareOrSaveSummaryCard() {
+    function decodeSharePayload(str) {
+      let b64 = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function getSiteEntryUrl() {
+      return window.location.origin + window.location.pathname;
+    }
+
+    function buildShareReportUrl() {
+      const calEl = document.querySelector('input[name="calType"]:checked');
+      const noTimeEl = document.getElementById('inNoTime');
+      const payload = {
+        n: (document.getElementById('inName') ? document.getElementById('inName').value : '').trim(),
+        c: calEl ? calEl.value : 'solar',
+        d: (document.getElementById('inDate') ? document.getElementById('inDate').value : '').trim(),
+        g: (document.getElementById('inGender') ? document.getElementById('inGender').value : 'F'),
+        t: (document.getElementById('inTime') ? document.getElementById('inTime').value : '').trim(),
+        u: noTimeEl && noTimeEl.checked ? 1 : 0,
+        ci: (document.getElementById('inCity') ? document.getElementById('inCity').value : '').trim(),
+        m: (document.getElementById('inMbti') ? document.getElementById('inMbti').value : '').trim()
+      };
+      return getSiteEntryUrl() + '#r=' + encodeSharePayload(payload);
+    }
+
+    async function shareOrCopyLink(url, title, text, copiedMsg, eventName, eventLabel) {
       const statusEl = document.getElementById('shareStatus');
-      if (statusEl) statusEl.textContent = '카드 이미지를 만들고 있어요...';
       if (typeof gtag === 'function') {
-        gtag('event', 'share_card_click', { event_category: 'engagement', event_label: 'summary_card' });
+        gtag('event', eventName, { event_category: 'engagement', event_label: eventLabel });
+      }
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          if (statusEl) statusEl.textContent = '공유 창을 열었어요 ✨';
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
       }
       try {
-        const W = 1080, H = 1350;
-        const canvas = document.createElement('canvas');
-        canvas.width = W;
-        canvas.height = H;
-        const ctx = canvas.getContext('2d');
-
-        // Soft warm cream paper background
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-        bgGrad.addColorStop(0, '#FBF5EC');
-        bgGrad.addColorStop(1, '#F1E8F4');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, W, H);
-
-        // Inner card frame
-        ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = '#E6D8C8';
-        ctx.lineWidth = 3;
-        const rx = 56, ry = 56, rw = W - 112, rh = H - 112, rad = 36;
-        ctx.beginPath();
-        ctx.moveTo(rx + rad, ry);
-        ctx.lineTo(rx + rw - rad, ry);
-        ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rad);
-        ctx.lineTo(rx + rw, ry + rh - rad);
-        ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rad, ry + rh);
-        ctx.lineTo(rx + rad, ry + rh);
-        ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rad);
-        ctx.lineTo(rx, ry + rad);
-        ctx.quadraticCurveTo(rx, ry, rx + rad, ry);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // Brand eyebrow
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#9B6F4B';
-        ctx.font = '700 28px "Pretendard", "Apple SD Gothic Neo", sans-serif';
-        ctx.fillText('달빛 인생보고서 · 나의 한 장 요약', W / 2, 134);
-
-        // Landscape image inside rounded rect
-        const imgEl = document.getElementById('mulsaArtImg');
-        const imgX = 112, imgY = 176, imgW = W - 224, imgH = 520, ir = 28;
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(imgX + ir, imgY);
-        ctx.lineTo(imgX + imgW - ir, imgY);
-        ctx.quadraticCurveTo(imgX + imgW, imgY, imgX + imgW, imgY + ir);
-        ctx.lineTo(imgX + imgW, imgY + imgH - ir);
-        ctx.quadraticCurveTo(imgX + imgW, imgY + imgH, imgX + imgW - ir, imgY + imgH);
-        ctx.lineTo(imgX + ir, imgY + imgH);
-        ctx.quadraticCurveTo(imgX, imgY + imgH, imgX, imgY + imgH - ir);
-        ctx.lineTo(imgX, imgY + ir);
-        ctx.quadraticCurveTo(imgX, imgY, imgX + ir, imgY);
-        ctx.closePath();
-        ctx.clip();
-        if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
-          const ratio = Math.max(imgW / imgEl.naturalWidth, imgH / imgEl.naturalHeight);
-          const sw = imgW / ratio, sh = imgH / ratio;
-          const sx = (imgEl.naturalWidth - sw) / 2;
-          const sy = (imgEl.naturalHeight - sh) / 2;
-          ctx.drawImage(imgEl, sx, sy, sw, sh, imgX, imgY, imgW, imgH);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
         } else {
-          ctx.fillStyle = '#EADFD2';
-          ctx.fillRect(imgX, imgY, imgW, imgH);
+          const ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
         }
-        ctx.restore();
-
-        // Caption pill under image
-        const capText = (document.getElementById('mulsaCaption') ? document.getElementById('mulsaCaption').textContent : '').trim();
-        ctx.fillStyle = '#6E4F8E';
-        ctx.font = '700 24px "Pretendard", "Apple SD Gothic Neo", sans-serif';
-        if (capText) ctx.fillText(capText.slice(0, 44), W / 2, 742);
-
-        // Main headline (one-line poetic summary)
-        const headline = (document.getElementById('letterHeadline') ? document.getElementById('letterHeadline').textContent : '').trim();
-        ctx.fillStyle = '#2C2134';
-        ctx.font = '700 46px "Hahmlet", "Noto Serif KR", serif';
-        const hLines = wrapCanvasLines(ctx, headline, W - 210).slice(0, 3);
-        let y = 830;
-        hLines.forEach(ln => {
-          ctx.fillText(ln, W / 2, y);
-          y += 64;
-        });
-
-        // Divider
-        ctx.strokeStyle = '#E5D6C5';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(W / 2 - 90, y + 16);
-        ctx.lineTo(W / 2 + 90, y + 16);
-        ctx.stroke();
-
-        // Short landscape description excerpt
-        const mulsaText = (document.getElementById('letterMulsa') ? document.getElementById('letterMulsa').textContent : '').replace(/\s+/g, ' ').trim();
-        const shortMulsa = mulsaText.length > 98 ? mulsaText.slice(0, 96).trim() + '…' : mulsaText;
-        ctx.fillStyle = '#5B4E66';
-        ctx.font = '500 28px "Pretendard", "Apple SD Gothic Neo", sans-serif';
-        const mLines = wrapCanvasLines(ctx, shortMulsa, W - 230).slice(0, 3);
-        let my = y + 72;
-        mLines.forEach(ln => {
-          ctx.fillText(ln, W / 2, my);
-          my += 44;
-        });
-
-        // Footer watermark & site URL
-        ctx.fillStyle = '#8F7E9B';
-        ctx.font = '600 24px "Pretendard", "Apple SD Gothic Neo", sans-serif';
-        ctx.fillText('나만의 풍경과 사주·점성술 리포트 보기', W / 2, H - 134);
-        ctx.fillStyle = '#C86D51';
-        ctx.font = '800 30px "Pretendard", "Apple SD Gothic Neo", sans-serif';
-        ctx.fillText('lunalab89.github.io', W / 2, H - 92);
-
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-        if (!blob) throw new Error('no_blob');
-        const nameEl = document.getElementById('inName');
-        const safeName = ((nameEl ? nameEl.value : '달빛').trim().replace(/[^가-힣a-zA-Z0-9_-]/g, '') || '달빛');
-        const fileName = `달빛인생보고서_${safeName}_요약카드.png`;
-        const file = new File([blob], fileName, { type: 'image/png' });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: '달빛 인생보고서 · 나의 요약 카드',
-            text: '내 사주 풍경과 핵심 요약 카드예요! https://lunalab89.github.io/'
-          });
-          if (statusEl) statusEl.textContent = '공유 창을 열었어요 ✨';
-        } else {
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = fileName;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 4000);
-          if (statusEl) statusEl.textContent = '요약 카드 이미지가 저장됐어요! 카톡·인스타에 바로 공유해 보세요 ✨';
-        }
-      } catch (err) {
-        if (err && err.name === 'AbortError') {
-          if (statusEl) statusEl.textContent = '';
-        } else {
-          if (statusEl) statusEl.textContent = '이미지 저장이 지원되지 않는 브라우저예요. Safari/Chrome에서 열어 주세요.';
-        }
+        if (statusEl) statusEl.textContent = copiedMsg;
+      } catch (e) {
+        if (statusEl) statusEl.textContent = '링크 복사에 실패했어요. 주소창에서 직접 복사해 주세요.';
       }
     }
 
-    const shareBtn = document.getElementById('btnShareSummaryCard');
-    if (shareBtn) shareBtn.addEventListener('click', shareOrSaveSummaryCard);
+    const shareReportBtn = document.getElementById('btnShareReport');
+    if (shareReportBtn) shareReportBtn.addEventListener('click', () => {
+      const nameVal = (document.getElementById('inName') ? document.getElementById('inName').value : '').trim();
+      const shareUrl = buildShareReportUrl();
+      shareOrCopyLink(
+        shareUrl,
+        nameVal ? `${nameVal}님의 달빛 인생보고서` : '달빛 인생보고서 결과',
+        nameVal ? `${nameVal}님의 무료 사주·물상론 인생보고서 결과예요!` : '내 무료 사주·물상론 인생보고서 결과예요!',
+        '내 보고서 링크를 복사했어요! 카톡에 붙여넣으면 바로 이 결과가 열려요 ✨',
+        'share_report_click',
+        'result_link'
+      );
+    });
+
+    const recommendBtn = document.getElementById('btnRecommendFriend');
+    if (recommendBtn) recommendBtn.addEventListener('click', () => {
+      shareOrCopyLink(
+        getSiteEntryUrl(),
+        '달빛 인생보고서',
+        '내 사주 물상론 풍경이랑 성격·관계 분석을 한 번에 볼 수 있어요! 너도 해 봐 ✨',
+        '추천 링크(초기화면)를 복사했어요! 친구에게 바로 보내 보세요 💌',
+        'recommend_friend_click',
+        'entry_link'
+      );
+    });
+
+    // Auto-open shared report when URL contains #r=...
+    (function loadSharedReportFromHash() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#r=')) return;
+      try {
+        const data = decodeSharePayload(hash.slice(3));
+        if (!data || !data.d) return;
+        const nameEl = document.getElementById('inName');
+        const dateEl = document.getElementById('inDate');
+        const genderEl = document.getElementById('inGender');
+        const timeEl = document.getElementById('inTime');
+        const noTimeEl = document.getElementById('inNoTime');
+        const cityEl = document.getElementById('inCity');
+        const mbtiEl = document.getElementById('inMbti');
+
+        if (nameEl && data.n) nameEl.value = data.n;
+        const calRadio = document.querySelector(`input[name="calType"][value="${data.c || 'solar'}"]`);
+        if (calRadio) calRadio.checked = true;
+        if (dateEl && data.d) dateEl.value = data.d;
+        if (genderEl && (data.g === 'M' || data.g === 'F')) genderEl.value = data.g;
+        if (noTimeEl) {
+          noTimeEl.checked = Boolean(data.u);
+          if (timeEl) {
+            timeEl.disabled = Boolean(data.u);
+            timeEl.value = data.u ? '' : (data.t || '');
+          }
+        }
+        if (cityEl && data.ci) cityEl.value = data.ci;
+        if (mbtiEl && data.m) mbtiEl.value = data.m;
+
+        // Open directly into report view using the exact same validated flow
+        if (typeof showReportView === 'function') {
+          showReportView();
+        }
+      } catch (e) {
+        // Ignore malformed share hashes cleanly and stay on entry form
+      }
+    })();
 
     const pdfBtn = document.getElementById('btnDownloadPaidPdf');
     if (pdfBtn) pdfBtn.addEventListener('click', () => {
