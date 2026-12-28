@@ -2320,7 +2320,7 @@
         '현침살':   { sharp: '한마디를 해도 핵심을 바늘처럼 콕 집어내는 예리한 시선을 가졌어요.', career: '글·편집·디자인·의료·상담·IT처럼 정교한 손길과 날카로운 분석이 필요한 분야에 잘 맞아요.', love: '서운할 때 말 한마디가 의도보다 날카롭게 나갈 수 있어, 감정 올라온 날엔 한 템포 쉬고 말하면 관계가 더 따뜻해져요.' }
       };
       const _easyShinsalLine = shinsalList.length
-        ? `\n• 신살 포인트 (${shinsalList.slice(0,3).join(' · ')}) — ${shinsalList.slice(0,2).map(s => `${s}: ${SHINSAL_META[s].sharp}`).join(' ')}`
+        ? `\n• 신살 포인트\n${shinsalList.slice(0,3).map(s => `  · ${s}: ${SHINSAL_META[s].sharp}`).join('\n')}`
         : '';
 
       document.getElementById('letterEyebrow').textContent = `${callName}에게 먼저 건네는 첫마디 · 무료 리포트`;
