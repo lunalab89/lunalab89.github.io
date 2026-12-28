@@ -2081,8 +2081,55 @@
           if (p.s === null) return '';
           return `<strong>${p.label.split(' ')[0]}(${STEMS_KR[p.s]}${BRANCHES_KR[p.b]})</strong>: ${STEM_IMG[p.s]}·${BR_IMG[p.b]}`;
         }).filter(Boolean).join(' · ');
-        document.getElementById('letterHeadline').textContent =
-          `${callName}, ‘${dmInfo.img}’의 기운을 가진 분이에요`;
+        const mbS = monthPillar.b;
+        const sKeyH = (mbS === 2 || mbS === 3 || mbS === 4) ? '봄'
+          : (mbS === 5 || mbS === 6 || mbS === 7) ? '여름'
+          : (mbS === 8 || mbS === 9 || mbS === 10) ? '가을'
+          : '겨울';
+        const subH = Object.entries(counts)
+          .filter(([k]) => k !== meEl)
+          .sort((a, b) => b[1] - a[1])[0];
+        const strongSub = (subH && subH[1] >= 2) ? subH[0] : null;
+        const HERO_POEM = {
+          wood: {
+            fire:   `${sKeyH}에 불에 활활 타오르는 장작이 되어 온기를 피우는 나무 같은 분이에요`,
+            water:  `${sKeyH}의 깊은 물빛을 머금고 푸르게 뿌리 내리는 수변의 나무 같은 분이에요`,
+            metal:  `${sKeyH}의 쇠 바람을 견디며 반듯한 기둥으로 다듬어지는 큰 나무 같은 분이에요`,
+            earth:  `${sKeyH}의 너른 흙 위에 든든하게 뿌리 뻗어 그늘을 드리우는 나무 같은 분이에요`,
+            none:   `${sKeyH}의 바람을 맞으며 제 속도로 묵묵히 가지를 키우는 나무 같은 분이에요`
+          },
+          fire: {
+            wood:   `${sKeyH}의 울창한 나무를 만나 꺾이지 않고 환하게 타오르는 불꽃 같은 분이에요`,
+            water:  `${sKeyH}의 깊은 강물 위에서 더욱 선명하게 빛을 비추는 등불 같은 분이에요`,
+            earth:  `${sKeyH}의 넓은 대지를 따뜻하게 데워 품어 주는 햇살·불빛 같은 분이에요`,
+            metal:  `${sKeyH}의 단단한 원석을 뜨겁게 녹여 보석으로 빚어 내는 불꽃 같은 분이에요`,
+            none:   `${sKeyH}의 공기를 부드럽게 데우며 주변을 밝히는 따뜻한 불빛 같은 분이에요`
+          },
+          earth: {
+            fire:   `${sKeyH}의 뜨거운 햇살을 온몸에 품어 만물을 키워 내는 너른 대지 같은 분이에요`,
+            water:  `${sKeyH}의 맑은 물을 품어 풍요로운 정원으로 가꾸어 가는 촉촉한 흙 같은 분이에요`,
+            wood:   `${sKeyH}의 푸른 나무와 꽃을 든든하게 지켜 내는 비옥한 산맥 같은 분이에요`,
+            metal:  `${sKeyH}의 깊은 땅속에 귀한 보석과 원석을 품고 있는 묵직한 대지 같은 분이에요`,
+            none:   `${sKeyH}의 흔들림 속에서도 변치 않고 중심을 잡아 주는 넓은 땅 같은 분이에요`
+          },
+          metal: {
+            fire:   `${sKeyH}의 뜨거운 불길 속에서 단단하게 제련되어 빛나는 보석 같은 분이에요`,
+            water:  `${sKeyH}의 맑은 물에 씻겨 본연의 광채를 더욱 선명히 드러내는 원석 같은 분이에요`,
+            earth:  `${sKeyH}의 두터운 대지 속에서 귀한 가치를 키워 온 단단한 금석 같은 분이에요`,
+            wood:   `${sKeyH}의 거친 숲길을 정교한 기준으로 다듬어 내는 서늘한 칼날·보석 같은 분이에요`,
+            none:   `${sKeyH}의 맑은 공기 속에서 흔들림 없이 선명하게 빛나는 은빛 바위 같은 분이에요`
+          },
+          water: {
+            metal:  `${sKeyH}의 단단한 바위산 사이에서 맑게 솟아나는 깊은 샘물 같은 분이에요`,
+            wood:   `${sKeyH}의 푸른 숲과 새싹을 넉넉하게 적시며 흐르는 맑은 강물 같은 분이에요`,
+            fire:   `${sKeyH}의 붉은 노을과 별빛을 잔잔하게 비추어 안아 주는 밤바다 같은 분이에요`,
+            earth:  `${sKeyH}의 넓은 제방 안에서 방향을 잡고 힘차게 흐르는 깊은 호수 같은 분이에요`,
+            none:   `${sKeyH}의 고요함 속에 끝없는 깊이와 유연함을 품은 밤바다·샘물 같은 분이에요`
+          }
+        };
+        const poemMap = HERO_POEM[meEl] || HERO_POEM.fire;
+        const heroPoem = poemMap[strongSub] || poemMap.none;
+        document.getElementById('letterHeadline').textContent = `${callName}, ${heroPoem}`;
         document.getElementById('letterBody').textContent =
           `${callName}의 사주는 ${STEMS_KR[meStem]}${meEl === 'fire' ? '화' : meEl === 'wood' ? '목' : meEl === 'earth' ? '토' : meEl === 'metal' ? '금' : '수'}(${STEMS[meStem]}), ${dmInfo.vibe}이에요.\n\n여기에 ${mbti} 기질과 ${westSign}의 색깔까지 더해져서, 나만의 리듬이 분명하고 마음의 깊이가 남달라요.`;
         document.getElementById('letterMulsa').innerHTML =
