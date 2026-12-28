@@ -2461,16 +2461,26 @@
         '칠살성(七殺)': '스타트업 런칭·영업/개척·현장 프로젝트 리드·프리랜서',
         '파군성(破軍)': '신사업 기획·리브랜딩·턴어라운드·혁신 콘텐츠 제작'
       };
+      const dayBMain = BRANCH_MAIN_STEM[dayPillar.b];
+      const dayBSip = getSipseong(meStem, dayBMain);
+      const lowElForJob = zeroKey || sortedEls[sortedEls.length - 1][0];
+      const EL_JOB_ENV = {
+        wood: '성장·기획·교육·콘텐츠처럼 새 판을 키워 가는 환경',
+        fire: '홍보·브랜딩·무대·소통처럼 존재감과 표현력이 드러나는 환경',
+        earth: '운영·관리·신뢰 구축·중재처럼 중심을 잡고 오래 쌓는 환경',
+        metal: '분석·기준·정산·법무/품질처럼 결과를 또렷하게 매듭짓는 환경',
+        water: '리서치·상담·전략·창작처럼 깊은 통찰과 유연한 사고를 쓰는 환경'
+      };
       const sipJob = JOB_BY_SIP[mainSip] || JOB_BY_SIP['식신'];
+      const dayBJob = JOB_BY_SIP[dayBSip] || sipJob;
       const zwJob = ZW_JOB_BONUS[zwSnap.name] || '전문 기획·상담·콘텐츠 제작';
+      const mergedJobs = `${sipJob.jobs} · ${zwJob}`;
 
       document.getElementById('careerList').innerHTML = isMinji
-        ? `<li><strong>1순위 (메인 성장축 · 1인 사업):</strong> 연애·속마음·관계 심리 사주/타로 콘텐츠 + 웹/PDF 심화 리포트(방금 만드신 이 구조가 정석이에요!)</li>
-           <li><strong>2순위 (안정 현금흐름 병행):</strong> 감정 소모 적고 집 가까운 사무보조·운영지원·자료정리(퇴근 후 체력을 남겨 내 콘텐츠에 쏟는 투트랙)</li>
-           <li><strong>3순위 (중장기 확장 · 2027~):</strong> 사회복지사 2급 + 마케팅/영상 경력 + 사주·심리 상담을 엮은 ‘마음 돌봄·인생 설계 코칭’ 브랜드</li>`
-        : `<li><strong>1순위 구체적 추천 직업 (명리학 · ${mainSip} 중심):</strong> ${sipJob.jobs}</li>
-           <li><strong>2순위 시너지 직무 (자미두수 · ${zwSnap.name}):</strong> ${zwJob}</li>
-           <li><strong>맞춤 수익화 팁:</strong> ${sipJob.tip}</li>`;
+        ? `<li><strong>구체적 추천 직업 (사주·자미두수 종합):</strong> 연애·속마음·관계 심리 사주/타로 콘텐츠 + 웹/PDF 심화 리포트, 감정 소모 적고 집 가까운 사무보조·운영지원·자료정리, (2027~) 사회복지사 2급 + 마케팅/영상 + 심리 상담 결합 코칭 브랜드</li>
+           <li><strong>맞춤 수익화 팁:</strong> ‘작은 고정 가격표 + 1:1/PDF 디지털 리포트 + 주 2회 콘텐츠 루틴’으로 체력 소모 없이 단골과 후기가 복리로 쌓이는 투트랙 구조가 정석이에요.</li>`
+        : `<li><strong>구체적 추천 직업 (월주 ${mainSip} · 일지 ${dayBSip} · 자미두수 ${zwSnap.name} 종합):</strong> ${mergedJobs}<br/><span style="color:#6D617B; font-size:12.8px;">→ 원국에서 두드러지는 <strong>${EL_INFO[topEl].name}</strong> 에너지를 ‘${EL_JOB_ENV[topEl]}’에서 쓰고, 비어 있는 <strong>${EL_INFO[lowElForJob].name}</strong> 역할(마감·체계·표현·회복 등)은 시스템·협업으로 채울 때 성과가 가장 커요.</span></li>
+           <li><strong>맞춤 수익화 팁 (격국·일지 결합):</strong> ${sipJob.tip} 여기에 일지(${dayBSip})의 강점을 살려 <em>“${dayBJob.jobs.split('·')[0].trim()}”</em> 같은 실무·신뢰 축을 같이 얹으면 수입 변동성이 크게 줄어요.</li>`;
 
       // 세운(2026~2030) 커리어 타이밍 로드맵 계산
       const SEUN_YEARS = [
