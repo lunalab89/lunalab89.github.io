@@ -1415,6 +1415,110 @@
     }
     .modal .m-cancel { border: 1px solid var(--line); background: #fff; color: var(--ink); }
     .modal .m-ok { border: none; background: var(--fire); color: #fff; }
+
+    /* Free Summary Card Share & Paid PDF Download Buttons */
+    .share-card-bar {
+      display: flex;
+      justify-content: center;
+      margin: 14px 0 4px;
+    }
+    .btn-share-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #2C2134;
+      color: #FFF7EE;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13.3px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(44, 33, 52, 0.16);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn-share-card:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-share-card:active { transform: translateY(0); }
+    .share-status {
+      text-align: center;
+      font-size: 12px;
+      color: #5C4F68;
+      margin: 6px 0 0;
+      min-height: 16px;
+    }
+    .pdf-download-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #FBF4EA 0%, #F2EBF8 100%);
+      border: 1px solid #E2D3EA;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+    .pdf-download-bar .pdf-copy {
+      font-size: 13px;
+      color: #362C42;
+      line-height: 1.5;
+    }
+    .pdf-download-bar .pdf-copy strong {
+      display: block;
+      font-size: 13.8px;
+      margin-bottom: 2px;
+    }
+    .btn-pdf-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #6E4F8E;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13.2px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(110, 79, 142, 0.22);
+    }
+    .btn-pdf-download:hover { opacity: 0.93; }
+
+    /* Print / Full Paid PDF Layout */
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #FFFFFF !important; }
+      .site-header, .input-col, .back-bar, .tier-bar, #paidGateBox,
+      .share-card-bar, .share-status, .pdf-download-bar, .modal-backdrop, .lock-overlay {
+        display: none !important;
+      }
+      .layout, .report-col {
+        display: block !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #E5DCCF !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 14px !important;
+      }
+      .lockable, .lock-body {
+        max-height: none !important;
+        overflow: visible !important;
+        filter: none !important;
+        user-select: auto !important;
+      }
+      .cta-box {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 8px 0 !important;
+      }
+    }
   </style>
 </head>
 <body class="mode-entry">
@@ -1553,6 +1657,10 @@
           <div id="mulsaGlow" class="mulsa-glow"></div>
         </div>
         <div id="mulsaCaption" class="mulsa-caption"></div>
+        <div class="share-card-bar">
+          <button type="button" class="btn-share-card" id="btnShareSummaryCard">📸 내 요약 카드 이미지 저장/공유</button>
+        </div>
+        <p class="share-status" id="shareStatus" aria-live="polite"></p>
         <div class="letter-sharp" id="letterSharp"></div>
       </article>
 
@@ -1621,6 +1729,13 @@
 
       <!-- Paid Section Wrapper (hidden while locked) -->
       <div class="paid-section-wrap" id="paidWrap" style="display:none;">
+        <div class="pdf-download-bar">
+          <div class="pdf-copy">
+            <strong>📄 전체 인생보고서 PDF 소장본</strong>
+            인쇄 화면에서 <b>PDF로 저장</b>을 선택하시면 무료+심화 전체 리포트가 깔끔하게 저장돼요.
+          </div>
+          <button type="button" class="btn-pdf-download" id="btnDownloadPaidPdf">PDF로 저장하기</button>
+        </div>
         <!-- PAID 1: Career & Aptitude -->
         <article class="card lockable is-locked">
           <div class="lock-overlay"></div>
@@ -1689,7 +1804,7 @@
   <div class="modal-backdrop" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
     <div class="modal">
       <h3 id="payModalTitle">심화 인생 보고서 열기</h3>
-      <p style="margin-bottom:10px;"><strong>얼리버드 19,000원</strong> <span style="text-decoration:line-through; color:#9A8FA3; font-size:12.5px;">29,000원</span><br/>직업·수익화 컨설팅 + 연애·궁합 심층 + 인간관계·방어기제 + 2027년 12개월 월운·인생 사용설명서까지 한 번에 열려요.</p>
+      <p style="margin-bottom:10px;"><strong>얼리버드 19,000원</strong> <span style="text-decoration:line-through; color:#9A8FA3; font-size:12.5px;">29,000원</span><br/>직업·수익화 컨설팅 + 연애·궁합 심층 + 2027년 12개월 월운·인생 사용설명서 + <strong>전체 인생보고서 PDF 소장본 저장</strong>까지 한 번에 열려요.</p>
       <div style="background:#FFF8EE; border:1px solid #EBD7BC; border-radius:12px; padding:12px; margin-bottom:12px; font-size:12.8px; color:#3C3028; line-height:1.58;">
         <strong>1단계 · 신청 & 계좌이체</strong><br/>
         카카오톡 1:1 오픈채팅에서 이름·생년월일시를 보내시고 입금하시면 <strong>열람 코드</strong>를 바로 보내 드려요.
@@ -3284,6 +3399,186 @@
       document.getElementById('btnLoadMinji').style.display = 'block';
     }
     // Start cleanly on Step 1 (basic info form only); render runs when user clicks '내 보고서 펼치기'
+    // ===== Free Summary Card Image Share/Download (1080x1350) & Paid Full PDF Download =====
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
+      const lines = [];
+      let line = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = words[i];
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    async function shareOrSaveSummaryCard() {
+      const statusEl = document.getElementById('shareStatus');
+      if (statusEl) statusEl.textContent = '카드 이미지를 만들고 있어요...';
+      if (typeof gtag === 'function') {
+        gtag('event', 'share_card_click', { event_category: 'engagement', event_label: 'summary_card' });
+      }
+      try {
+        const W = 1080, H = 1350;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Soft warm cream paper background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#FBF5EC');
+        bgGrad.addColorStop(1, '#F1E8F4');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Inner card frame
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#E6D8C8';
+        ctx.lineWidth = 3;
+        const rx = 56, ry = 56, rw = W - 112, rh = H - 112, rad = 36;
+        ctx.beginPath();
+        ctx.moveTo(rx + rad, ry);
+        ctx.lineTo(rx + rw - rad, ry);
+        ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rad);
+        ctx.lineTo(rx + rw, ry + rh - rad);
+        ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rad, ry + rh);
+        ctx.lineTo(rx + rad, ry + rh);
+        ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rad);
+        ctx.lineTo(rx, ry + rad);
+        ctx.quadraticCurveTo(rx, ry, rx + rad, ry);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Brand eyebrow
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#9B6F4B';
+        ctx.font = '700 28px "Pretendard", "Apple SD Gothic Neo", sans-serif';
+        ctx.fillText('달빛 인생보고서 · 나의 한 장 요약', W / 2, 134);
+
+        // Landscape image inside rounded rect
+        const imgEl = document.getElementById('mulsaArtImg');
+        const imgX = 112, imgY = 176, imgW = W - 224, imgH = 520, ir = 28;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(imgX + ir, imgY);
+        ctx.lineTo(imgX + imgW - ir, imgY);
+        ctx.quadraticCurveTo(imgX + imgW, imgY, imgX + imgW, imgY + ir);
+        ctx.lineTo(imgX + imgW, imgY + imgH - ir);
+        ctx.quadraticCurveTo(imgX + imgW, imgY + imgH, imgX + imgW - ir, imgY + imgH);
+        ctx.lineTo(imgX + ir, imgY + imgH);
+        ctx.quadraticCurveTo(imgX, imgY + imgH, imgX, imgY + imgH - ir);
+        ctx.lineTo(imgX, imgY + ir);
+        ctx.quadraticCurveTo(imgX, imgY, imgX + ir, imgY);
+        ctx.closePath();
+        ctx.clip();
+        if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+          const ratio = Math.max(imgW / imgEl.naturalWidth, imgH / imgEl.naturalHeight);
+          const sw = imgW / ratio, sh = imgH / ratio;
+          const sx = (imgEl.naturalWidth - sw) / 2;
+          const sy = (imgEl.naturalHeight - sh) / 2;
+          ctx.drawImage(imgEl, sx, sy, sw, sh, imgX, imgY, imgW, imgH);
+        } else {
+          ctx.fillStyle = '#EADFD2';
+          ctx.fillRect(imgX, imgY, imgW, imgH);
+        }
+        ctx.restore();
+
+        // Caption pill under image
+        const capText = (document.getElementById('mulsaCaption') ? document.getElementById('mulsaCaption').textContent : '').trim();
+        ctx.fillStyle = '#6E4F8E';
+        ctx.font = '700 24px "Pretendard", "Apple SD Gothic Neo", sans-serif';
+        if (capText) ctx.fillText(capText.slice(0, 44), W / 2, 742);
+
+        // Main headline (one-line poetic summary)
+        const headline = (document.getElementById('letterHeadline') ? document.getElementById('letterHeadline').textContent : '').trim();
+        ctx.fillStyle = '#2C2134';
+        ctx.font = '700 46px "Hahmlet", "Noto Serif KR", serif';
+        const hLines = wrapCanvasLines(ctx, headline, W - 210).slice(0, 3);
+        let y = 830;
+        hLines.forEach(ln => {
+          ctx.fillText(ln, W / 2, y);
+          y += 64;
+        });
+
+        // Divider
+        ctx.strokeStyle = '#E5D6C5';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 90, y + 16);
+        ctx.lineTo(W / 2 + 90, y + 16);
+        ctx.stroke();
+
+        // Short landscape description excerpt
+        const mulsaText = (document.getElementById('letterMulsa') ? document.getElementById('letterMulsa').textContent : '').replace(/\s+/g, ' ').trim();
+        const shortMulsa = mulsaText.length > 98 ? mulsaText.slice(0, 96).trim() + '…' : mulsaText;
+        ctx.fillStyle = '#5B4E66';
+        ctx.font = '500 28px "Pretendard", "Apple SD Gothic Neo", sans-serif';
+        const mLines = wrapCanvasLines(ctx, shortMulsa, W - 230).slice(0, 3);
+        let my = y + 72;
+        mLines.forEach(ln => {
+          ctx.fillText(ln, W / 2, my);
+          my += 44;
+        });
+
+        // Footer watermark & site URL
+        ctx.fillStyle = '#8F7E9B';
+        ctx.font = '600 24px "Pretendard", "Apple SD Gothic Neo", sans-serif';
+        ctx.fillText('나만의 풍경과 사주·점성술 리포트 보기', W / 2, H - 134);
+        ctx.fillStyle = '#C86D51';
+        ctx.font = '800 30px "Pretendard", "Apple SD Gothic Neo", sans-serif';
+        ctx.fillText('lunalab89.github.io', W / 2, H - 92);
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('no_blob');
+        const nameEl = document.getElementById('inName');
+        const safeName = ((nameEl ? nameEl.value : '달빛').trim().replace(/[^가-힣a-zA-Z0-9_-]/g, '') || '달빛');
+        const fileName = `달빛인생보고서_${safeName}_요약카드.png`;
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: '달빛 인생보고서 · 나의 요약 카드',
+            text: '내 사주 풍경과 핵심 요약 카드예요! https://lunalab89.github.io/'
+          });
+          if (statusEl) statusEl.textContent = '공유 창을 열었어요 ✨';
+        } else {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          if (statusEl) statusEl.textContent = '요약 카드 이미지가 저장됐어요! 카톡·인스타에 바로 공유해 보세요 ✨';
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          if (statusEl) statusEl.textContent = '';
+        } else {
+          if (statusEl) statusEl.textContent = '이미지 저장이 지원되지 않는 브라우저예요. Safari/Chrome에서 열어 주세요.';
+        }
+      }
+    }
+
+    const shareBtn = document.getElementById('btnShareSummaryCard');
+    if (shareBtn) shareBtn.addEventListener('click', shareOrSaveSummaryCard);
+
+    const pdfBtn = document.getElementById('btnDownloadPaidPdf');
+    if (pdfBtn) pdfBtn.addEventListener('click', () => {
+      if (typeof gtag === 'function') {
+        gtag('event', 'pdf_download_click', { event_category: 'conversion', event_label: 'paid_full_pdf' });
+      }
+      window.print();
+    });
   </script>
 </body>
 </html>
