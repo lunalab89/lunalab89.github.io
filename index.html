@@ -1354,9 +1354,18 @@
         <input id="inName" type="text" placeholder="이름이나 별명을 입력해 주세요" value="" />
       </div>
 
+      <div class="field" style="margin-bottom:10px;">
+        <label style="margin-bottom:6px; display:block;">달력 기준</label>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:13.5px; color:#362C42;">
+          <label class="check-inline" style="margin:0;"><input type="radio" name="calType" value="solar" checked /> 양력</label>
+          <label class="check-inline" style="margin:0;"><input type="radio" name="calType" value="lunar" /> 음력 (평달)</label>
+          <label class="check-inline" style="margin:0;"><input type="radio" name="calType" value="lunar_leap" /> 음력 (윤달)</label>
+        </div>
+      </div>
+
       <div class="row-2">
         <div class="field">
-          <label for="inDate">생년월일 (양력)</label>
+          <label for="inDate" id="lblBirthDate">생년월일 (양력)</label>
           <input id="inDate" type="date" value="" />
         </div>
         <div class="field">
@@ -1819,11 +1828,77 @@
 
     // 호칭·말투 통일: 'OO님' + 따뜻하고 다정한 존댓말
     const ACCESS_CODE = 'MOON2027';
+    function getCalType() {
+      const checked = document.querySelector('input[name="calType"]:checked');
+      return checked ? checked.value : 'solar';
+    }
+
+    function getChineseParts(dt) {
+      const fmt = new Intl.DateTimeFormat('en-US-u-ca-chinese', {
+        year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'Asia/Seoul'
+      });
+      const parts = fmt.formatToParts(dt);
+      let cy = 0, cmRaw = '', cd = 0;
+      parts.forEach(p => {
+        if (p.type === 'relatedYear' || p.type === 'year') {
+          const n = parseInt(p.value, 10);
+          if (!isNaN(n)) cy = n;
+        } else if (p.type === 'month') {
+          cmRaw = String(p.value);
+        } else if (p.type === 'day') {
+          cd = parseInt(p.value, 10);
+        }
+      });
+      const cm = parseInt(cmRaw, 10);
+      const isBis = /bis|윤/i.test(cmRaw);
+      return { cy, cm, cd, isBis };
+    }
+
+    function lunarToSolar(ly, lm, ld, wantLeap) {
+      try {
+        const baseMs = Date.UTC(ly, lm - 1, ld, 3, 0, 0); // noon KST
+        for (let offset = -2; offset <= 75; offset++) {
+          const dt = new Date(baseMs + offset * 86400000);
+          const p = getChineseParts(dt);
+          if (p.cy === ly && p.cm === lm && p.cd === ld) {
+            let isLeap = p.isBis;
+            if (!isLeap) {
+              const prevDt = new Date(dt.getTime() - 29 * 86400000);
+              const pp = getChineseParts(prevDt);
+              if (pp.cy === ly && pp.cm === lm) isLeap = true;
+            }
+            if (Boolean(isLeap) === Boolean(wantLeap)) {
+              const sy = dt.getUTCFullYear();
+              const sm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+              const sd = String(dt.getUTCDate()).padStart(2, '0');
+              return `${sy}-${sm}-${sd}`;
+            }
+          }
+        }
+      } catch (e) {
+        return null;
+      }
+      return null;
+    }
+
+    function resolveSolarDate(rawDateStr) {
+      const ct = getCalType();
+      if (ct === 'solar') return { solar: rawDateStr, label: rawDateStr };
+      const [ly, lm, ld] = rawDateStr.split('-').map(Number);
+      const wantLeap = (ct === 'lunar_leap');
+      const conv = lunarToSolar(ly, lm, ld, wantLeap);
+      if (!conv) return { solar: null, label: null };
+      const tag = wantLeap ? '음력(윤달)' : '음력';
+      return { solar: conv, label: `${tag} ${rawDateStr} (양력 ${conv})` };
+    }
+
     let isUnlocked = (localStorage.getItem('paidUnlocked') === 'true');
 
     function render() {
       const name = (document.getElementById('inName').value || '회원').trim();
-      const dateStr = document.getElementById('inDate').value || '1989-04-17';
+      const rawDateStr = document.getElementById('inDate').value || '1989-04-17';
+      const resolved = resolveSolarDate(rawDateStr);
+      const dateStr = resolved.solar || rawDateStr;
       const timeStr = document.getElementById('inTime').value || '';
       const cityStr = (document.getElementById('inCity').value || '서울').trim();
       const noTime = document.getElementById('inNoTime').checked;
@@ -2677,6 +2752,16 @@
       }
     }
 
+    document.querySelectorAll('input[name="calType"]').forEach(r => {
+      r.addEventListener('change', () => {
+        const ct = getCalType();
+        const lbl = document.getElementById('lblBirthDate');
+        if (ct === 'solar') lbl.textContent = '생년월일 (양력)';
+        else if (ct === 'lunar_leap') lbl.textContent = '생년월일 (음력·윤달)';
+        else lbl.textContent = '생년월일 (음력)';
+      });
+    });
+
     document.getElementById('inNoTime').addEventListener('change', (e) => {
       document.getElementById('inTime').disabled = e.target.checked;
     });
@@ -2705,10 +2790,17 @@
         document.getElementById('inTime').focus();
         return;
       }
+      const resolved = resolveSolarDate(ds);
+      if (!resolved.solar) {
+        err.textContent = '입력하신 음력 날짜를 찾을 수 없어요. 날짜나 윤달 여부를 다시 확인해 주세요!';
+        err.style.display = 'block';
+        document.getElementById('inDate').focus();
+        return;
+      }
       err.style.display = 'none';
       const mb = document.getElementById('inMbti').value;
       render();
-      document.getElementById('reportHeaderMeta').textContent = `${nm}님 · ${ds} · ${mb}`;
+      document.getElementById('reportHeaderMeta').textContent = `${nm}님 · ${resolved.label} · ${mb}`;
       document.body.classList.remove('mode-entry');
       document.body.classList.add('mode-report');
       window.scrollTo({ top: 0, behavior: 'smooth' });
