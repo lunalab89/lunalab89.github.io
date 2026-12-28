@@ -2198,9 +2198,21 @@
 
       const heroElImg = document.getElementById('elHeroImg');
       if (heroElImg) {
+        const STEM_HERO_FILE = [
+          'el-wood.jpg',   // 0 갑목 (큰 나무)
+          'el-flower.jpg', // 1 을목 (어린 풀잎·꽃)
+          'el-sun.jpg',    // 2 병화 (따뜻한 태양)
+          'el-fire.jpg',   // 3 정화 (은은한 촛불)
+          'el-earth.jpg',  // 4 무토 (큰 산·대지)
+          'el-garden.jpg', // 5 기토 (따뜻한 밭흙·정원)
+          'el-metal.jpg',  // 6 경금 (원석·바위산)
+          'el-gem.jpg',    // 7 신금 (정교한 보석)
+          'el-water.jpg',  // 8 임수 (드넓은 강물·바다)
+          'el-dew.jpg'     // 9 계수 (맑은 이슬비·샘물)
+        ];
         const elFileMap = { wood: 'el-wood.jpg', fire: 'el-fire.jpg', earth: 'el-earth.jpg', metal: 'el-metal.jpg', water: 'el-water.jpg' };
-        heroElImg.src = `img/${elFileMap[meEl] || 'el-fire.jpg'}`;
-        heroElImg.alt = `${stemImg} 오행 일러스트`;
+        heroElImg.src = `img/${STEM_HERO_FILE[meStem] || elFileMap[meEl] || 'el-fire.jpg'}`;
+        heroElImg.alt = `${stemImg} 일간 일러스트`;
       }
       const mulsaArtImg = document.getElementById('mulsaArtImg');
       if (mulsaArtImg) {
