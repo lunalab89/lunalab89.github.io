@@ -413,15 +413,37 @@
       display: block;
     }
 
+    .mulsa-art-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+      border: 1px solid rgba(110, 90, 70, 0.14);
+      box-shadow: 0 6px 18px rgba(38, 31, 49, 0.08);
+    }
+
     .mulsa-art {
       width: 100%;
       aspect-ratio: 16 / 9;
       object-fit: cover;
-      border-radius: 14px;
-      margin: 10px 0 12px;
-      border: 1px solid rgba(110, 90, 70, 0.14);
-      box-shadow: 0 6px 18px rgba(38, 31, 49, 0.08);
       display: block;
+    }
+
+    .mulsa-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .mulsa-caption {
+      font-size: 12px;
+      color: #6D617B;
+      text-align: center;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
     }
 
     .letter-card {
@@ -1393,7 +1415,7 @@
       <div class="row-2">
         <div class="field">
           <label for="inDate" id="lblBirthDate">생년월일 (양력)</label>
-          <input id="inDate" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder="예: 19890417" value="" />
+          <input id="inDate" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder="예: 20010101" value="" />
         </div>
         <div class="field">
           <label for="inGender">성별</label>
@@ -1406,7 +1428,7 @@
 
       <div class="field">
         <label for="inTime">태어난 시간 (24시간제)</label>
-        <input id="inTime" type="text" inputmode="numeric" maxlength="5" placeholder="예: 0706 (오전 7시 6분) / 1930" value="" />
+        <input id="inTime" type="text" inputmode="numeric" maxlength="5" placeholder="예: 1030 (오전 10시 30분) / 1930" value="" />
         <label class="check-inline">
           <input id="inNoTime" type="checkbox" />
           태어난 시간을 몰라요 (삼주 기준으로 보기)
@@ -1482,7 +1504,11 @@
         <div class="letter-eyebrow" id="letterEyebrow">언니가 먼저 건네는 첫마디 · 무료 리포트</div>
         <h2 class="letter-headline" id="letterHeadline">보고서를 불러오는 중이에요...</h2>
         <p class="letter-body" id="letterBody"></p>
-        <img id="mulsaArtImg" class="mulsa-art" src="img/landscape-dusk.jpg" alt="물상론으로 그린 풍경" />
+        <div class="mulsa-art-frame">
+          <img id="mulsaArtImg" class="mulsa-art" src="img/landscape-dusk.jpg" alt="물상론으로 그린 풍경" />
+          <div id="mulsaGlow" class="mulsa-glow"></div>
+        </div>
+        <div id="mulsaCaption" class="mulsa-caption"></div>
         <div class="letter-mulsa" id="letterMulsa"></div>
         <div class="letter-sharp" id="letterSharp"></div>
       </article>
@@ -2003,8 +2029,39 @@
           metal: { spring: 'land-metal-spring.jpg',    summer: 'land-metal-summer.jpg', autumn: 'landscape-metal.jpg',   winter: 'land-metal-winter.jpg' },
           water: { spring: 'land-water-spring.jpg',    summer: 'land-water-summer.jpg', autumn: 'land-water-autumn.jpg', winter: 'landscape-water.jpg' }
         };
-        const chosen = (LAND_MATRIX[meEl] && LAND_MATRIX[meEl][seasonKey]) || 'landscape-dusk.jpg';
+        const subEntry = Object.entries(counts)
+          .filter(([k]) => k !== meEl)
+          .sort((a, b) => b[1] - a[1])[0];
+        const subEl = (subEntry && subEntry[1] >= 2) ? subEntry[0] : null;
+        let chosen = (LAND_MATRIX[meEl] && LAND_MATRIX[meEl][seasonKey]) || 'landscape-dusk.jpg';
+        if (meEl === 'wood' && seasonKey === 'winter' && counts.fire >= 2) {
+          chosen = 'land-wood-winter-fire.jpg';
+        }
         mulsaArtImg.src = `img/${chosen}`;
+        const SUB_NAME = { wood: '푸른 나무(木)', fire: '따뜻한 불빛(火)', earth: '넓은 대지(土)', metal: '은빛 바위·금(金)', water: '맑은 물결(水)' };
+        const GLOW_MAP = {
+          fire:  'radial-gradient(circle at 75% 28%, rgba(255,148,70,0.72), rgba(255,90,40,0.28) 45%, transparent 78%)',
+          water: 'radial-gradient(circle at 30% 72%, rgba(70,145,235,0.58), rgba(40,95,180,0.24) 48%, transparent 78%)',
+          wood:  'radial-gradient(circle at 25% 32%, rgba(92,190,120,0.48), transparent 72%)',
+          metal: 'radial-gradient(circle at 72% 20%, rgba(235,240,255,0.58), transparent 70%)',
+          earth: 'radial-gradient(circle at 50% 80%, rgba(218,168,90,0.50), transparent 72%)'
+        };
+        const glowEl = document.getElementById('mulsaGlow');
+        if (glowEl) {
+          if (subEl && !(meEl === 'wood' && seasonKey === 'winter' && counts.fire >= 2)) {
+            glowEl.style.background = GLOW_MAP[subEl];
+            glowEl.style.opacity = '0.68';
+          } else {
+            glowEl.style.opacity = '0';
+          }
+        }
+        const capEl = document.getElementById('mulsaCaption');
+        if (capEl) {
+          const mbChar = BRANCHES[monthPillar.b];
+          capEl.textContent = subEl
+            ? `${SEASON_LABEL[seasonKey]}(${mbChar}월) · ${dmInfo.img} + 강한 ${SUB_NAME[subEl]} 기운`
+            : `${SEASON_LABEL[seasonKey]}(${mbChar}월) · ${dmInfo.img} 물상론 풍경`;
+        }
         mulsaArtImg.alt = `${SEASON_LABEL[seasonKey]} · ${dmInfo.img} 물상론 풍경`;
       }
       document.getElementById('letterEyebrow').textContent = `${callName}에게 먼저 건네는 첫마디 · 무료 리포트`;
@@ -2922,14 +2979,14 @@
       const dsClean = ds.replace(/\D/g, '');
       const dsNorm = (dsClean.length === 8) ? `${dsClean.slice(0, 4)}-${dsClean.slice(4, 6)}-${dsClean.slice(6, 8)}` : ds;
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dsNorm)) {
-        err.textContent = '생년월일 숫자 8자리를 입력해 주세요. (예: 19890417)';
+        err.textContent = '생년월일 숫자 8자리를 입력해 주세요. (예: 20010101)';
         err.style.display = 'block';
         document.getElementById('inDate').focus();
         return;
       }
       const [dy, dm, dd] = dsNorm.split('-').map(Number);
       if (dy < 1900 || dy > 2099 || dm < 1 || dm > 12 || dd < 1 || dd > 31) {
-        err.textContent = '올바른 생년월일을 입력해 주세요. (예: 19890417)';
+        err.textContent = '올바른 생년월일을 입력해 주세요. (예: 20010101)';
         err.style.display = 'block';
         document.getElementById('inDate').focus();
         return;
@@ -2943,14 +3000,14 @@
         document.getElementById('inTime').value = tm;
       }
       if (!noTime && !tm) {
-        err.textContent = "태어난 시간 4자리를 입력하시거나(예: 0706), '태어난 시간을 몰라요'에 체크해 주세요.";
+        err.textContent = "태어난 시간 4자리를 입력하시거나(예: 1030), '태어난 시간을 몰라요'에 체크해 주세요.";
         err.style.display = 'block';
         document.getElementById('inTime').focus();
         return;
       }
       if (!noTime) {
         if (!/^\d{2}:\d{2}$/.test(tm)) {
-          err.textContent = '태어난 시간은 24시간제 숫자 4자리로 입력해 주세요. (예: 0706, 1930)';
+          err.textContent = '태어난 시간은 24시간제 숫자 4자리로 입력해 주세요. (예: 1030, 1930)';
           err.style.display = 'block';
           document.getElementById('inTime').focus();
           return;
