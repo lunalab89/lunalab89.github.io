@@ -2572,7 +2572,7 @@
              </div>
              <div style="margin-bottom:14px;">
                <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">『자평진전』으로 본 격국 · ${mStemSip}의 무대</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">월주(${STEMS_KR[monthPillar.s]}${BRANCHES_KR[monthPillar.b]})에서 가장 또렷하게 드러나는 사회적 역할은 <strong>${mStemSip}</strong>이에요. 쉽게 말하면 <em>“${GEOK_EASY[mStemSip]}”</em> 쪽에 가까운 분이죠. 그래서 남들이 다 좋다는 공식을 억지로 따라가기보다, 강점인 <strong>${SIPSEONG_EASY[mainSip]}</strong>을(를) 글이나 업무 방식, 신뢰처럼 손에 잡히는 결과물로 차곡차곡 남겨 둘 때 운이 훨씬 빠르게 편을 들어 줘요.</p>
+               <p style="margin:0; font-size:13.8px; color:#3F322A;">월주(${STEMS_KR[monthPillar.s]}${BRANCHES_KR[monthPillar.b]})에서 가장 또렷하게 드러나는 사회적 역할은 <strong>${mStemSip}</strong>이에요. 쉽게 말하면 <em>“${GEOK_EASY[mStemSip]}”</em> 쪽에 가까운 분이죠. 그래서 남들이 정해 둔 공식을 억지로 따라가기보다, 강점인 <strong>${SIPSEONG_EASY[mainSip]}</strong> 능력을 살려 나만의 노하우나 업무 방식, 신뢰 쌓기 같은 결과물로 차곡차곡 남겨 둘 때 운이 훨씬 빠르게 편을 들어 줘요.</p>
              </div>
              <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
                <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">『궁통보감』으로 본 계절 · ${seasonInfo.name}의 온도</div>
@@ -2873,7 +2873,7 @@
       // PAID 1: Career (명리학 × 자미두수 상세 컨설팅 + 커리어 발전 시기)
       document.getElementById('careerText').textContent = isMinji
         ? `${callName}은 사주상 ‘식상(표현·스토리·공감) 4개’가 정화(丁火·촛불)를 둘러싼 구조예요. 한마디로 남의 속마음을 언어로 번역해 줄 때 돈과 신뢰가 따라오는 사주예요. 반대로 딱딱한 위계질서·실적 압박·관리직(팀장급)으로 들어가면 에너지가 두 배로 깎이고, 제 실력 발휘를 못 한 채 지쳐 버리기 쉽습니다.`
-        : `${callName}의 가장 큰 무기는 ‘${dmInfo.kw}’을(를) ${mbti}만의 언어로 풀어내는 힘이에요. 에너지를 다 소진시키는 환경 대신, 강점이 자연스럽게 수익과 보람으로 이어지는 포지션을 찾는 게 핵심이에요.`;
+        : `${callName}의 가장 큰 무기는 ‘${dmInfo.kw}’의 결을 ${mbti}만의 언어로 풀어내는 힘이에요. 에너지를 다 소진시키는 환경 대신, 강점이 자연스럽게 수익과 보람으로 이어지는 포지션을 찾는 게 핵심이에요.`;
 
       document.getElementById('careerConsultGrid').innerHTML = isMinji
         ? `<div class="c-box">
@@ -3041,7 +3041,7 @@
            </div>`
         : `<div class="c-box">
              <div class="cb-k fire">사주명리학 · ${STEMS[meStem]}(${stemImg})의 애착 온도</div>
-             <div class="cb-t">${dmInfo.kw}을(를) 존중받을 때 열리는 마음</div>
+             <div class="cb-t">내 안의 ‘${dmInfo.kw}’ 결을 존중받을 때 열리는 마음</div>
              <p>${callName}은 사랑할 때 겉표현보다 ‘상대가 내 기준과 진심을 얼마나 성실하게 대하나’를 중요하게 봐요. 말만 달콤한 사람보다 행동의 일관성이 느껴질 때 비로소 마음이 편해집니다.</p>
            </div>
            <div class="c-box">
