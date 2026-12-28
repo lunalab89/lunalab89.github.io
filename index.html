@@ -3510,7 +3510,7 @@
       }
     }
 
-    function sendKakaoFeedShare(url, title, description, buttonTitle, eventName, eventLabel, fallbackCopiedMsg) {
+    function sendKakaoFeedShare(url, title, description, buttonTitle, eventName, eventLabel, fallbackCopiedMsg, customImgUrl, imgW, imgH) {
       if (typeof gtag === 'function') {
         gtag('event', eventName, { event_category: 'engagement', event_label: eventLabel });
       }
@@ -3521,9 +3521,9 @@
             content: {
               title: title,
               description: description,
-              imageUrl: 'https://lunalab89.github.io/img/kakao-thumb.jpg',
-              imageWidth: 800,
-              imageHeight: 800,
+              imageUrl: customImgUrl || 'https://lunalab89.github.io/img/kakao-thumb.jpg',
+              imageWidth: imgW || 800,
+              imageHeight: imgH || 800,
               link: {
                 mobileWebUrl: url,
                 webUrl: url
@@ -3553,6 +3553,9 @@
     if (shareReportBtn) shareReportBtn.addEventListener('click', () => {
       const nameVal = (document.getElementById('inName') ? document.getElementById('inName').value : '').trim();
       const shareUrl = buildShareReportUrl();
+      const artEl = document.getElementById('mulsaArtImg');
+      const artSrc = (artEl && artEl.getAttribute('src')) || '';
+      const resultImgUrl = artSrc ? ('https://lunalab89.github.io/' + artSrc.replace(/^\//, '')) : 'https://lunalab89.github.io/img/kakao-thumb.jpg';
       sendKakaoFeedShare(
         shareUrl,
         nameVal ? `${nameVal}님의 달빛 인생보고서` : '달빛 인생보고서 결과',
@@ -3560,7 +3563,10 @@
         '보고서 결과 보기',
         'share_report_click',
         'kakao_result_link',
-        '내 보고서 링크를 복사했어요! 카톡에 붙여넣으면 바로 이 결과가 열려요 ✨'
+        '내 보고서 링크를 복사했어요! 카톡에 붙여넣으면 바로 이 결과가 열려요 ✨',
+        resultImgUrl,
+        1280,
+        720
       );
     });
 
