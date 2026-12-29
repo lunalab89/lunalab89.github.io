@@ -2221,6 +2221,7 @@
     // 호칭·말투 통일: 'OO님' + 따뜻하고 다정한 존댓말
     const ONE_TIME_CODE_API = 'https://script.google.com/macros/s/AKfycbwNhIJAMwQqrtXbnavtFtPA6LJfE8NFyMJ07jlOAiQYz4BLwnWrBI4PsnJDxFyZJ36A/exec';
     const MASTER_CODE_HASH = 'dedfe36533cfe3a0b40d8bbb7dcef50837edb9a14274dd768b882b53ff3dc2d6';
+    const LEGACY_CODE_HASHES = ['5a5aee586840975830c4117b3d5700a5b6b4135b54d4b3dffde23ba51330af62', '3419c9a204668c12dfba7eaad16300f7a42b636b26df6b9768e4500363680479'];
     function verifyOneTimeCode(code) {
       return new Promise((resolve) => {
         const cbName = '__moonCodeCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
@@ -4565,7 +4566,7 @@
         return;
       }
       const hashed = await sha256Hex(val);
-      const isMasterCode = hashed && hashed === MASTER_CODE_HASH;
+      const isMasterCode = hashed && (hashed === MASTER_CODE_HASH || LEGACY_CODE_HASHES.includes(hashed));
       if (isMasterCode) {
         isUnlocked = true;
         localStorage.setItem('paidUnlocked', 'true');
