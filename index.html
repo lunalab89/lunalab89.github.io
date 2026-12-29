@@ -409,8 +409,8 @@
       vertical-align: middle;
     }
 
-    .tag-free { background: #E7F2EE; color: #2D6153; }
-    .tag-paid { background: #F5E6DC; color: #9F4A31; }
+    .tag-free { background: #E7F2EE; color: #2D6153; white-space: nowrap; flex-shrink: 0; }
+    .tag-paid { background: #F5E6DC; color: #9F4A31; white-space: nowrap; flex-shrink: 0; }
 
     /* Intro Letter Card */
     .hero-el-wrap {
@@ -1827,7 +1827,7 @@
         <article class="card lockable is-locked">
           <div class="lock-overlay"></div>
           <div class="lock-body">
-            <h2 class="section-title">💼 적성 & 직업·수익화 추천 <span class="tag tag-paid">유료 심화</span></h2>
+            <h2 class="section-title">💼 적성 & 직업·수익화 추천 <span class="tag tag-paid">유료</span></h2>
             <p class="section-sub" style="margin-bottom:10px;">사주명리학(격국·식상·재관 흐름) × 자미두수(명궁·관록궁·재백궁) 종합 커리어 컨설팅</p>
             <p class="story-block" id="careerText"></p>
             <div class="consult-grid" id="careerConsultGrid"></div>
@@ -1847,7 +1847,7 @@
             </div>
           </div>
           <div class="lock-body">
-            <h2 class="section-title">💗 연애 성향 심층 분석 <span class="tag tag-paid">유료 심화</span></h2>
+            <h2 class="section-title">💗 연애 성향 심층 분석 <span class="tag tag-paid">유료</span></h2>
             <p class="section-sub" style="margin-bottom:10px;">사주명리학 × 서양점성술로 풀어 보는 애착·갈등 패턴 분석</p>
             <p class="story-block" id="loveText"></p>
             <div class="consult-grid" id="loveDeepGrid"></div>
@@ -1867,7 +1867,7 @@
             </div>
           </div>
           <div class="lock-body">
-            <h2 class="section-title">🌌 종합 시너지 & 인생 흐름 타임라인 <span class="tag tag-paid">유료 심화</span></h2>
+            <h2 class="section-title">🌌 종합 시너지 & 인생 흐름 <span class="tag tag-paid">유료</span></h2>
             <p class="section-sub" style="margin-bottom:10px;">사주명리학(대운·세운) · 자미두수(대한·주성) 2가지 시간표를 한눈에 비교해 보세요.</p>
             <p class="story-block" id="flowText"></p>
             <div class="timeline-box" id="timelineBox"></div>
@@ -3403,37 +3403,69 @@
 
       // Build smooth dual-line SVG Life Curve: Saju (terracotta) + Ziwei Daehan (plum)
       const SIP_SCORE = {
-        '비견': 52, '겁재': 48, '식신': 76, '상관': 70,
-        '편재': 82, '정재': 86, '편관': 60, '정관': 80,
-        '편인': 64, '정인': 74
+        '비견': 48, '겁재': 36, '식신': 78, '상관': 62,
+        '편재': 74, '정재': 84, '편관': 40, '정관': 76,
+        '편인': 50, '정인': 72
       };
+      const CLASH_PAIRS = [[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
+      const COMBINE_PAIRS = [[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+      const hasPair = (pairs, a, b) => pairs.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+      const stretchCurve = (arr, lo = 22, hi = 92) => {
+        const mn = Math.min(...arr), mx = Math.max(...arr);
+        if (mx - mn < 8) return arr;
+        return arr.map(v => Math.round(lo + ((v - mn) / (mx - mn)) * (hi - lo)));
+      };
+
       const ZW_PALACE_ORDER = ['명궁','부모궁','복덕궁','전택궁','관록궁','노복궁','천이궁','질액궁','재백궁','자녀궁','부처궁','형제궁'];
       const ZW_DH_SCORE = {
-        '자미성': 88, '천기성': 70, '태양성': 84, '무곡성': 86,
-        '천동성': 68, '염정성': 76, '천부성': 85, '태음성': 78,
-        '탐랑성': 82, '거문성': 64, '천상성': 80, '천량성': 74,
-        '칠살성': 72, '파군성': 69
+        '자미성': 90, '천기성': 56, '태양성': 82, '무곡성': 86,
+        '천동성': 60, '염정성': 68, '천부성': 84, '태음성': 74,
+        '탐랑성': 76, '거문성': 44, '천상성': 78, '천량성': 66,
+        '칠살성': 48, '파군성': 42
       };
-      const MINJI_CURVE = [46, 56, 60, 82, 92, 80, 72, 66];
-      const MINJI_ZW_CURVE = [52, 62, 70, 78, 86, 94, 78, 68];
-      const scores = daeun.items.map((it, idx) => {
-        if (isMinji) return MINJI_CURVE[idx] || 70;
+      const MINJI_CURVE = [28, 46, 52, 82, 94, 74, 62, 48];
+      const MINJI_ZW_CURVE = [36, 58, 66, 74, 84, 94, 68, 52];
+      const rawScores = daeun.items.map((it, idx) => {
+        if (isMinji) return MINJI_CURVE[idx] || 66;
         const sSip = getSipseong(meStem, it.s);
         const bSip = getSipseong(meStem, BRANCH_MAIN_STEM[it.b]);
-        let sc = Math.round((SIP_SCORE[sSip] + SIP_SCORE[bSip]) / 2);
-        if (counts[STEM_EL[it.s]] === 0) sc += 10;
-        if (counts[BRANCH_EL[it.b]] === 0) sc += 8;
-        return Math.max(35, Math.min(95, sc));
+        const sEl = STEM_EL[it.s];
+        const bEl = BRANCH_EL[it.b];
+        let sc = (SIP_SCORE[sSip] * 0.45) + (SIP_SCORE[bSip] * 0.55);
+        // 부족 오행 보완(+) vs 과다 오행 중복(−)
+        if (counts[sEl] === 0) sc += 14;
+        else if (counts[sEl] >= 3) sc -= 9;
+        if (counts[bEl] === 0) sc += 12;
+        else if (counts[bEl] >= 3) sc -= 8;
+        // 계절 조후 보정 (겨울생=불/나무 온기, 여름생=물/금 시원함)
+        const isWinterBorn = [10, 11, 0].includes(monthP.b);
+        const isSummerBorn = [4, 5, 6].includes(monthP.b);
+        if (isWinterBorn && (sEl === 'fire' || bEl === 'fire')) sc += 9;
+        if (isWinterBorn && (sEl === 'water' || bEl === 'water')) sc -= 7;
+        if (isSummerBorn && (sEl === 'water' || bEl === 'water' || sEl === 'metal' || bEl === 'metal')) sc += 9;
+        if (isSummerBorn && (sEl === 'fire' || bEl === 'fire')) sc -= 7;
+        // 원국 일지·월지 충(변동·긴장) / 합(안정·인연)
+        if (hasPair(CLASH_PAIRS, it.b, dayP.b)) sc -= 14;
+        if (hasPair(CLASH_PAIRS, it.b, monthP.b)) sc -= 10;
+        if (hasPair(COMBINE_PAIRS, it.b, dayP.b)) sc += 9;
+        if (hasPair(COMBINE_PAIRS, it.b, monthP.b)) sc += 7;
+        return Math.round(sc);
       });
+      const scores = isMinji ? rawScores : stretchCurve(rawScores, 22, 92);
+
       const zwDir = (gender === 'M' && meStem % 2 === 0) || (gender === 'F' && meStem % 2 === 1) ? 1 : -1;
-      const zwScores = daeun.items.map((it, idx) => {
-        if (isMinji) return MINJI_ZW_CURVE[idx] || 72;
+      const rawZwScores = daeun.items.map((it, idx) => {
+        if (isMinji) return MINJI_ZW_CURVE[idx] || 70;
         const sIdx = (zwIdx + zwDir * idx + 140) % 14;
         const stName = (ZW_STARS[sIdx] && ZW_STARS[sIdx].name.split('(')[0]) || '천부성';
-        const base = ZW_DH_SCORE[stName] || 74;
-        const palaceBonus = (idx === 3 || idx === 4 || idx === 5) ? 6 : 0;
-        return Math.max(40, Math.min(96, base + palaceBonus - (idx === 0 ? 12 : 0)));
+        const palaceName = ZW_PALACE_ORDER[(idx * (zwDir === 1 ? 1 : 11)) % 12];
+        const base = ZW_DH_SCORE[stName] || 66;
+        const palaceAdj = (palaceName === '관록궁' || palaceName === '재백궁' || palaceName === '복덕궁') ? 10
+          : (palaceName === '질액궁' || palaceName === '천이궁') ? -10
+          : (palaceName === '전택궁' || palaceName === '부처궁') ? 5 : 0;
+        return Math.round(base + palaceAdj - (idx === 0 ? 12 : 0));
       });
+      const zwScores = isMinji ? rawZwScores : stretchCurve(rawZwScores, 26, 92);
       const zwCurIdx = Math.max(0, daeun.items.findIndex(it => it.isCurrent));
       const zwStarShort = (idx) => ((ZW_STARS[idx] && ZW_STARS[idx].name) || '천부성').split('(')[0];
       const zwCurStar = zwStarShort((zwIdx + zwDir * zwCurIdx + 140) % 14);
