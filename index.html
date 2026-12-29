@@ -2918,12 +2918,6 @@
              ${_classicCardRow('⑤ 계절 · 궁통보감', '늦봄 진월(辰月) 정화의 온도 처방전',
                '습한 늦봄의 촛불은 나무(갑·을)로 심지를 살리고 금·결단으로 모양을 잡아야 빛이 멀리 간다고 보았어요.',
                '따뜻한 감수성(묘목)과 맑은 이슬(계수)은 이미 충분해요. 불빛이 지치지 않고 수익과 결과물로 이어지려면 <strong>‘가격표 붙이기 · 마감일 정하기 · 안 맞는 일 거절하기’</strong>라는 금(金·선명한 기준) 루틴이 최고의 처방이에요.')}
-             <div style="padding:12px 13px; border-radius:12px; background:rgba(110,79,142,0.06); border:1px solid rgba(110,79,142,0.18); font-size:12.7px; line-height:1.68; color:#43354F;">
-               <div style="font-weight:800; color:#6E4F8E; margin-bottom:5px;">🔍 지장간 · 간지 관계 · 대운 × 2027 세운 입체 연결</div>
-               <div><strong>· 지장간과 투간/통근:</strong> 월지 진(辰) 속에 숨은 <code>을(편인)·계(편관)·무(상관)</code> 중 <strong>무(월간)·계(시간)</strong>가 밖으로 드러났고, 일간 정(丁)은 일지 미(未)에 단단히 뿌리(통근)를 두고 있어요.</div>
-               <div><strong>· 현재 대운(임신 壬申):</strong> 원국 표면에 없던 <strong>수(壬·정관)와 금(申·정재)</strong>이 들어와, 겉(직함·공식 채널)과 속(현실 수익·가격 구조)을 동시에 세팅하는 10년 도로예요.</div>
-               <div><strong>· 2027년 정미년(丁未年) 방아쇠:</strong> 일주와 같은 글자가 오는 <strong>복음(伏吟)의 해</strong>라 “이대로 계속 갈까?”라는 자문 끝에 <strong>진짜 내 기준과 수익 구조를 다시 세우는 리셋·각성기</strong>로 쓰시면 가장 빛나요.</div>
-             </div>
            </div>`
         : `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.78;">
              ${_classicCardRow('① 뼈대 · 연해자평', `${STEMS_KR[meStem]}${BRANCHES_KR[dayPillar.b]} 일주 · 주력 십성 ${mainSip}`,
@@ -2941,12 +2935,6 @@
              ${_classicCardRow('⑤ 계절 · 궁통보감', `${seasonInfo.name}의 온도 · 회복 처방전`,
                '태어난 계절의 한난조습이 맞지 않으면 삶이 수고롭다고 보았어요.',
                `${seasonInfo.tone} 일상에서는 <strong>${seasonInfo.tip}</strong>`)}
-             <div style="padding:12px 13px; border-radius:12px; background:rgba(110,79,142,0.06); border:1px solid rgba(110,79,142,0.18); font-size:12.7px; line-height:1.68; color:#43354F;">
-               <div style="font-weight:800; color:#6E4F8E; margin-bottom:5px;">🔍 지장간 · 간지 관계 · 대운 × 2027 세운 입체 연결</div>
-               <div><strong>· 지장간(숨은 재료):</strong> 월지 ${BRANCHES_KR[monthPillar.b]} [<code>${_mHiddenKr}</code>] · 일지 ${BRANCHES_KR[dayPillar.b]} [<code>${_dHiddenKr}</code>]</div>
-               <div><strong>· 천간–지지 & 대운(10년):</strong> 겉의 명분(천간)과 몸으로 겪는 현실(지지)이 <strong>${STEMS_KR[_curD5.s]}${BRANCHES_KR[_curD5.b]} 대운(${_curD5.age}세~${_curD5.age+9}세)</strong> 도로 위에서 함께 움직이고 있어요.</div>
-               <div><strong>· 2027년 정미년(丁未年) 방아쇠:</strong> ${_s2027RelNote}</div>
-             </div>
            </div>`;
 
       // 3-3. Saju Daeun Timeline
@@ -3255,21 +3243,21 @@
         document.getElementById('truthQuote').textContent = zw.quote;
         document.getElementById('truthBody').innerHTML = `
           <div class="truth-block">
-            <div class="truth-sub">01. 명리학 일간(${STEMS_KR[meStem]}) · 겉과 속의 반전</div>
+            <div class="truth-sub">01. 겉과 속의 반전</div>
             <p class="truth-text">${STEM_GAP[meStem]}</p>
           </div>
           <div class="truth-block">
-            <div class="truth-sub">02. ${monthSip} · 자미두수 ${zw.name}의 반복 함정</div>
+            <div class="truth-sub">02. 자꾸 빠지는 반복 함정</div>
             <p class="truth-text">${SIP_TRAP[monthSip]} 여기에 자미두수 기준 <strong>${zw.name}</strong> 성향까지 겹쳐서, ${zw.trap} (일지 <strong>${dayBranchSip}</strong> 기운 때문에 가까울수록 이 패턴이 더 선명하게 튀어나와요.)</p>
           </div>
           <div class="truth-block">
             <div class="truth-sub">03. 절대 건드리면 안 되는 역린</div>
             <p class="truth-text">${callName}이 제일 못 참는 버튼은 <strong>“${STEM_LIMIT[meStem]}”</strong>이에요. 평소엔 웬만해선 웃으며 넘기다가도, 이 선을 넘는 순간 아무 소리 없이 마음의 문을 닫고 상대를 인생에서 깔끔하게 정리해 버리는 단호함이 숨어 있답니다.</p>
-          </div>
+          </div>${mbtiTwistHtml}
           <div class="truth-rx">
-            <div class="truth-sub">💊 뼈 때리는 한 줄 처방 (${zw.name} × 명리 균형)</div>
+            <div class="truth-sub">💊 뼈 때리는 한 줄 처방</div>
             <p class="truth-text">${zw.rx} ${zeroKey ? ZERO_RX[zeroKey] : ''}</p>
-          </div>${mbtiTwistHtml}`;
+          </div>`;
       }
 
       // 4. 4-System Snapshot (결제 유도 없이 4대 기준 핵심만 한눈에!)
