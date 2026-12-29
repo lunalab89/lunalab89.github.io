@@ -3649,7 +3649,7 @@
       document.getElementById('loveList').innerHTML = isMinji
         ? `<li><strong>잘 맞는 상대:</strong> 내 감수성을 “예민하다”고 몰아붙이지 않고, 말로 안심시켜 줄 줄 아는 따뜻하고 차분한 사람</li>
            <li><strong>피해야 할 상대:</strong> 말과 행동의 온도가 들쭉날쭉해 자꾸 내 불안을 건드리는 사람</li>
-           <li><strong>타이밍 흐름:</strong> 2026~2028년은 내 중심과 경계선을 세우는 시기, 2028년 말 라후-목성 소운부터 훨씬 안정적이고 존중받는 인연 흐름이 열려요.</li>`
+           <li><strong>타이밍 흐름:</strong> 2026~2027년은 내 중심과 경계선을 세우는 시기, 2028~2029년(무신·기유년)부터 훨씬 안정적이고 존중받는 인연 흐름이 열려요.</li>`
         : `<li><strong>잘 맞는 상대:</strong> 말과 행동의 온도가 비슷하고, 내가 감정을 정리할 시간을 기다려 줄 줄 아는 사람</li>
            <li><strong>주의할 패턴:</strong> 서운함을 참다가 한 번에 마음이 식어 버리는 것</li>
            <li><strong>오늘의 연습:</strong> “괜찮아”라고 자동 응답이 튀어나오려 할 때 3초만 멈추고 진짜 내 기분 한 단어를 떠올려 보세요.</li>`;
@@ -3772,8 +3772,6 @@
         '탐랑성': 76, '거문성': 44, '천상성': 78, '천량성': 66,
         '칠살성': 48, '파군성': 42
       };
-      const MINJI_CURVE = [28, 46, 52, 82, 94, 74, 62, 48];
-      const MINJI_ZW_CURVE = [36, 58, 66, 74, 84, 94, 68, 52];
       const rawScores = daeun.items.map((it, idx) => {
         const sSip = getSipseong(meStem, it.s);
         const bSip = getSipseong(meStem, BRANCH_MAIN_STEM[it.b]);
@@ -3890,25 +3888,23 @@
           <p style="font-size:11px; color:#655972; text-align:right; margin:5px 0 0;">* 해석용 시각화 곡선 · 두 선이 함께 올라가는 구간이 성취와 기회가 겹치는 전성기예요.</p>
         </div>`;
 
-      document.getElementById('timelineBox').innerHTML = svgHtml + (isMinji
-        ? `<div style="font-size:13.5px; font-weight:800; color:#6B4EA3; margin-bottom:6px;">① 사주명리학 기준 (10년 대운 + 세운)</div>
-           <div class="dasha-row"><span>2014~2023</span><div class="dasha-bar"><span style="width:60%; background:#9B8E82"></span></div><span style="text-align:right; color:#666">신미 대운</span></div>
-           <div class="dasha-row"><strong>2024~2033 ★</strong><div class="dasha-bar"><span style="width:88%; background:#6B4EA3"></span></div><span style="text-align:right; color:#6B4EA3; font-weight:700">임신 대운</span></div>
-           <div class="dasha-row"><span>2034~2043</span><div class="dasha-bar"><span style="width:100%; background:#4A7C6F"></span></div><span style="text-align:right; color:#4A7C6F; font-weight:600">계유 대운</span></div>
-           <p style="font-size:12.5px; color:#5A4D66; margin:4px 0 16px;">현재 임신(壬申) 대운(정관·정재)으로 감수성을 ‘현실의 역할·수익’으로 전환하는 10년. 특히 <strong>2028 무신 · 2029 기유</strong>에 수익 결실이 또렷해져요.</p>
-
-           <div style="font-size:13.5px; font-weight:800; color:#6E4F8E; margin-bottom:6px;">② 자미두수 기준 (10년 대한 + 주성 흐름)</div>
-           <div class="dasha-row"><span>2014~2023</span><div class="dasha-bar"><span style="width:70%; background:#9B8E82"></span></div><span style="text-align:right; color:#666">복덕궁 대한</span></div>
-           <div class="dasha-row"><strong>2024~2033 ★</strong><div class="dasha-bar"><span style="width:86%; background:#6E4F8E"></span></div><span style="text-align:right; color:#6E4F8E; font-weight:700">전택·관록 전환기</span></div>
-           <div class="dasha-row"><span>2034~2043</span><div class="dasha-bar"><span style="width:94%; background:#4A7C6F"></span></div><span style="text-align:right; color:#4A7C6F; font-weight:600">관록궁 대한</span></div>
-           <p style="font-size:12.5px; color:#5A4D66; margin:4px 0 0;">• <strong>현재 대한(2024~2033):</strong> 내 기반·브랜드의 뼈대를 세우고 온라인 무대에서 팬과 신뢰를 모으는 10년<br />• <strong>다음 대한(2034~2043):</strong> 사주의 <strong>계유 대운</strong>과 자미두수 <strong>관록궁 전성기</strong>가 동시에 겹쳐 전문성과 수익이 가장 높게 치솟아요.</p>`
-        : `<div style="font-size:13.5px; font-weight:800; color:#6B4EA3; margin-bottom:6px;">① 사주명리학 기준 (현재 대운)</div>
-           <div class="dasha-row"><strong>${curD.age}세~${curD.age+9}세</strong><div class="dasha-bar"><span style="width:82%; background:#6B4EA3"></span></div><span style="text-align:right; color:#6B4EA3; font-weight:700">${STEMS_KR[curD.s]}${BRANCHES_KR[curD.b]} 대운</span></div>
-           <p style="font-size:12.5px; color:#5A4D66; margin:4px 0 14px;">${DAEUN_THEME[curBEl]}</p>
-
-           <div style="font-size:13.5px; font-weight:800; color:#6E4F8E; margin-bottom:6px;">② 자미두수 기준 (10년 대한 · 주성 흐름)</div>
-           <div class="dasha-row"><strong>${curD.age}세~${curD.age+9}세</strong><div class="dasha-bar"><span style="width:${zwScores[zwCurIdx] || 78}%; background:#6E4F8E"></span></div><span style="text-align:right; color:#6E4F8E; font-weight:700">${zwCurPalace} (${zwCurStar})</span></div>
-           <p style="font-size:12.5px; color:#5A4D66; margin:4px 0 0;">현재는 <strong>${zwCurPalace} 대한(${zwCurStar})</strong>의 결이 삶의 무대를 이끌고, 다음 10년은 <strong>${zwNextStar}</strong> 에너지로 넘어가며 방향이 한 단계 확장돼요. 위 그래프에서 두 선이 함께 상승하는 시기를 집중 공략해 보세요.</p>`);
+      const _curDIdx = daeun.items.findIndex(it => it.isCurrent);
+      const _nextD = (_curDIdx >= 0 && _curDIdx + 1 < daeun.items.length) ? daeun.items[_curDIdx + 1] : null;
+      const _curScore = (_curDIdx >= 0) ? scores[_curDIdx] : null;
+      const _nextLine = _nextD
+        ? `다음 <strong>${_nextD.age}~${_nextD.age+9}세(${_nextD.startY}~${_nextD.endY}) ${STEMS_KR[_nextD.s]}${BRANCHES_KR[_nextD.b]} 대운</strong>으로 넘어가며 ${SIPSEONG_EASY[getSipseong(meStem, _nextD.s)]}의 결이 새로 열려요.`
+        : '';
+      document.getElementById('timelineBox').innerHTML = svgHtml +
+        `<div style="background:#FFFFFF; border:1px solid #DFD6EC; border-radius:14px; padding:14px 16px; margin-top:10px; line-height:1.72; font-size:13px; color:#362B4A;">
+           <div style="margin-bottom:8px;">
+             <strong style="color:#6B4EA3;">① 사주명리학 · 지금 대운 (${curD.age}~${curD.age+9}세 · ${STEMS_KR[curD.s]}${BRANCHES_KR[curD.b]}${_curScore !== null ? ` · ${Math.round(_curScore)}점` : ''})</strong><br/>
+             ${DAEUN_THEME[curBEl]} ${_nextLine}
+           </div>
+           <div style="padding-top:8px; border-top:1px dashed #DFD6EC;">
+             <strong style="color:#6E4F8E;">② 자미두수 · 지금 대한 (${zwCurPalace} · ${zwCurStar})</strong><br/>
+             현재는 <strong>${zwCurPalace}(${zwCurStar})</strong>의 흐름이 삶의 무대를 이끌고, 다음 10년은 <strong>${zwNextStar}</strong> 에너지로 자연스럽게 확장돼요.
+           </div>
+         </div>`;
 
       // Golden Peaks TOP 3 & Caution Periods
       const rankedDaeun = daeun.items
