@@ -228,13 +228,15 @@
 
     .section-title {
       font-family: Hahmlet, serif;
-      font-size: 20px;
+      font-size: clamp(15px, 4.2vw, 19.5px);
       font-weight: 700;
       margin: 0 0 6px;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .section-sub {
@@ -1817,10 +1819,11 @@
             인쇄 화면에서 <b>PDF로 저장</b>을 선택하시면 무료+심화 전체 리포트가 깔끔하게 저장돼요.
           </div>
           <button type="button" class="btn-pdf-download" id="btnDownloadPaidPdf">PDF로 저장하기</button>
-          <div id="pdfInAppNotice" style="display:none; flex-basis:100%; margin-top:8px; padding:9px 12px; border-radius:10px; background:#FFF4EA; border:1px solid #EDC6A4; color:#7A431D; font-size:12px; line-height:1.58;">
-            <strong>카톡·인스타 인앱 브라우저에서는 PDF 저장창이 열리지 않을 수 있어요.</strong><br>
+          <div id="pdfInAppNotice" style="display:none; flex-basis:100%; margin-top:8px; padding:10px 12px; border-radius:10px; background:#FFF4EA; border:1px solid #EDC6A4; color:#7A431D; font-size:12px; line-height:1.58;">
+            <strong>카톡·인스타 인앱 브라우저에서는 PDF 저장창이 열리지 않아요.</strong><br>
             오른쪽 위(또는 아래) <strong>⋮ / ··· → 다른 브라우저로 열기</strong>(Chrome·Safari)에서 열어 저장해 주세요.<br>
             <span style="opacity:.88;">다른 브라우저로 이동하면 열람 코드 입력이 한 번 더 필요할 수 있어요.</span>
+            <a id="btnOpenInChrome" href="#" style="display:none; margin-top:8px; padding:8px 12px; border-radius:8px; background:#C86D51; color:#fff; font-weight:700; text-decoration:none; text-align:center;">Chrome으로 바로 열기</a>
           </div>
         </div>
         <!-- PAID 1: Career & Aptitude -->
@@ -4056,10 +4059,18 @@
       }
     })();
 
-    const isInAppBrowser = /KAKAOTALK|Instagram|NAVER|FBAN|FBAV|Line/i.test(navigator.userAgent || '');
+    const uaStr = navigator.userAgent || '';
+    const isInAppBrowser = /KAKAOTALK|Instagram|NAVER|FBAN|FBAV|Line/i.test(uaStr);
+    const isAndroidUa = /Android/i.test(uaStr);
     const pdfInAppNotice = document.getElementById('pdfInAppNotice');
+    const btnOpenInChrome = document.getElementById('btnOpenInChrome');
     if (isInAppBrowser && pdfInAppNotice) {
       pdfInAppNotice.style.display = 'block';
+      if (isAndroidUa && btnOpenInChrome) {
+        const cleanUrl = location.href.replace(/^https?:\/\//, '');
+        btnOpenInChrome.href = `intent://${cleanUrl}#Intent;scheme=https;package=com.android.chrome;end`;
+        btnOpenInChrome.style.display = 'block';
+      }
     }
     const pdfBtn = document.getElementById('btnDownloadPaidPdf');
     if (pdfBtn) pdfBtn.addEventListener('click', () => {
@@ -4068,7 +4079,13 @@
       }
       if (isInAppBrowser && pdfInAppNotice) {
         pdfInAppNotice.style.display = 'block';
+        pdfInAppNotice.style.boxShadow = '0 0 0 3px rgba(200,109,81,0.32)';
         pdfInAppNotice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => { pdfInAppNotice.style.boxShadow = 'none'; }, 1400);
+        if (isAndroidUa && btnOpenInChrome) {
+          btnOpenInChrome.style.display = 'block';
+        }
+        return;
       }
       window.print();
     });
