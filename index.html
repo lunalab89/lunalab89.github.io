@@ -1844,10 +1844,11 @@
 
         <div class="easy-note" id="sajuEasyNote"></div>
 
-        <h3 style="font-size:15.5px; margin:20px 0 8px;">사주로 풀어 보는 성격 상세</h3>
+        <h3 style="font-size:15.5px; margin:20px 0 8px;">일상 속에서 보이는 내 모습</h3>
         <div class="saju-detail-grid" id="sajuDetailGrid"></div>
 
-        <h3 style="font-size:15.5px; margin:20px 0 8px;">📚 명리학 5대 고전을 통해 입체적으로 읽는 나</h3>
+        <h3 style="font-size:15.5px; margin:20px 0 4px;">📚 명리학 5대 고전을 통한 입체 분석 & 처방</h3>
+        <p style="font-size:12.5px; color:var(--ink-muted); margin:0 0 10px;">앞에서 본 성격 이야기는 빼고, <strong>그릇·에너지 병목·계절 온도·실전 처방</strong>만 5가지 각도로 짚었어요.</p>
         <div class="classic-grid" id="classicGrid"></div>
 
         <div class="daeun-head">
@@ -2619,7 +2620,13 @@
           ? 'fire'
           : ((subH && subH[1] >= 2) ? subH[0] : null);
         const HERO_POEM = {
-          wood: {
+          wood: (meStem === 1) ? {
+            fire:   `${sKeyH}의 따뜻한 햇살을 머금고 생기를 번지게 하는 들꽃 같은 분이에요`,
+            water:  `${sKeyH}의 깊은 물빛을 머금고 고요하게 피어나는 풀꽃 같은 분이에요`,
+            metal:  `${sKeyH}의 서늘한 바람 속에서도 꺾이지 않고 결을 지키는 질긴 덩굴·들꽃 같은 분이에요`,
+            earth:  `${sKeyH}의 너른 흙 위 돌담 틈에서도 끝내 꽃을 피우는 유연한 덩굴·들꽃 같은 분이에요`,
+            none:   `${sKeyH}의 바람에 휘어질 뿐 꺾이지 않으며 제 자리를 찾아내는 들꽃 같은 분이에요`
+          } : {
             fire:   `${sKeyH}에 불에 활활 타오르는 장작이 되어 온기를 피우는 나무 같은 분이에요`,
             water:  `${sKeyH}의 깊은 물빛을 머금고 푸르게 뿌리 내리는 수변의 나무 같은 분이에요`,
             metal:  `${sKeyH}의 쇠 바람을 견디며 반듯한 기둥으로 다듬어지는 큰 나무 같은 분이에요`,
@@ -2677,8 +2684,16 @@
         const lbGen = document.getElementById('letterBody');
         if (lbGen) lbGen.textContent =
           `${callName}의 사주는 ${STEMS_KR[meStem]}${meEl === 'fire' ? '화' : meEl === 'wood' ? '목' : meEl === 'earth' ? '토' : meEl === 'metal' ? '금' : '수'}(${STEMS[meStem]}), ${dmInfo.vibe}이에요.\n\n여기에 ${noMbti ? `${westSign}의 색깔까지 더해져서` : `${mbti} 기질과 ${westSign}의 색깔까지 더해져서`}, 나만의 리듬이 분명하고 마음의 깊이가 남달라요.`;
+        const _hasDayWater = (dayPillar.b === 0 || dayPillar.b === 11);
+        const _dayWaterNote = (_hasDayWater && strongSub !== 'water')
+          ? `<br/><span style="display:inline-block; margin-top:6px;">특히 발밑(일지 <strong>${BRANCHES[dayPillar.b]}수</strong>)에는 조용히 뿌리를 적셔 주는 맑은 샘물·호수 기운이 함께 흐르고 있어요.</span>`
+          : '';
         document.getElementById('letterMulsa').innerHTML =
-          `<strong>🎨 물상론으로 그린 ${callName}의 풍경</strong><br/>${MULSA_BY_STEM[meStem]}`;
+          `<strong>🎨 물상론으로 그린 ${callName}의 풍경</strong><br/>${MULSA_BY_STEM[meStem]}${_dayWaterNote}`;
+        const _capEl2 = document.getElementById('mulsaCaption');
+        if (_hasDayWater && strongSub !== 'water' && _capEl2 && !_capEl2.textContent.includes('바다') && !_capEl2.textContent.includes('호수')) {
+          _capEl2.textContent += ` · 발밑 물(${BRANCHES[dayPillar.b]}수)`;
+        }
         document.getElementById('letterSharp').innerHTML =
           `⚡ <strong>촌철살인 한 마디:</strong> ${SHARP_BY_STEM[meStem]}`;
       }
@@ -2761,7 +2776,7 @@
         water: '<strong>통찰력과 유연한 사고</strong>가 깊어서, 겉으로 보이지 않는 흐름과 상대 속마음을 먼저 읽어 내는 힘이 뛰어나요. 다만 생각이 꼬리를 물고 깊어지면 걱정이 늘거나 행동이 늦어지기 쉬우니, 머리로만 굴리기보다 작은 실행 하나로 물꼬를 터 주면 운이 확 살아나요.'
       };
       document.getElementById('sajuEasyNote').innerHTML = isMinji
-        ? `<div class="easy-note-head">쉽게 풀어보면요</div>
+        ? `<div class="easy-note-head">한눈에 번역기</div>
            <div class="easy-note-list">
              <div class="easy-item">
                <div class="easy-row-head"><span class="easy-badge b-day">일간 핵심</span><strong class="easy-val">불(丁화)</strong></div>
@@ -2777,7 +2792,7 @@
              </div>
              ${_easyShinsalHtml}
            </div>`
-        : `<div class="easy-note-head">쉽게 풀어보면요</div>
+        : `<div class="easy-note-head">한눈에 번역기</div>
            <div class="easy-note-list">
              <div class="easy-item">
                <div class="easy-row-head"><span class="easy-badge b-day">일간 핵심</span><strong class="easy-val">${EL_BADGE_EL[meEl]}(${STEMS[meStem]}${EL_BADGE_KR[meEl]})</strong></div>
@@ -2990,10 +3005,10 @@
             ? '일지와 <strong>합(合)</strong>을 이루어 새 협력·인연·계약이 자연스럽게 당겨지는 흐름이에요. 내 기준선만 분명하면 좋은 연결이 오래 가요.'
             : `겉(천간 <strong>丁·${_s2027StemSip}</strong>)으로 들어온 계기와 속(지지 <strong>未·${_s2027BrSip}</strong>)의 현실 흐름을 함께 맞춰 갈 때 2027년이 한층 단단해져요.`;
       const _classicCardRow = (badge, title, oldTxt, modTxt) =>
-        `<div style="margin-bottom:13px; padding-bottom:12px; border-bottom:1px dashed #DFCEBC;">
+        `<div style="margin-bottom:13px; padding-bottom:12px; border-bottom:1px dashed #DFD6EC;">
            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
              <span style="font-size:10.5px; font-weight:800; color:#fff; background:#6E4F8E; padding:2px 7px; border-radius:99px;">${badge}</span>
-             <span style="font-size:13.3px; font-weight:800; color:#3A2E26;">${title}</span>
+             <span style="font-size:13.3px; font-weight:800; color:#362B4A;">${title}</span>
            </div>
            <div style="font-size:13.3px; color:#362B4A; line-height:1.68;">${modTxt}</div>
          </div>`;
