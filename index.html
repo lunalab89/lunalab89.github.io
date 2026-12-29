@@ -2550,6 +2550,13 @@
         '넓게 흐르는 큰 강처럼 <strong>스케일이 큰 통찰력과 유연한 포용력</strong>이 흘러요. 상황에 맞춰 길을 바꾸면서도 깊은 생각을 품고 있어서, 새로운 판을 읽고 멀리 내다보는 힘이 특히 뛰어나요.',
         '새벽녘 내리는 이슬비처럼 <strong>상대 속마음까지 스며드는 섬세한 통찰과 유연함</strong>을 지녔어요. 조용히 관찰하고 깊게 파고드는 힘이 강해서, 말하지 않아도 핵심 감정을 먼저 알아채는 사람이에요.'
       ];
+      const STRONG_EL_SENTENCE = {
+        wood:  '<strong>추진력과 성장 욕구</strong>가 넉넉해서, 새로운 일을 벌이고 방향을 잡는 데 남다른 힘이 붙어요. 다만 생각이 앞서는 날엔 벌여 둔 일이 많아지거나 남의 속도가 답답하게 느껴질 수 있어서, 우선순위 하나만 먼저 마무리해 주면 기운이 훨씬 단단해져요.',
+        fire:  '<strong>표현력과 따뜻한 에너지</strong>가 강해서, 마음이 움직이면 행동도 빠르고 주변 분위기까지 환하게 이끌어 줘요. 반대로 감정 온도가 쉽게 올라가거나 한꺼번에 에너지를 쏟고 방전되기 쉬우니, 쉼표와 차분한 정리 시간을 챙겨 주는 게 좋아요.',
+        earth: '<strong>포용력과 중심을 잡는 힘</strong>이 두터워서, 사람들의 이야기를 묵묵히 받아 안고 현실적으로 이어 가는 능력이 뛰어나요. 다만 고민과 책임을 혼자 오래 품다 보면 마음이 무거워지고 변화 앞에서 머뭇거리기 쉬우니, 글이나 대화로 밖으로 흘려보내 주면 훨씬 가벼워져요.',
+        metal: '<strong>기준과 결단력, 정리하는 힘</strong>이 또렷해서, 복잡한 상황에서도 핵심을 깔끔하게 추려 내고 완성도를 높이는 데 강해요. 다만 스스로와 주변에 잣대가 엄격해지거나 말이 직설적으로 들릴 수 있으니, 가끔은 “이 정도면 충분해” 하고 힘을 살짝 풀어 주면 관계가 더 부드러워져요.',
+        water: '<strong>통찰력과 유연한 사고</strong>가 깊어서, 겉으로 보이지 않는 흐름과 상대 속마음을 먼저 읽어 내는 힘이 뛰어나요. 다만 생각이 꼬리를 물고 깊어지면 걱정이 늘거나 행동이 늦어지기 쉬우니, 머리로만 굴리기보다 작은 실행 하나로 물꼬를 터 주면 운이 확 살아나요.'
+      };
       document.getElementById('sajuEasyNote').innerHTML = isMinji
         ? `<div class="easy-note-head">쉽게 풀어보면요</div>
            <div class="easy-note-list">
@@ -2575,7 +2582,7 @@
              </div>
              <div class="easy-item">
                <span class="easy-badge b-strong">가장 강한 기운 · ${EL_INFO[topEl].name} ${counts[topEl]}개</span>
-               <p class="easy-item-text">평소 삶에서 <strong>‘${EL_INFO[topEl].desc}’</strong> 쪽으로 에너지가 자연스럽게 쏠려요.</p>
+               <p class="easy-item-text">${STRONG_EL_SENTENCE[topEl]}</p>
              </div>
              <div class="easy-item">
                <span class="easy-badge b-lack">비어 있는 기운</span>
