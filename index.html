@@ -1572,6 +1572,7 @@
 
     /* Print / Full Paid PDF Layout */
     @media print {
+      @page { margin: 10mm 10mm; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body { background: #FFFFFF !important; }
       .site-header, .input-col, .back-bar, .tier-bar, #paidGateBox,
@@ -1585,6 +1586,28 @@
         margin: 0 !important;
         padding: 0 !important;
       }
+      /* Compact cover header + opening landscape card so Page 1 & 2 sit together */
+      .hero {
+        padding: 16px 22px 14px !important;
+        margin: 0 0 12px !important;
+        border-radius: 14px !important;
+      }
+      .hero .wrap { padding: 0 !important; }
+      .hero h1 { font-size: 21px !important; line-height: 1.25 !important; margin: 4px 0 6px !important; }
+      .hero p { font-size: 12px !important; line-height: 1.45 !important; margin: 0 0 8px !important; }
+      .hero .system-pills { gap: 6px !important; margin-top: 6px !important; }
+      .hero .system-pill { font-size: 10.5px !important; padding: 3px 9px !important; }
+      .letter-card {
+        padding: 16px 18px !important;
+        margin-bottom: 12px !important;
+      }
+      .hero-el-wrap { margin: 0 auto 8px !important; }
+      .hero-el-img { width: 72px !important; height: 72px !important; }
+      .letter-eyebrow { margin-bottom: 4px !important; font-size: 11px !important; }
+      .letter-headline { font-size: 18px !important; line-height: 1.35 !important; margin-bottom: 8px !important; }
+      .letter-mulsa { padding: 10px 12px !important; margin-bottom: 10px !important; font-size: 12px !important; line-height: 1.5 !important; }
+      .mulsa-art-frame { margin: 6px 0 !important; }
+      .mulsa-art { max-height: 270px !important; width: 100% !important; object-fit: cover !important; }
       .card {
         box-shadow: none !important;
         border: 1px solid #E5DCCF !important;
