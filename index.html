@@ -2536,12 +2536,26 @@
         ? zeroTraitKeys.map(k => `<strong>${EL_INFO[k].name}</strong>(${LACK_EL_TRAIT[k]})`).join(' · ')
         : '<strong>없음</strong> — 오행이 골고루 균형을 이루어 한쪽으로 크게 치우치지 않는 편이에요.';
 
+      const EL_BADGE_EL = { wood: '나무', fire: '불', earth: '흙', metal: '쇠', water: '물' };
+      const EL_BADGE_KR = { wood: '목', fire: '화', earth: '토', metal: '금', water: '수' };
+      const STEM_CORE_SENTENCE = [
+        '큰 나무처럼 <strong>스스로 뿌리를 내리고 위로 뻗어 나가려는 힘</strong>이 강해요. 새 출발과 성장에 가슴이 뛰고 자존심이 분명해서, 남이 짜 둔 틀보다 내 방향으로 길을 낼 때 가장 빛나요.',
+        '부드러운 풀잎·덩굴처럼 <strong>어디서나 유연하게 적응하면서도 쉽게 꺾이지 않는 끈기</strong>가 있어요. 사람 사이를 부드럽게 이어 주며, 작은 계기도 놓치지 않고 자기만의 성장을 만들어 가요.',
+        '하늘의 태양처럼 <strong>숨기지 않는 밝은 에너지와 솔직한 표현력</strong>을 타고났어요. 주변 분위기를 한 번에 환하게 띄우는 온기가 있고, 진심이 닿으면 아낌없이 마음을 내어 주는 타입이에요.',
+        '어두운 밤을 밝히는 촛불처럼 <strong>조용하지만 깊은 온기와 섬세한 감수성</strong>을 가졌어요. 여럿에게 떠들썩하게 쏟기보다 한 사람에게 마음을 모아 진심을 글·말·이야기로 전해 줄 때 가장 빛나요.',
+        '묵직한 큰 산처럼 <strong>쉽게 흔들리지 않는 포용력과 현실감</strong>이 돋보여요. 주변 사람들이 자연스럽게 기대게 되는 든든한 신뢰감을 갖고 있고, 중심을 잡으며 판을 안정적으로 이끌어 가요.',
+        '따뜻한 밭흙·정원처럼 <strong>상대의 마음을 세심하게 품어 키워 내는 다정한 현실감</strong>이 있어요. 거창한 말보다 생활 가까이에서 챙겨 주는 진심이 강해서, 곁에 두면 오래 믿게 되는 사람이에요.',
+        '단단한 원석·강철처럼 <strong>분명한 기준과 군더더기 없는 결단력</strong>이 강점이에요. 애매하게 흐리는 걸 싫어해 옳고 그름을 깔끔하게 가르고, 위기 상황에서도 흔들림 없이 핵심을 짚어 내요.',
+        '섬세하게 세공된 보석처럼 <strong>예리한 미감과 또렷한 자기 기준</strong>을 가졌어요. 사소한 디테일도 그냥 넘기지 않고 깔끔하게 다듬어 내며, 자기만의 품격과 선명한 취향을 끝까지 지켜 나가요.',
+        '넓게 흐르는 큰 강처럼 <strong>스케일이 큰 통찰력과 유연한 포용력</strong>이 흘러요. 상황에 맞춰 길을 바꾸면서도 깊은 생각을 품고 있어서, 새로운 판을 읽고 멀리 내다보는 힘이 특히 뛰어나요.',
+        '새벽녘 내리는 이슬비처럼 <strong>상대 속마음까지 스며드는 섬세한 통찰과 유연함</strong>을 지녔어요. 조용히 관찰하고 깊게 파고드는 힘이 강해서, 말하지 않아도 핵심 감정을 먼저 알아채는 사람이에요.'
+      ];
       document.getElementById('sajuEasyNote').innerHTML = isMinji
-        ? `<div class="easy-note-head">쉽게 풀어 보면요</div>
+        ? `<div class="easy-note-head">쉽게 풀어보면요</div>
            <div class="easy-note-list">
              <div class="easy-item">
-               <span class="easy-badge b-day">일간 핵심 · 정화(丁)</span>
-               <p class="easy-item-text"><strong>화(불) 2개 · 촛불</strong> — 한 사람에게 집중할 때 온기가 가장 깊게 전해져요. 대량 공장식 일보다 진심 어린 1:1 공감이 훨씬 잘 맞아요.</p>
+               <span class="easy-badge b-day">일간 핵심 · 불(丁화)</span>
+               <p class="easy-item-text">어두운 밤을 밝히는 촛불처럼 <strong>조용하지만 깊은 온기와 섬세한 감수성</strong>을 가졌어요. 여럿에게 떠들썩하게 쏟기보다 한 사람에게 마음을 모아 진심을 글·말·이야기로 전해 줄 때 가장 빛나요.</p>
              </div>
              <div class="easy-item">
                <span class="easy-badge b-strong">가장 강한 기운 · 토(흙) 4개</span>
@@ -2553,11 +2567,11 @@
              </div>
              ${_easyShinsalHtml}
            </div>`
-        : `<div class="easy-note-head">쉽게 풀어 보면요</div>
+        : `<div class="easy-note-head">쉽게 풀어보면요</div>
            <div class="easy-note-list">
              <div class="easy-item">
-               <span class="easy-badge b-day">일간 핵심 · ${STEMS_KR[meStem]}(${STEMS[meStem]})</span>
-               <p class="easy-item-text">${dmInfo.kw}</p>
+               <span class="easy-badge b-day">일간 핵심 · ${EL_BADGE_EL[meEl]}(${STEMS[meStem]}${EL_BADGE_KR[meEl]})</span>
+               <p class="easy-item-text">${STEM_CORE_SENTENCE[meStem]}</p>
              </div>
              <div class="easy-item">
                <span class="easy-badge b-strong">가장 강한 기운 · ${EL_INFO[topEl].name} ${counts[topEl]}개</span>
