@@ -2411,7 +2411,6 @@
           : (mb === 8 || mb === 9 || mb === 10) ? 'autumn'
           : 'winter';
         const SEASON_LABEL = { spring: '봄', summer: '여름', autumn: '가을', winter: '겨울' };
-        const mbChar = BRANCHES[monthPillar.b];
         const LAND_MATRIX = {
           wood:  { spring: 'landscape-wood.jpg',       summer: 'land-wood-summer.jpg',  autumn: 'land-wood-autumn.jpg',  winter: 'land-wood-winter.jpg' },
           fire:  { spring: 'landscape-dusk.jpg',       summer: 'land-fire-summer.jpg',  autumn: 'land-fire-autumn.jpg',  winter: 'land-fire-winter.jpg' },
@@ -2456,6 +2455,7 @@
             glowEl.style.opacity = '0';
           }
         }
+        const mbChar = BRANCHES[monthPillar.b];
         const capEl = document.getElementById('mulsaCaption');
         if (capEl) {
           const STEM_CAP_LABEL = [
