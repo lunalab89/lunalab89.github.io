@@ -3441,17 +3441,17 @@
         if (counts[bEl] === 0) sc += 12;
         else if (counts[bEl] >= 3) sc -= 8;
         // 계절 조후 보정 (겨울생=불/나무 온기, 여름생=물/금 시원함)
-        const isWinterBorn = [10, 11, 0].includes(monthP.b);
-        const isSummerBorn = [4, 5, 6].includes(monthP.b);
+        const isWinterBorn = [10, 11, 0].includes(monthPillar.b);
+        const isSummerBorn = [4, 5, 6].includes(monthPillar.b);
         if (isWinterBorn && (sEl === 'fire' || bEl === 'fire')) sc += 9;
         if (isWinterBorn && (sEl === 'water' || bEl === 'water')) sc -= 7;
         if (isSummerBorn && (sEl === 'water' || bEl === 'water' || sEl === 'metal' || bEl === 'metal')) sc += 9;
         if (isSummerBorn && (sEl === 'fire' || bEl === 'fire')) sc -= 7;
         // 원국 일지·월지 충(변동·긴장) / 합(안정·인연)
-        if (hasPair(CLASH_PAIRS, it.b, dayP.b)) sc -= 14;
-        if (hasPair(CLASH_PAIRS, it.b, monthP.b)) sc -= 10;
-        if (hasPair(COMBINE_PAIRS, it.b, dayP.b)) sc += 9;
-        if (hasPair(COMBINE_PAIRS, it.b, monthP.b)) sc += 7;
+        if (hasPair(CLASH_PAIRS, it.b, dayPillar.b)) sc -= 14;
+        if (hasPair(CLASH_PAIRS, it.b, monthPillar.b)) sc -= 10;
+        if (hasPair(COMBINE_PAIRS, it.b, dayPillar.b)) sc += 9;
+        if (hasPair(COMBINE_PAIRS, it.b, monthPillar.b)) sc += 7;
         return Math.round(sc);
       });
       const scores = isMinji ? rawScores : stretchCurve(rawScores, 22, 92);
