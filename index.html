@@ -2108,6 +2108,7 @@
 
     // 호칭·말투 통일: 'OO님' + 따뜻하고 다정한 존댓말
     const ACCESS_CODE_HASH = '3419c9a204668c12dfba7eaad16300f7a42b636b26df6b9768e4500363680479';
+    const MASTER_CODE_HASH = '0d554e1990add162f2a9f7e7b7caff493cf9ce586c2784a0a0bf2a7c63317153';
     async function sha256Hex(str) {
       if (window.crypto && window.crypto.subtle) {
         const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
@@ -3792,8 +3793,10 @@
     document.getElementById('btnUnlockFromModal').addEventListener('click', async () => {
       const val = (codeInput.value || '').trim().toUpperCase();
       const hashed = await sha256Hex(val);
-      if (hashed && hashed === ACCESS_CODE_HASH) {
-        if (typeof gtag === 'function') gtag('event', 'code_unlock', { event_category: 'conversion' });
+      const isCustomerCode = hashed && hashed === ACCESS_CODE_HASH;
+      const isMasterCode = hashed && hashed === MASTER_CODE_HASH;
+      if (isCustomerCode || isMasterCode) {
+        if (isCustomerCode && typeof gtag === 'function') gtag('event', 'code_unlock', { event_category: 'conversion' });
         isUnlocked = true;
         localStorage.setItem('paidUnlocked', 'true');
         codeError.style.display = 'none';
