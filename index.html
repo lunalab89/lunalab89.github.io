@@ -1683,8 +1683,23 @@
       </div>
 
       <div class="field">
-        <label for="inTime">태어난 시간 (24시간제)</label>
-        <input id="inTime" type="text" inputmode="numeric" maxlength="5" placeholder="예: 1030 (오전 10시 30분) / 1930" value="" />
+        <label for="inTime">태어난 시간 (24시간제 · 시진 선택 가능)</label>
+        <select id="inSijin" style="margin-bottom:8px;">
+          <option value="" selected>시진으로 고르기 (예: 자시·축시·인시…)</option>
+          <option value="00:30">자시 (子時) · 23:30 ~ 01:29</option>
+          <option value="02:30">축시 (丑時) · 01:30 ~ 03:29</option>
+          <option value="04:30">인시 (寅時) · 03:30 ~ 05:29</option>
+          <option value="06:30">묘시 (卯時) · 05:30 ~ 07:29</option>
+          <option value="08:30">진시 (辰時) · 07:30 ~ 09:29</option>
+          <option value="10:30">사시 (巳時) · 09:30 ~ 11:29</option>
+          <option value="12:30">오시 (午時) · 11:30 ~ 13:29</option>
+          <option value="14:30">미시 (未時) · 13:30 ~ 15:29</option>
+          <option value="16:30">신시 (申時) · 15:30 ~ 17:29</option>
+          <option value="18:30">유시 (酉時) · 17:30 ~ 19:29</option>
+          <option value="20:30">술시 (戌時) · 19:30 ~ 21:29</option>
+          <option value="22:30">해시 (亥時) · 21:30 ~ 23:29</option>
+        </select>
+        <input id="inTime" type="text" inputmode="numeric" maxlength="5" placeholder="또는 정확한 시각 직접 입력 (예: 1030 / 1930)" value="" />
         <label class="check-inline">
           <input id="inNoTime" type="checkbox" />
           태어난 시간을 몰라요
@@ -1730,6 +1745,10 @@
           <option value="ISTJ">ISTJ · 청렴결백한 논리주의자</option>
           <option value="ESTJ">ESTJ · 엄격한 관리자</option>
         </select>
+        <label class="check-inline">
+          <input id="inNoMbti" type="checkbox" />
+          MBTI를 몰라요
+        </label>
       </div>
 
       <button type="button" class="btn-primary" id="btnGenerate">내 보고서 펼치기</button>
@@ -2226,7 +2245,8 @@
       const cityStr = (document.getElementById('inCity').value || '서울').trim();
       const noTime = document.getElementById('inNoTime').checked;
       const gender = document.getElementById('inGender').value;
-      const mbti = document.getElementById('inMbti').value || 'INFP';
+      const noMbti = Boolean(document.getElementById('inNoMbti') && document.getElementById('inNoMbti').checked);
+      const mbti = noMbti ? '미입력' : (document.getElementById('inMbti').value || 'INFP');
 
       const [yNum, mStr, dStr] = dateStr.split('-').map(Number);
       const hasTime = !noTime && Boolean(timeStr);
@@ -2517,7 +2537,7 @@
         document.getElementById('letterHeadline').textContent = `${callName}, ${heroPoem}`;
         const lbGen = document.getElementById('letterBody');
         if (lbGen) lbGen.textContent =
-          `${callName}의 사주는 ${STEMS_KR[meStem]}${meEl === 'fire' ? '화' : meEl === 'wood' ? '목' : meEl === 'earth' ? '토' : meEl === 'metal' ? '금' : '수'}(${STEMS[meStem]}), ${dmInfo.vibe}이에요.\n\n여기에 ${mbti} 기질과 ${westSign}의 색깔까지 더해져서, 나만의 리듬이 분명하고 마음의 깊이가 남달라요.`;
+          `${callName}의 사주는 ${STEMS_KR[meStem]}${meEl === 'fire' ? '화' : meEl === 'wood' ? '목' : meEl === 'earth' ? '토' : meEl === 'metal' ? '금' : '수'}(${STEMS[meStem]}), ${dmInfo.vibe}이에요.\n\n여기에 ${noMbti ? `${westSign}의 색깔까지 더해져서` : `${mbti} 기질과 ${westSign}의 색깔까지 더해져서`}, 나만의 리듬이 분명하고 마음의 깊이가 남달라요.`;
         document.getElementById('letterMulsa').innerHTML =
           `<strong>🎨 물상론으로 그린 ${callName}의 풍경</strong><br/>${MULSA_BY_STEM[meStem]}`;
         document.getElementById('letterSharp').innerHTML =
@@ -3039,6 +3059,86 @@
       ];
       const zwIdx = (Math.abs((mStr * 3) + (hasTime ? Math.floor(hhNum / 2) : 6) + dStr) % 14);
 
+      // ── 사주 × MBTI 4축 동적 맞춤 엔진 (선택 시에만 활성) ──
+      const mE = !noMbti && mbti[0] === 'E';
+      const mI = !noMbti && mbti[0] === 'I';
+      const mN = !noMbti && mbti[1] === 'N';
+      const mS = !noMbti && mbti[1] === 'S';
+      const mF = !noMbti && mbti[2] === 'F';
+      const mT = !noMbti && mbti[2] === 'T';
+      const mJ = !noMbti && mbti[3] === 'J';
+      const mP = !noMbti && mbti[3] === 'P';
+
+      // 사주 에너지 성향 판별 (표현·활동 vs 차분·내면)
+      const sajuExpressive = ['wood', 'fire'].includes(topEl) || ['식신', '상관', '겁재', '편재'].includes(mainSip);
+      const sajuSteady = ['earth', 'metal'].includes(topEl) || ['정재', '정관', '정인'].includes(mainSip);
+
+      let mbtiTwistHtml = '';
+      if (!noMbti) {
+        let twistTitle = '';
+        let twistBody = '';
+        if (sajuExpressive && mI) {
+          twistTitle = `밖엔 불꽃, 안엔 방전 스위치 (${mbti})`;
+          twistBody = `사주엔 표현·아이디어(${EL_INFO[topEl].name}·${mainSip}) 에너지가 넘치는데 생활 습관은 <strong>I(내향)</strong>예요. 머릿속엔 아이디어 폭죽이 터지다가도 사람 많은 자리에 30분만 있으면 배터리가 급방전되기 딱 좋은 ‘반전 매력형’이에요.`;
+        } else if (!sajuExpressive && mE) {
+          twistTitle = `인싸 가면 뒤의 새벽 사색가 (${mbti})`;
+          twistBody = `겉으론 <strong>E(외향)</strong>답게 분위기를 띄우고 사람들을 챙기지만, 사주 바탕은 차분하게 속을 정리하는 쪽이에요. 웃고 돌아선 집 현관에서 혼자 조용히 비우는 시간이 꼭 필요한 반전 구조랍니다.`;
+        } else if (mE) {
+          twistTitle = `타고난 기세 × E(외향) 증폭기 (${mbti})`;
+          twistBody = `사주 기운과 <strong>E(외향)</strong> 기질이 같은 방향이라, 방 안에서 혼자 고민하는 순간 에너지가 절반으로 줄어요. 일단 사람·현장·대화로 부딪히며 풀 때 아이디어와 운이 두 배로 빨리 열려요.`;
+        } else {
+          twistTitle = `깊이 파고드는 몰입형 장인 (${mbti})`;
+          twistBody = `차분한 바탕에 <strong>I(내향)</strong> 기질이 겹쳐, 시끄러운 다수전보다 조용히 한 우물을 깊게 팔 때 누구도 못 따라올 밀도가 나와요. 대신 내 속도를 깎아먹는 사람들과는 과감하게 거리를 두세요.`;
+        }
+        const tfGap = (sajuSteady && mF)
+          ? ` 게다가 겉으론 기준이 또렷해 보이는데 속은 <strong>F(감정)</strong>라, 차가워 보여도 상처는 제일 깊게 받아요.`
+          : (!sajuSteady && mT)
+          ? ` 게다가 감정·공감 기운이 풍부해 보이는데 막상 결정할 땐 <strong>T(사고)</strong>로 칼같이 선을 긋는 의외의 단호함이 있어요.`
+          : (mF ? ` 힘든 일엔 해결책보다 내 마음을 먼저 알아주는 한마디가 훨씬 크게 작동해요.` : ` 힘든 일엔 빈말 위로보다 ‘그래서 지금 뭘 하면 되는지’ 분명한 정리가 훨씬 큰 위로가 돼요.`);
+        const jpGap = mJ
+          ? ` 흐름이 정해져 있어야 마음이 편한 <strong>J</strong>라, 예고 없는 변동이 계속되면 실력보다 피로가 먼저 쌓여요.`
+          : ` 틀에 갇히면 시드는 <strong>P</strong>라, 완벽한 계획표보다 ‘오늘 당장 재밌는 첫 10분’이 실행 버튼이에요.`;
+        mbtiTwistHtml = `
+          <div class="truth-block">
+            <div class="truth-sub">04. 사주 × ${mbti} 반전 포인트 · ${twistTitle}</div>
+            <p class="truth-text">${twistBody}${tfGap}${jpGap}</p>
+          </div>`;
+      }
+
+      const mbtiCareerBox = noMbti ? '' : (() => {
+        const channel = mE
+          ? (mF ? '라이브·모임·오프라인 클래스·1:1 상담처럼 사람 온기가 바로 오가는 현장형' : '네트워킹·영업·강연·협업 프로젝트처럼 판을 넓히고 연결하는 확장형')
+          : (mN ? '글·뉴스레터·리포트·비대면 콘텐츠·기획안처럼 혼자 깊게 만든 뒤 세상에 내놓는 비대면 자산형' : '노션/엑셀 템플릿·운영 매뉴얼·체계적인 대행 서비스처럼 손에 잡히는 결과물로 승부하는 실무형');
+        const workRule = mJ
+          ? '명확한 마감일·루틴·주간 정산표가 있을 때 수익이 안정적으로 불어나요.'
+          : '고정 출퇴근보다 자율 스케줄 속에서 몰입 기간과 휴식 기간을 분리할 때 결과물이 가장 좋아요.';
+        const decisionTip = mT
+          ? '가격 책정과 수익성 계산에 강하니 ‘시간당 단가’보다 ‘성과·가치 기준 패키지’로 올리면 유리해요.'
+          : '사람의 마음을 읽는 감각이 강하니 무료 공감 콘텐츠로 신뢰를 먼저 쌓은 뒤 유료 상품으로 잇는 흐름이 잘 맞아요.';
+        return `<div class="c-box">
+             <div class="cb-k">MBTI ${mbti} × 사주 · 일하는 방식 & 수익화</div>
+             <div class="cb-t">${mE ? '현장·소통 주도형' : '비대면·깊이 축적형'} · ${mJ ? '루틴·마감 설계' : '자율·몰입 실행'}</div>
+             <p>같은 사주라도 <strong>${mbti}</strong>에겐 <strong>${channel}</strong> 수익화 방식이 훨씬 편해요. ${workRule} ${decisionTip}</p>
+           </div>`;
+      })();
+
+      const mbtiLoveBox = noMbti ? '' : (() => {
+        const conflictPace = mE
+          ? '다툰 뒤엔 어색하게 두지 않고 바로 대화로 풀어야 마음이 놓이는 타입이에요.'
+          : '다툰 직후엔 감정이 벅차기 쉬워, 혼자 1~2시간(또는 하루) 생각 정리할 여유가 있어야 진심이 잘 나와요.';
+        const careLang = mF
+          ? '서운할 때 논리적 해명보다 “그랬겠다, 많이 속상했지”처럼 감정을 먼저 안아 주는 말에 마음이 풀려요.'
+          : '서운할 때 감정만 오가는 대화보다 “다음엔 이렇게 맞추자”라는 분명한 합의와 행동 변화가 있어야 안심해요.';
+        const dateStyle = mJ
+          ? '갑작스러운 변경보다 미리 정한 약속과 안정적인 연락 리듬을 지켜 줄 때 사랑받는 느낌을 받아요.'
+          : '딱딱하게 짜인 코스보다 그날 기분과 공기에 맞춰 자연스럽게 흐르는 유연한 데이트와 대화에 더 설레요.';
+        return `<div class="c-box">
+             <div class="cb-k wood">💬 MBTI ${mbti} · 연애 & 갈등 온도차</div>
+             <div class="cb-t">${mE ? '즉시 대화형' : '정리 후 대화형'} · ${mF ? '공감 우선' : '해결·일관성 우선'}</div>
+             <p>${conflictPace} ${careLang} ${dateStyle}</p>
+           </div>`;
+      })();
+
       if (isMinji) {
         document.getElementById('truthQuote').textContent =
           `“밖에선 싹싹한 해결사, 현관문 닫는 순간 전원 꺼지는 은둔자”`;
@@ -3126,7 +3226,7 @@
           <div class="truth-rx">
             <div class="truth-sub">💊 뼈 때리는 한 줄 처방 (${zw.name} × 명리 균형)</div>
             <p class="truth-text">${zw.rx} ${zeroKey ? ZERO_RX[zeroKey] : ''}</p>
-          </div>`;
+          </div>${mbtiTwistHtml}`;
       }
 
       // 4. 4-System Snapshot (결제 유도 없이 4대 기준 핵심만 한눈에!)
@@ -3191,7 +3291,9 @@
       } else {
         crossNote = `타고난 ${westSign} 감각 위에 ${mbti}의 생활 리듬이 매끄럽게 겹쳐, 자기만의 스타일이 또렷하게 드러나는 조합이에요.`;
       }
-      const westMbtiHtml = `${westSign}(${wm.vibe})의 ‘${wm.trait}’ 위에 <strong>${mbti}</strong>(${mbtiStyle})가 얹힌 조합이에요. ${crossNote}`;
+      const westMbtiHtml = noMbti
+        ? `${westSign}(${wm.vibe})의 ‘${wm.trait}’ 결이 중심이에요. MBTI를 아실 때 입력해 주시면 성향과 더 정밀하게 교차 분석해 드릴게요.`
+        : `${westSign}(${wm.vibe})의 ‘${wm.trait}’ 위에 <strong>${mbti}</strong>(${mbtiStyle})가 얹힌 조합이에요. ${crossNote}`;
 
       const fourGridEl = document.getElementById('fourGrid');
       if (fourGridEl) fourGridEl.innerHTML = isMinji
@@ -3202,12 +3304,12 @@
         : `<div class="mini-box"><div class="mb-k">사주명리학 (메인)</div><div class="mb-v">${STEMS[meStem]}${BRANCHES[dayPillar.b]} 일주 · ${stemImg}</div><p>${dmInfo.vibe}. ${EL_INFO[topEl].desc} 에너지가 특히 두드러져요.</p></div>
            <div class="mini-box"><div class="mb-k">자미두수 (명궁 주성)</div><div class="mb-v">${zwSnap.name} · ${zwSnap.tag}</div><p>${zwSnap.desc}</p></div>
            <div class="mini-box"><div class="mb-k">인도점성술 (베딕 흐름)</div><div class="mb-v">${curD.startY}~${curD.endY} · ${indianFocus}</div><p>${DAEUN_THEME[STEM_EL[curD.s]]}</p></div>
-           <div class="mini-box"><div class="mb-k">서양점성술 + MBTI</div><div class="mb-v">${westSign} × ${mbti}</div><p>${westMbtiHtml}</p></div>`;
+           <div class="mini-box"><div class="mb-k">서양점성술${noMbti ? '' : ' + MBTI'}</div><div class="mb-v">${noMbti ? westSign : `${westSign} × ${mbti}`}</div><p>${westMbtiHtml}</p></div>`;
 
       // PAID 1: Career (명리학 × 자미두수 상세 컨설팅 + 커리어 발전 시기)
       document.getElementById('careerText').textContent = isMinji
         ? `${callName}은 사주상 ‘식상(표현·스토리·공감) 4개’가 정화(丁火·촛불)를 둘러싼 구조예요. 한마디로 남의 속마음을 언어로 번역해 줄 때 돈과 신뢰가 따라오는 사주예요. 반대로 딱딱한 위계질서·실적 압박·관리직(팀장급)으로 들어가면 에너지가 두 배로 깎이고, 제 실력 발휘를 못 한 채 지쳐 버리기 쉽습니다.`
-        : `${callName}의 가장 큰 무기는 ‘${dmInfo.kw}’의 결을 ${mbti}만의 언어로 풀어내는 힘이에요. 에너지를 다 소진시키는 환경 대신, 강점이 자연스럽게 수익과 보람으로 이어지는 포지션을 찾는 게 핵심이에요.`;
+        : `${callName}의 가장 큰 무기는 ‘${dmInfo.kw}’의 결을 ${noMbti ? '나만의 언어와 방식으로' : `${mbti}만의 언어로`} 풀어내는 힘이에요. 에너지를 다 소진시키는 환경 대신, 강점이 자연스럽게 수익과 보람으로 이어지는 포지션을 찾는 게 핵심이에요.`;
 
       document.getElementById('careerConsultGrid').innerHTML = isMinji
         ? `<div class="c-box">
@@ -3241,7 +3343,7 @@
              <div class="cb-k">자미두수 · 관록궁·재백궁 관점</div>
              <div class="cb-t">내 리듬이 지켜지는 전문 영역 구축</div>
              <p>일하는 만족도(관록궁)와 돈의 흐름(재백궁)이 따로 놀기 쉬울 땐, 당장 안정적인 현금흐름을 만드는 일과 장기적으로 내 이름을 거는 사이드 프로젝트를 7:3으로 병행하는 전략이 가장 안정적이에요.</p>
-           </div>`;
+           </div>${mbtiCareerBox}`;
 
       const JOB_BY_SIP = {
         '비견': { jobs: '1인 스튜디오·프리랜서 디자이너/개발자·전문 기술직·독립 컨설턴트·개인 샵 운영', tip: '시간을 파는 단발성 외주보다 내 이름으로 파는 고정 패키지(월 관리·컨설팅) 2~3개로 묶으면 수익이 안정돼요.' },
@@ -3393,15 +3495,15 @@
              <p>${callName}은 사랑할 때 겉표현보다 ‘상대가 내 기준과 진심을 얼마나 성실하게 대하나’를 중요하게 봐요. 말만 달콤한 사람보다 행동의 일관성이 느껴질 때 비로소 마음이 편해집니다.</p>
            </div>
            <div class="c-box">
-             <div class="cb-k">서양점성술 · ${westSign} × ${mbti}</div>
+             <div class="cb-k">서양점성술 · ${noMbti ? westSign : `${westSign} × ${mbti}`}</div>
              <div class="cb-t">다가가고 싶은 마음과 거리를 두고 싶은 마음의 공존</div>
-             <p>${westSign}의 솔직한 끌림과 ${mbti}의 일상 습관이 만나, 감정이 깊어질수록 오히려 ‘혹시 이 사람이 나를 실망시키면 어쩌지?’ 하는 조심스러움이 올라오기 쉬워요.</p>
+             <p>${westSign}의 솔직한 끌림과 ${noMbti ? '타고난 관계 리듬이 만나' : `${mbti}의 일상 습관이 만나`}, 감정이 깊어질수록 오히려 ‘혹시 이 사람이 나를 실망시키면 어쩌지?’ 하는 조심스러움이 올라오기 쉬워요.</p>
            </div>
            <div class="c-box">
              <div class="cb-k wood">💞 궁합 사주 · ${compatInfo.el}</div>
              <div class="cb-t">나랑 잘 맞는 상대방 사주 특징</div>
              <p>내 원국의 균형을 자연스럽게 채워 주는 <strong>${compatInfo.el}</strong> 기운이 있는 상대가 잘 맞아요. ${compatInfo.desc}일수록 오래 만나도 에너지가 깎이지 않아요.</p>
-           </div>${_loveShinsalBox}`;
+           </div>${mbtiLoveBox}${_loveShinsalBox}`;
 
       document.getElementById('loveCycle').innerHTML = isMinji
         ? `<div class="lc-step"><div class="lc-num">1</div><div class="lc-body"><strong>자극 (작은 온도 차이 감지)</strong>답장 텀이 길어지거나 상대 말투가 평소보다 짧아졌을 때, 마음속 경보가 제일 먼저 울려요.</div></div>
@@ -3776,7 +3878,7 @@
            <p class="manual-end">어둠이 깊을수록 촛불은 더 또렷하게 빛나요. 민지님의 속도는 틀린 게 아니라, 가장 오래 가는 빛의 속도예요.</p>`
         : `<h3 class="manual-title">📖 ${callName} 인생 사용설명서 · 한 장 총정리</h3>
            <ul class="manual-list">
-             <li><strong>타고난 무기</strong> ${stemImg}의 결에 ${mbti}의 감각이 더해진 기질. 가장 잘하는 일을 나만의 말로 표현할 때 힘이 커져요.</li>
+             <li><strong>타고난 무기</strong> ${stemImg}의 결에 ${noMbti ? '섬세한 감각이 더해진 기질' : `${mbti}의 감각이 더해진 기질`}. 가장 잘하는 일을 나만의 말로 표현할 때 힘이 커져요.</li>
              <li><strong>일·수익 공식</strong> 원국에서 가장 강한 <strong>${SIPSEONG_EASY[mainSip]}</strong>의 장점을 살려, 반복해서 쌓을 수 있는 작은 구조부터 만드는 게 유리해요.</li>
              <li><strong>사랑·관계 법칙</strong> 갈등이 커지기 전에 감정을 한 문장으로 짧게 번역해 전하고, 나답지 않게 억지로 맞추는 관계에는 건강한 거리를 두세요.</li>
              <li><strong>에너지 관리</strong> ${zeroKey ? ZERO_RX[zeroKey] : '과열되는 시기엔 속도를 살짝 낮추고 회복 루틴을 먼저 지켜 주세요.'}</li>
@@ -3828,7 +3930,29 @@
 
     document.getElementById('inNoTime').addEventListener('change', (e) => {
       document.getElementById('inTime').disabled = e.target.checked;
+      const sj = document.getElementById('inSijin');
+      if (sj) {
+        sj.disabled = e.target.checked;
+        if (e.target.checked) sj.value = '';
+      }
     });
+    const inSijinEl = document.getElementById('inSijin');
+    if (inSijinEl) {
+      inSijinEl.addEventListener('change', (e) => {
+        if (e.target.value) {
+          document.getElementById('inNoTime').checked = false;
+          document.getElementById('inTime').disabled = false;
+          document.getElementById('inTime').value = e.target.value;
+        }
+      });
+    }
+    const inNoMbtiEl = document.getElementById('inNoMbti');
+    if (inNoMbtiEl) {
+      inNoMbtiEl.addEventListener('change', (e) => {
+        document.getElementById('inMbti').disabled = e.target.checked;
+        if (e.target.checked) document.getElementById('inMbti').value = '';
+      });
+    }
 
     function showReportView() {
       const nm = (document.getElementById('inName').value || '').trim();
@@ -3891,9 +4015,10 @@
         document.getElementById('inDate').focus();
         return;
       }
-      const mb = document.getElementById('inMbti').value;
-      if (!mb) {
-        err.textContent = 'MBTI를 선택해 주세요.';
+      const noMbti = Boolean(document.getElementById('inNoMbti') && document.getElementById('inNoMbti').checked);
+      const mb = noMbti ? '미입력' : document.getElementById('inMbti').value;
+      if (!noMbti && !mb) {
+        err.textContent = 'MBTI를 선택하거나 "MBTI를 몰라요"를 체크해 주세요.';
         err.style.display = 'block';
         document.getElementById('inMbti').focus();
         return;
@@ -3907,7 +4032,7 @@
         });
       }
       render();
-      document.getElementById('reportHeaderMeta').textContent = `${nm}님 · ${resolved.label} · ${mb}`;
+      document.getElementById('reportHeaderMeta').textContent = noMbti ? `${nm}님 · ${resolved.label}` : `${nm}님 · ${resolved.label} · ${mb}`;
       document.body.classList.remove('mode-entry');
       document.body.classList.add('mode-report');
       window.scrollTo({ top: 0, behavior: 'smooth' });
