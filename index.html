@@ -1956,6 +1956,9 @@
             <p style="font-size:12.5px; color:var(--ink-muted); margin:0 0 10px;">일지 합·삼합·천간합·배우자성(여성 관성 / 남성 재성)·도화/홍염 기준으로 만남과 약속이 열리기 쉬운 해를 추렸어요.</p>
             <div id="loveTimingGrid" class="consult-grid"></div>
             <p style="font-size:12px; color:#655972; margin:8px 0 0; line-height:1.55;">* 타이밍은 ‘만남의 문이 넓어지는 시기’예요. 꼭 그해에만 되는 건 아니고, 문이 열렸을 때 한 걸음 나갈수록 인연이 훨씬 잘 붙어요.</p>
+            <h3 style="font-size:15px; margin:22px 0 6px;">🪞 어떤 인연을 만나게 될까?</h3>
+            <p id="spouseProfileSub" style="font-size:12.5px; color:var(--ink-muted); margin:0 0 10px;"></p>
+            <div id="spouseProfileGrid" class="consult-grid"></div>
           </div>
         </article>
 
@@ -3863,6 +3866,116 @@
                ${_topMar.map(x => `<div><strong>${x.yr}년(${x.gz})</strong> · ${x.marTags.length ? x.marTags.join(' + ') : '안정적인 관계 흐름'}</div>`).join('')}
              </div>
            </div>`;
+      }
+
+      // 어떤 인연을 만나게 될까? (① 투출 배우자성 기둥 → ② 지장간 속 배우자성 → ③ 일지 배우자궁)
+      const _SP_HIDDEN = {
+        0:[9], 1:[5,9,7], 2:[4,2,0], 3:[1], 4:[1,9,4], 5:[4,6,2],
+        6:[2,5,3], 7:[3,1,5], 8:[4,8,6], 9:[7], 10:[7,3,4], 11:[4,0,8]
+      };
+      const _isSpSip = (sip) => (sip === _spMain || sip === _spSub);
+      const _spHourP = (typeof unknownTime !== 'undefined' && unknownTime) ? null : pillars[0];
+      const _pillarLabels = [
+        { key: 'year', name: '년주', p: yearPillar, path: '오랜 지인·가족 소개·어린 시절과 연결된 인연, 또는 배경이 탄탄한 자리에서 만나기 쉬워요.' },
+        { key: 'month', name: '월주', p: monthPillar, path: '직장·사회활동·업계 모임·협업처럼 현실 생활이 겹치는 자리에서 자연스럽게 이어지기 쉬워요.' },
+        { key: 'day', name: '일주', p: dayPillar, path: '가까운 생활 반경·일상 루틴·친한 친구 소개처럼 편안하게 스며드는 인연과 결이 맞아요.' },
+        { key: 'hour', name: '시주', p: _spHourP, path: '취미 모임·스터디·배움의 자리·온라인·콘텐츠처럼 내가 좋아하는 걸 하다가, 또는 비교적 늦은 타이밍(30대 중반 이후)에 만나기 쉬워요.' }
+      ];
+      let _spFound = null;
+      // Priority 1: Visible stem in pillars (day -> month -> hour -> year)
+      for (const pl of [_pillarLabels[2], _pillarLabels[1], _pillarLabels[3], _pillarLabels[0]]) {
+        if (!pl.p || pl.p.s === null || pl.p.s === undefined) continue;
+        const sip = getSipseong(meStem, pl.p.s);
+        if (_isSpSip(sip)) {
+          _spFound = { mode: 'visible', pl, stem: pl.p.s, branch: pl.p.b, sip };
+          break;
+        }
+      }
+      // Priority 2: Hidden stem in 지장간 (day branch first!)
+      if (!_spFound) {
+        for (const pl of [_pillarLabels[2], _pillarLabels[1], _pillarLabels[3], _pillarLabels[0]]) {
+          if (!pl.p || pl.p.b === null || pl.p.b === undefined) continue;
+          const hsList = _SP_HIDDEN[pl.p.b] || [];
+          const hit = hsList.find(hs => _isSpSip(getSipseong(meStem, hs)));
+          if (hit !== undefined) {
+            _spFound = { mode: 'hidden', pl, stem: hit, branch: pl.p.b, sip: getSipseong(meStem, hit) };
+            break;
+          }
+        }
+      }
+      // Priority 3: Fallback to day branch (배우자궁)
+      if (!_spFound) {
+        const mainBs = BRANCH_MAIN_STEM[dayPillar.b];
+        _spFound = { mode: 'palace', pl: _pillarLabels[2], stem: mainBs, branch: dayPillar.b, sip: getSipseong(meStem, mainBs) };
+      }
+
+      const _spEl = STEM_EL[_spFound.stem];
+      const _spB = _spFound.branch;
+      const _spSubText = _spFound.mode === 'visible'
+        ? `${_spFound.pl.name}에 드러난 <strong>${STEMS_KR[_spFound.stem]}${BRANCHES_KR[_spB]}(${STEMS[_spFound.stem]}${BRANCHES[_spB]}) · ${_spFound.sip}</strong> 기운을 기준으로 읽었어요.`
+        : _spFound.mode === 'hidden'
+          ? `${_spFound.pl.name} <strong>${BRANCHES_KR[_spB]}(${BRANCHES[_spB]}) 지장간 속 숨은 ${STEMS_KR[_spFound.stem]}(${_spFound.sip})</strong> 기운을 기준으로 읽었어요.`
+          : `원국에 배우자성이 따로 드러나지 않아 <strong>일지 배우자궁 ${BRANCHES_KR[_spB]}(${BRANCHES[_spB]})</strong> 기운을 기준으로 읽었어요.`;
+
+      const _SP_PERSONALITY = {
+        wood:  '성장과 다정함을 품은 타입이에요. 말투가 부드럽고 나를 응원해 주며, 함께 있으면 마음이 환하게 트이는 결이 강해요.',
+        fire:  '솔직하고 따뜻한 에너지를 가진 타입이에요. 표현이 분명해서 속앓이를 덜 시키고, 열정과 유머로 분위기를 밝혀 줘요.',
+        earth: '듬직하고 한결같은 안정형이에요. 말보다 꾸준한 행동으로 신뢰를 쌓아 주고, 흔들릴 때 옆에서 중심을 잡아 줘요.',
+        metal: '깔끔하고 기준이 분명한 타입이에요. 공사 구분과 책임감이 뚜렷하며, 군더더기 없는 매너로 은근히 든든하게 챙겨 줘요.',
+        water: '차분하고 섬세하며 눈치가 빠른 타입이에요. 시끄럽게 나서기보다 깊은 대화와 디테일한 배려로 마음을 어루만져 줘요.'
+      };
+      const _SP_LOOK_BRANCH = ([0,3,6,9].includes(_spB))
+        ? '<strong>도화(桃花) 기운이 앉아</strong> 피부가 맑거나 선이 곱고, 나이보다 어려 보이는 <strong>동안·호감형</strong> 매력이 많아요. 과하게 꾸미지 않아도 주변에 은근히 인기가 있는 편이에요.'
+        : ([2,5,8,11].includes(_spB))
+          ? '<strong>역마(驛馬) 기운이 앉아</strong> 활동적이고 세련된 인상이에요. 움직임이 경쾌하고 자기만의 스타일이 또렷해서 어디서든 눈에 잘 띄는 타입이에요.'
+          : '<strong>토(흙) 기운이 앉아</strong> 인상이 편안하고 신뢰감이 가는 호감형이에요. 화려함보다는 단정하고 안정적인 분위기가 오래도록 매력으로 남아요.';
+      const _SP_CAREER = {
+        wood:  '교육·강사 · 디자인·콘텐츠 · 기획·마케팅 · 상담·복지 · 라이프스타일·웰니스처럼 감각과 사람을 키우는 일',
+        fire:  '미디어·방송·영상 · 홍보·브랜딩 · 영업·프리젠터 · 예술·퍼포먼스 · IT·스타트업처럼 주목과 활기가 있는 일',
+        earth: '부동산·자산·금융 · 행정·운영·경영지원 · 건축·인테리어 · 의료·돌봄 · 안정적인 전문직·공공/대기업 계열',
+        metal: '법률·회계·세무 · 엔지니어·IT·기술 · 의료·치과·정밀직 · 금융·심사 · 기준과 전문성이 분명한 조직·전문직',
+        water: 'IT·기획·데이터·연구 · 글·콘텐츠·디자인 · 상담·심리·교육 · 무역·유통·프리랜서처럼 머리와 감각을 같이 쓰는 일'
+      };
+
+      const _spSubEl = document.getElementById('spouseProfileSub');
+      const _spGridEl = document.getElementById('spouseProfileGrid');
+      if (_spSubEl && _spGridEl) {
+        _spSubEl.innerHTML = isMinji
+          ? `시주에 드러난 <strong>계묘(癸卯) · 편관(도화·편인)</strong> 기운을 기준으로 읽었어요.`
+          : _spSubText;
+        _spGridEl.innerHTML = isMinji
+          ? `<div class="easy-item" style="background:#FAF8FD; border-color:#DFD6EC; padding:12px 14px;">
+               <div class="easy-row-head"><span class="easy-badge" style="background:#EDE6F8; color:#5A3F8E;">💫 성격 · 분위기</span></div>
+               <p style="margin:6px 0 0; font-size:13px; line-height:1.62; color:#362B4A;">겉으론 차분·섬세하고 눈치가 빠르며, <strong>다정한 말투와 깊은 공감</strong>으로 챙겨 주는 타입이에요. 민지님 속마음을 가르치려 들지 않고 편하게 받아 주는 결이 강해요.</p>
+             </div>
+             <div class="easy-item" style="background:#FAF8FD; border-color:#DFD6EC; padding:12px 14px;">
+               <div class="easy-row-head"><span class="easy-badge" style="background:#FBEAF0; color:#9E4367;">✨ 외모 · 매력</span></div>
+               <p style="margin:6px 0 0; font-size:13px; line-height:1.62; color:#362B4A;"><strong>묘목(도화)</strong> 기운이라 피부가 맑거나 선이 곱고 <strong>깔끔한 동안·호감형</strong>이 많아요. 과하게 튀기보다 은은한 매력으로 자기관리 잘하는 스타일이에요.</p>
+             </div>
+             <div class="easy-item" style="background:#FAF8FD; border-color:#DFD6EC; padding:12px 14px;">
+               <div class="easy-row-head"><span class="easy-badge" style="background:#E6F2EC; color:#356952;">💼 잘 맞는 직업군</span></div>
+               <p style="margin:6px 0 0; font-size:13px; line-height:1.62; color:#362B4A;"><strong>디자인·영상·콘텐츠·기획 / IT·데이터·연구 / 교육·강사·상담·심리·의료·복지</strong>처럼 머리와 감각을 함께 쓰는 깔끔한 전문직·자유직과 궁합이 좋아요.</p>
+             </div>
+             <div class="easy-item" style="background:#FAF8FD; border-color:#DFD6EC; padding:12px 14px;">
+               <div class="easy-row-head"><span class="easy-badge" style="background:#FBF1E4; color:#9A6220;">📍 만나기 쉬운 경로</span></div>
+               <p style="margin:6px 0 0; font-size:13px; line-height:1.62; color:#362B4A;">시주(<strong>계묘</strong>) 특성상 <strong>30대 중반 이후</strong>에 취미 모임·배움·스터디·온라인·콘텐츠처럼 좋아하는 걸 하다가 자연스럽게 스며들듯 만날 가능성이 커요.</p>
+             </div>`
+          : `<div class="easy-item" style="background:#FAF8FD; border-color:#DFD6EC; padding:12px 14px;">
+               <div class="easy-row-head"><span class="easy-badge" style="background:#EDE6F8; color:#5A3F8E;">💫 성격 · 분위기</span></div>
+               <p style="margin:6px 0 0; font-size:13px; line-height:1.62; color:#362B4A;">${_SP_PERSONALITY[_spEl]}</p>
+             </div>
+             <div class="easy-item" style="background:#FAF8FD; border-color:#DFD6EC; padding:12px 14px;">
+               <div class="easy-row-head"><span class="easy-badge" style="background:#FBEAF0; color:#9E4367;">✨ 외모 · 매력</span></div>
+               <p style="margin:6px 0 0; font-size:13px; line-height:1.62; color:#362B4A;">${_SP_LOOK_BRANCH}</p>
+             </div>
+             <div class="easy-item" style="background:#FAF8FD; border-color:#DFD6EC; padding:12px 14px;">
+               <div class="easy-row-head"><span class="easy-badge" style="background:#E6F2EC; color:#356952;">💼 잘 맞는 직업군</span></div>
+               <p style="margin:6px 0 0; font-size:13px; line-height:1.62; color:#362B4A;">${_SP_CAREER[_spEl]}</p>
+             </div>
+             <div class="easy-item" style="background:#FAF8FD; border-color:#DFD6EC; padding:12px 14px;">
+               <div class="easy-row-head"><span class="easy-badge" style="background:#FBF1E4; color:#9A6220;">📍 만나기 쉬운 경로</span></div>
+               <p style="margin:6px 0 0; font-size:13px; line-height:1.62; color:#362B4A;">${_spFound.pl.path}</p>
+             </div>`;
       }
 
       // PAID 4: Combined Flow & Timeline (사주명리학 × 자미두수 2트랙)
