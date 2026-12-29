@@ -1952,6 +1952,10 @@
             <div class="rx-dialogue" id="loveDialogue"></div>
             <h3 style="font-size:15px; margin:18px 0 6px;">✨ 인연·타이밍 메모</h3>
             <ul class="list-clean" id="loveList"></ul>
+            <h3 style="font-size:15px; margin:20px 0 6px;">💘 연애 · 결혼 타이밍 (향후 10년 · 2027~2036)</h3>
+            <p style="font-size:12.5px; color:var(--ink-muted); margin:0 0 10px;">일지 합·삼합·천간합·배우자성(여성 관성 / 남성 재성)·도화/홍염 기준으로 만남과 약속이 열리기 쉬운 해를 추렸어요.</p>
+            <div id="loveTimingGrid" class="consult-grid"></div>
+            <p style="font-size:12px; color:#655972; margin:8px 0 0; line-height:1.55;">* 타이밍은 ‘만남의 문이 넓어지는 시기’예요. 꼭 그해에만 되는 건 아니고, 문이 열렸을 때 한 걸음 나갈수록 인연이 훨씬 잘 붙어요.</p>
           </div>
         </article>
 
@@ -3787,6 +3791,79 @@
         : `<div class="rd-k">🛡️ ${callName}(${mainSip} × ${westSign})을 지키는 한 줄 경계 문장</div>
            <p><strong>❌ 경계해야 할 말:</strong> ${relSip.bad}</p>
            <p><strong>⭕ 관계를 지키며 선을 긋는 말:</strong> ${relSip.good}</p>`;
+
+      // 연애·결혼 타이밍 계산 (2027~2036, 10년 세운 · 합충/배우자성/도화/홍염 기준)
+      const _isFemale = (gender === 'F');
+      const _spMain = _isFemale ? '정관' : '정재';
+      const _spSub  = _isFemale ? '편관' : '편재';
+      const _LT_COMBINE = { 0:1, 1:0, 2:11, 11:2, 3:10, 10:3, 4:9, 9:4, 5:8, 8:5, 6:7, 7:6 };
+      const _LT_CLASH   = { 0:6, 6:0, 1:7, 7:1, 2:8, 8:2, 3:9, 9:3, 4:10, 10:4, 5:11, 11:5 };
+      const _LT_STEM_COMBINE = { 0:5, 5:0, 1:6, 6:1, 2:7, 7:2, 3:8, 8:3, 4:9, 9:4 };
+      const _LT_SAMHAP = [[2,6,10],[5,9,1],[8,0,4],[11,3,7]];
+      const _isSamhapWithDay = (b) => _LT_SAMHAP.some(g => g.includes(dayPillar.b) && g.includes(b) && dayPillar.b !== b);
+      const _dohwaTargets = [_tY.dohwa, _tD.dohwa];
+      const _hongyeomTarget = _hongyeomMap[meStem];
+
+      const _loveYears = [];
+      for (let yr = 2027; yr <= 2036; yr++) {
+        const syS = (yr - 4) % 10;
+        const syB = (yr - 4) % 12;
+        const sSip = getSipseong(meStem, syS);
+        const bSip = getSipseong(meStem, BRANCH_MAIN_STEM[syB]);
+        const isDayCombine = (_LT_COMBINE[dayPillar.b] === syB);
+        const isStemCombine = (_LT_STEM_COMBINE[meStem] === syS);
+        const isSamhap = _isSamhapWithDay(syB);
+        const isDayClash = (_LT_CLASH[dayPillar.b] === syB);
+        const isDohwa = _dohwaTargets.includes(syB);
+        const isHongyeom = (_hongyeomTarget === syB);
+        const hasMainSp = (sSip === _spMain || bSip === _spMain);
+        const hasSubSp = (sSip === _spSub || bSip === _spSub);
+
+        let meetScore = 0;
+        const meetTags = [];
+        if (isStemCombine) { meetScore += 30; meetTags.push('끌림·천간합'); }
+        if (isDayCombine)  { meetScore += 28; meetTags.push('인연·일지합'); }
+        if (isDohwa)       { meetScore += 24; meetTags.push('매력·도화'); }
+        if (isHongyeom)    { meetScore += 20; meetTags.push('설렘·홍염'); }
+        if (hasSubSp)      { meetScore += 22; meetTags.push(`만남(${_spSub})`); }
+        if (hasMainSp)     { meetScore += 16; meetTags.push(`인연(${_spMain})`); }
+        if (isSamhap)      { meetScore += 15; meetTags.push('공감·삼합'); }
+        if (isDayClash)    { meetScore += 10; meetTags.push('변동·새 판'); }
+
+        let marScore = 0;
+        const marTags = [];
+        if (isDayCombine)  { marScore += 36; marTags.push('배우자 자리 합(일지합)'); }
+        if (hasMainSp)     { marScore += 30; marTags.push(`안정 인연(${_spMain})`); }
+        if (isSamhap)      { marScore += 22; marTags.push('관계 결속(삼합)'); }
+        if (isStemCombine) { marScore += 18; marTags.push('깊은 끌림(천간합)'); }
+        if (hasSubSp)      { marScore += 12; marTags.push(`관계 진전(${_spSub})`); }
+        if (isDohwa)       { marScore += 8;  marTags.push('주목도 상승'); }
+
+        _loveYears.push({
+          yr, gz: `${STEMS_KR[syS]}${BRANCHES_KR[syB]}`,
+          meetScore, meetTags: meetTags.slice(0, 2),
+          marScore, marTags: marTags.slice(0, 2)
+        });
+      }
+      const _topMeet = _loveYears.slice().sort((a,b) => b.meetScore - a.meetScore || a.yr - b.yr).slice(0, 3).sort((a,b) => a.yr - b.yr);
+      const _topMar  = _loveYears.slice().sort((a,b) => b.marScore - a.marScore || a.yr - b.yr).slice(0, 3).sort((a,b) => a.yr - b.yr);
+
+      const _ltEl = document.getElementById('loveTimingGrid');
+      if (_ltEl) {
+        _ltEl.innerHTML =
+          `<div class="easy-item" style="background:#FAF8FD; border-color:#DFD6EC; padding:13px 14px;">
+             <div class="easy-row-head"><span class="easy-badge" style="background:#FBEAF0; color:#9E4367;">💕 싱글이라면 · 인연이 열리는 해</span></div>
+             <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px; font-size:13px; line-height:1.55; color:#362B4A;">
+               ${_topMeet.map(x => `<div><strong>${x.yr}년(${x.gz})</strong> · ${x.meetTags.length ? x.meetTags.join(' + ') : '자연스러운 흐름'}</div>`).join('')}
+             </div>
+           </div>
+           <div class="easy-item" style="background:#FAF8FD; border-color:#DFD6EC; padding:13px 14px;">
+             <div class="easy-row-head"><span class="easy-badge" style="background:#EDE6F8; color:#5A3F8E;">💍 결혼 · 진지한 약속이 무르익는 해</span></div>
+             <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px; font-size:13px; line-height:1.55; color:#362B4A;">
+               ${_topMar.map(x => `<div><strong>${x.yr}년(${x.gz})</strong> · ${x.marTags.length ? x.marTags.join(' + ') : '안정적인 관계 흐름'}</div>`).join('')}
+             </div>
+           </div>`;
+      }
 
       // PAID 4: Combined Flow & Timeline (사주명리학 × 자미두수 2트랙)
       document.getElementById('flowText').textContent = isMinji
