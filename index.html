@@ -645,12 +645,77 @@
 
     .easy-note {
       margin-top: 16px;
-      padding: 14px 16px;
+      padding: 15px 15px 14px;
       border-radius: 14px;
       background: var(--surface-soft);
-      font-size: 14.5px;
+      font-size: 14px;
       color: #362C42;
-      white-space: pre-line;
+      white-space: normal;
+      line-height: 1.62;
+    }
+    .easy-note-head {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #362C42;
+      margin: 0 0 10px;
+      letter-spacing: -0.01em;
+    }
+    .easy-note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .easy-item {
+      background: #FFFFFF;
+      border: 1px solid #EAE0D5;
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    .easy-badge {
+      display: inline-block;
+      font-size: 11.8px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      letter-spacing: -0.01em;
+    }
+    .easy-badge.b-day { background: #F2EBF8; color: #5B3C80; }
+    .easy-badge.b-strong { background: #FDEFE9; color: #AE4C31; }
+    .easy-badge.b-lack { background: #ECF3F5; color: #2E5A68; }
+    .easy-badge.b-shinsal { background: #FBF2DE; color: #7C5818; }
+    .easy-item-text {
+      margin: 0;
+      font-size: 13.5px;
+      color: #362C42;
+      line-height: 1.58;
+    }
+    .easy-item-text strong {
+      color: #241C2E;
+      font-weight: 700;
+    }
+    .easy-shinsal-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.3px;
+      color: #362C42;
+      line-height: 1.55;
+    }
+    .easy-shinsal-list li {
+      padding-left: 11px;
+      position: relative;
+    }
+    .easy-shinsal-list li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 800;
+      color: #7C5818;
     }
 
     /* Detailed Saju Personality Cards */
@@ -2319,8 +2384,11 @@
         '괴강살':   { sharp: '부드러워 보여도 핵심에선 절대 흔들리지 않는 단단한 중심과 카리스마가 있어요.', career: '독립 사업·리드·전문 자격직처럼 내가 기준을 세우고 판을 주도할 때 가장 큰 성취가 따라와요.', love: '존경할 수 없는 사람한텐 쉽게 마음을 안 여는 편이라, 서로의 영역을 지켜 주는 대등한 관계에서 빛나요.' },
         '현침살':   { sharp: '한마디를 해도 핵심을 바늘처럼 콕 집어내는 예리한 시선을 가졌어요.', career: '글·편집·디자인·의료·상담·IT처럼 정교한 손길과 날카로운 분석이 필요한 분야에 잘 맞아요.', love: '서운할 때 말 한마디가 의도보다 날카롭게 나갈 수 있어, 감정 올라온 날엔 한 템포 쉬고 말하면 관계가 더 따뜻해져요.' }
       };
-      const _easyShinsalLine = shinsalList.length
-        ? `\n• 신살 포인트\n${shinsalList.slice(0,3).map(s => `  · ${s}: ${SHINSAL_META[s].sharp}`).join('\n')}`
+      const _easyShinsalHtml = shinsalList.length
+        ? `<div class="easy-item">
+            <span class="easy-badge b-shinsal">신살 포인트</span>
+            <ul class="easy-shinsal-list">${shinsalList.slice(0,3).map(s => `<li><strong>${s}</strong>: ${SHINSAL_META[s].sharp}</li>`).join('')}</ul>
+          </div>`
         : '';
 
       document.getElementById('letterEyebrow').textContent = `${callName}에게 먼저 건네는 첫마디 · 무료 리포트`;
@@ -2465,13 +2533,43 @@
         water: '상황을 한 발 물러나 유연하게 흘려보내기보다 곧장 부딪히거나 과열되기 쉬워요. 조용히 혼자 숨 고르며 생각을 정리하는 시간을 비워 두면 균형이 잡혀요.'
       };
       const zeroTraitKeys = Object.keys(counts).filter(k => counts[k] === 0);
-      const zeroTraitText = zeroTraitKeys.length
-        ? zeroTraitKeys.map(k => `${EL_INFO[k].name}(${LACK_EL_TRAIT[k]})`).join(' / ')
-        : '없음 (오행이 골고루 균형을 이루어 한쪽으로 크게 치우치지 않는 편이에요.)';
+      const zeroTraitHtml = zeroTraitKeys.length
+        ? zeroTraitKeys.map(k => `<strong>${EL_INFO[k].name}</strong>(${LACK_EL_TRAIT[k]})`).join(' · ')
+        : '<strong>없음</strong> — 오행이 골고루 균형을 이루어 한쪽으로 크게 치우치지 않는 편이에요.';
 
-      document.getElementById('sajuEasyNote').textContent = isMinji
-        ? `쉽게 풀어 보면요:\n• 토(흙) 4개 — 식신·상관 폭발! 말로 풀어내고, 글을 쓰고, 상대 감정을 스토리로 번역하는 재능이 진짜 커요. 억지로 참으면 속이 답답해지기 쉬우니까 ‘표현하는 일’이 숨통이에요.\n• 화(불) 2개 — 정화 촛불: 한 사람에게 집중할 때 온기가 가장 깊게 전해져요. 대량 공장식 일보다 진심 어린 1:1 공감이 훨씬 잘 맞아요.\n• 금(쇠) 0개 (표면) — 결단력과 선 긋기가 조금 무뎌지기 쉬워, 선택 앞에서 망설이거나 거절·마감·가격표 붙이기를 미루곤 해요. 체크리스트와 기준을 미리 적어 두면 훨씬 단단해져요.${_easyShinsalLine}`
-        : `쉽게 풀어 보면요:\n• 가장 강한 기운: ${EL_INFO[topEl].name} (${counts[topEl]}개) — 평소 삶에서 ‘${EL_INFO[topEl].desc}’ 쪽으로 에너지가 자연스럽게 쏠려요.\n• 비어 있는 기운: ${zeroTraitText}\n• 일간(${STEMS[meStem]}) 핵심: ${dmInfo.kw}${_easyShinsalLine}`;
+      document.getElementById('sajuEasyNote').innerHTML = isMinji
+        ? `<div class="easy-note-head">쉽게 풀어 보면요</div>
+           <div class="easy-note-list">
+             <div class="easy-item">
+               <span class="easy-badge b-day">일간 핵심 · 정화(丁)</span>
+               <p class="easy-item-text"><strong>화(불) 2개 · 촛불</strong> — 한 사람에게 집중할 때 온기가 가장 깊게 전해져요. 대량 공장식 일보다 진심 어린 1:1 공감이 훨씬 잘 맞아요.</p>
+             </div>
+             <div class="easy-item">
+               <span class="easy-badge b-strong">가장 강한 기운 · 토(흙) 4개</span>
+               <p class="easy-item-text"><strong>식신·상관 폭발!</strong> 말로 풀어내고, 글을 쓰고, 상대 감정을 스토리로 번역하는 재능이 진짜 커요. 억지로 참으면 속이 답답해지기 쉬우니까 <strong>‘표현하는 일’</strong>이 숨통이에요.</p>
+             </div>
+             <div class="easy-item">
+               <span class="easy-badge b-lack">비어 있는 기운 · 금(쇠) 0개</span>
+               <p class="easy-item-text"><strong>결단력과 선 긋기</strong>가 조금 무뎌지기 쉬워, 선택 앞에서 망설이거나 거절·마감·가격표 붙이기를 미루곤 해요. 체크리스트와 기준을 미리 적어 두면 훨씬 단단해져요.</p>
+             </div>
+             ${_easyShinsalHtml}
+           </div>`
+        : `<div class="easy-note-head">쉽게 풀어 보면요</div>
+           <div class="easy-note-list">
+             <div class="easy-item">
+               <span class="easy-badge b-day">일간 핵심 · ${STEMS_KR[meStem]}(${STEMS[meStem]})</span>
+               <p class="easy-item-text">${dmInfo.kw}</p>
+             </div>
+             <div class="easy-item">
+               <span class="easy-badge b-strong">가장 강한 기운 · ${EL_INFO[topEl].name} ${counts[topEl]}개</span>
+               <p class="easy-item-text">평소 삶에서 <strong>‘${EL_INFO[topEl].desc}’</strong> 쪽으로 에너지가 자연스럽게 쏠려요.</p>
+             </div>
+             <div class="easy-item">
+               <span class="easy-badge b-lack">비어 있는 기운</span>
+               <p class="easy-item-text">${zeroTraitHtml}</p>
+             </div>
+             ${_easyShinsalHtml}
+           </div>`;
 
       // 3-2. Detailed Saju Personality Cards
       const topSipCounts = {};
