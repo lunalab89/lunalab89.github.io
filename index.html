@@ -1784,8 +1784,8 @@
         <h3 style="font-size:15.5px; margin:20px 0 8px;">사주로 풀어 보는 성격 상세</h3>
         <div class="saju-detail-grid" id="sajuDetailGrid"></div>
 
-        <h3 style="font-size:15.5px; margin:20px 0 4px;">📚 고전 명리 3대 이론으로 읽는 나 <span style="font-size:12px; font-weight:500; color:var(--ink-muted);">(쉽게 푼 인생 사용설명서)</span></h3>
-        <p style="font-size:12.5px; color:var(--ink-muted); margin:0;">『적천수』·『자평진전』·『궁통보감』의 핵심 원리를 전문 용어 대신 생활 언어로 번역했어요.</p>
+        <h3 style="font-size:15.5px; margin:20px 0 4px;">📚 명리학 5대 고전으로 입체적으로 읽는 나</h3>
+        <p style="font-size:12.5px; color:var(--ink-muted); margin:0;">뼈대(연해자평) · 백과사전(삼명통회) · 기세(적천수) · 격국(자평진전) · 계절(궁통보감) — 고전 원해석과 현대적 풀이를 함께 엮었어요.</p>
         <div class="classic-grid" id="classicGrid"></div>
 
         <div class="daeun-head">
@@ -2759,35 +2759,130 @@
         metal: '필요 없는 걸 깔끔하게 쳐내고 핵심을 뽑아내는 힘이 또렷해요. 복잡한 문제도 금방 정리해 내는 시원함이 있죠. 다만 나 스스로에게도 잣대가 높아서, 잘 해내고도 마음에 안 차는 날엔 조금 더 부드럽게 다독여 주셔도 괜찮아요.',
         water: '잔잔한 물처럼 남들이 스쳐 지나간 맥락과 감정의 결을 깊게 읽어 내요. 생각의 폭이 참 넓은 분이에요. 다만 생각이 꼬리에 꼬리를 물면 마음이 무거워지기 쉬우니, 작은 행동 하나부터 먼저 옮기면 막힌 물길이 시원하게 트여요.'
       };
+      // ===== 5대 고전 입체 해석 (지장간 · 투간 · 통근 · 간지 관계 · 대운 × 세운 2027) =====
+      const HIDDEN_STEMS = {
+        0: [9],          // 자: 계
+        1: [9, 7, 5],    // 축: 계·신·기
+        2: [4, 2, 0],    // 인: 무·병·갑
+        3: [1],          // 묘: 을
+        4: [1, 9, 4],    // 진: 을·계·무
+        5: [4, 6, 2],    // 사: 무·경·병
+        6: [2, 5, 3],    // 오: 병·기·정
+        7: [3, 1, 5],    // 미: 정·을·기
+        8: [4, 8, 6],    // 신: 무·임·경
+        9: [7],          // 유: 신
+        10: [7, 3, 4],   // 술: 신·정·무
+        11: [4, 0, 8]    // 해: 무·갑·임
+      };
+      const SIP_CLASSIC_VS_MOD = {
+        '비견': { old: '자존·독립·재물 경쟁을 경계할 기운', mod: '남 눈치보다 내 페이스와 자기 주도권을 지키는 독립 엔진' },
+        '겁재': { old: '다툼·분탈이 생기기 쉬운 흉신으로 경계', mod: '승부욕과 협업·돌파력으로 새 판을 여는 개척 에너지' },
+        '식신': { old: '복록과 표현이 넉넉한 길신(순용)', mod: '좋아하는 걸 꾸준히 다듬어 팬과 수익으로 쌓는 장인형 재능' },
+        '상관': { old: '규율과 충돌하는 흉신으로 눌러야 할 기운', mod: '틀을 깨는 기획·화술·콘텐츠로 단숨에 존재감을 만드는 표현력' },
+        '편재': { old: '재물 변동과 유동성이 큰 기운', mod: '활동 반경을 넓혀 외부 협업·영업·사업 기회를 키우는 확장력' },
+        '정재': { old: '성실한 재록과 안정을 주는 길신', mod: '현금흐름·예산·계약을 꼼꼼히 관리해 바닥을 다지는 실속 감각' },
+        '편관': { old: '시련과 압박을 주는 칠살(凶神)', mod: '위기 돌파력·자격·카리스마로 무게감을 키우는 승부수 에너지' },
+        '정관': { old: '명예와 관직을 세우는 길신(순용)', mod: '신뢰·규칙·공식 역할을 맡아 인정받는 조직·시스템 감각' },
+        '편인': { old: '고독과 변동을 부르는 도식(倒食) 경계', mod: '혼자 깊게 파고들어 독학·통찰·틈새 전문성을 만드는 직관력' },
+        '정인': { old: '학업과 보호를 돕는 길신(순용)', mod: '배움·자격·멘토와 연결되어 실력과 마음을 채우는 회복력' }
+      };
+      const _visStems = _activePillars.map(p => p.s);
+      const _mHidden = HIDDEN_STEMS[monthPillar.b] || [];
+      const _dHidden = HIDDEN_STEMS[dayPillar.b] || [];
+      const _mHiddenKr = _mHidden.map(s => `${STEMS_KR[s]}(${getSipseong(meStem, s)})`).join(' · ');
+      const _dHiddenKr = _dHidden.map(s => `${STEMS_KR[s]}(${getSipseong(meStem, s)})`).join(' · ');
+      const _mTugan = _mHidden.filter(s => _visStems.includes(s)).map(s => `${STEMS_KR[s]}(${getSipseong(meStem, s)})`);
+      const _meRoots = _activePillars.filter(p => (HIDDEN_STEMS[p.b] || []).some(hs => STEM_EL[hs] === meEl));
+      const _clashPairs5 = [[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
+      const _combPairs5 = [[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+      const _natPair = (pairs) => {
+        const res = [];
+        for (let i = 0; i < _activePillars.length; i++) {
+          for (let j = i + 1; j < _activePillars.length; j++) {
+            const a = _activePillars[i].b, b = _activePillars[j].b;
+            if (pairs.some(([x, y]) => (x === a && y === b) || (x === b && y === a))) {
+              res.push(`${BRANCHES_KR[a]}${BRANCHES_KR[b]}`);
+            }
+          }
+        }
+        return Array.from(new Set(res));
+      };
+      const _natClashes = _natPair(_clashPairs5);
+      const _natCombs = _natPair(_combPairs5);
+      const _shinsalTone = shinsalList.length
+        ? shinsalList.slice(0, 3).map(nm => `<strong>${nm}</strong>(${(SHINSAL_META[nm] && SHINSAL_META[nm].sharp) ? SHINSAL_META[nm].sharp.replace(/\.$/, '') : '고유한 매력 포인트'})`).join(' · ')
+        : '과한 신살 쏠림이 없어 원국의 기본 오행과 십성 흐름이 담백하고 안정적으로 드러나요.';
+      const _curD5 = daeun.items.find(it => it.isCurrent) || daeun.items[Math.min(3, daeun.items.length - 1)];
+      const _s2027Stem = 3, _s2027Br = 7; // 2027 정미년(丁未年)
+      const _s2027StemSip = getSipseong(meStem, _s2027Stem);
+      const _s2027BrSip = getSipseong(meStem, BRANCH_MAIN_STEM[_s2027Br]);
+      const _is2027DayMatch = (dayPillar.s === _s2027Stem && dayPillar.b === _s2027Br);
+      const _is2027ClashDay = _clashPairs5.some(([x,y]) => (x===dayPillar.b && y===_s2027Br) || (x===_s2027Br && y===dayPillar.b));
+      const _is2027CombDay = _combPairs5.some(([x,y]) => (x===dayPillar.b && y===_s2027Br) || (x===_s2027Br && y===dayPillar.b));
+      const _s2027RelNote = _is2027DayMatch
+        ? '내 일주와 똑같은 글자가 겹치는 <strong>복음(伏吟)의 해</strong>예요. 고전에선 흔들림을 경계했지만, 현대적으론 진짜 내 이름·기준·일상을 리셋하고 새로 세우는 각성 타이밍이에요.'
+        : _is2027ClashDay
+          ? '일지와 정면으로 <strong>충(沖)</strong>이 걸려 환경·거처·관계·일터에서 “이제는 바꿔야 할 타이밍”이 체감되기 쉬워요. 미리 방향을 주도해 움직이면 오히려 도약이 돼요.'
+          : _is2027CombDay
+            ? '일지와 <strong>합(合)</strong>을 이루어 새 협력·인연·계약이 자연스럽게 당겨지는 흐름이에요. 내 기준선만 분명하면 좋은 연결이 오래 가요.'
+            : `겉(천간 <strong>丁·${_s2027StemSip}</strong>)으로 들어온 계기와 속(지지 <strong>未·${_s2027BrSip}</strong>)의 현실 흐름을 함께 맞춰 갈 때 2027년이 한층 단단해져요.`;
+      const _classicCardRow = (badge, title, oldTxt, modTxt) =>
+        `<div style="margin-bottom:13px; padding-bottom:12px; border-bottom:1px dashed #DFCEBC;">
+           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
+             <span style="font-size:10.5px; font-weight:800; color:#fff; background:#6E4F8E; padding:2px 7px; border-radius:99px;">${badge}</span>
+             <span style="font-size:13.3px; font-weight:800; color:#3A2E26;">${title}</span>
+           </div>
+           <div style="font-size:12.6px; color:#776659; line-height:1.58; margin-bottom:4px;"><strong>고전 관점</strong> · ${oldTxt}</div>
+           <div style="font-size:13.3px; color:#3F322A; line-height:1.68;"><strong>현대적 풀이</strong> · ${modTxt}</div>
+         </div>`;
+
       const classicBox = document.getElementById('classicGrid');
       classicBox.style.gridTemplateColumns = '1fr';
       classicBox.innerHTML = isMinji
-        ? `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.82;">
-             <div style="margin-bottom:14px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">『적천수』로 본 기세 · 토다화회(土多火晦)</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">정화(촛불) 주변을 흙(무·기·진·미 4글자)이 넉넉히 감싸고 있어요. 누군가를 이해하고 이야기로 풀어내는 재능이 정말 풍부한 대신, <strong>고민과 책임을 혼자 오래 품고 있으면 불빛이 흙에 덮여 흐려지기 쉬운 구조</strong>예요. 밤늦게 침대에 누워 “어쩌지…” 하며 생각을 굴릴수록 기운이 더 가라앉곤 하시죠. 그럴 땐 머릿속에만 두지 말고 글·음성·대화·춤처럼 몸 밖으로 꺼내 흘려보내 주셔야 민지님의 빛이 다시 선명해져요.</p>
-             </div>
-             <div style="margin-bottom:14px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">『자평진전』으로 본 격국 · 상관격(傷官格)</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">월주 무진(戊辰)이 드러난 전형적인 <strong>상관격</strong>이에요. 위에서 시키는 대로만 움직이거나 실적 압박만 강한 자리에서는 “내가 왜 여기 있지…” 하며 힘이 두 배로 빠지기 쉬워요. 반대로 <strong>내 언어와 공감으로 사람의 마음을 움직여 가치를 만드는 무대</strong>에 서면 격이 살아나요. 여기에 시주의 계수·묘목이 중심을 잡아 주니까, 감성 이야기를 자격·매뉴얼·상품 구조로 차곡차곡 정리해 두시면 신뢰와 보상이 함께 커져요.</p>
-             </div>
-             <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
-               <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">『궁통보감』으로 본 계절 · 늦봄 정화의 처방전</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">늦봄의 습한 대지 위에 놓인 촛불이라 따뜻한 감수성(묘목)과 맑은 이슬(계수)은 이미 충분히 갖고 계세요. 다만 불빛이 오래 타고 현실의 열매로 이어지려면 <strong>또렷한 칼날(금·결단)</strong> 한 스푼이 더해져야 해요. ‘가격표 붙이기 · 마감일 정하기 · 안 맞는 일 가볍게 거절하기’ 같은 선명한 기준 세 가지만 지켜 주셔도 그 따뜻한 불빛이 꺼지지 않고 멀리까지 비춰 줄 거예요.</p>
+        ? `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.78;">
+             ${_classicCardRow('① 뼈대 · 연해자평', '丁火 일간 + 식상 4개 구조',
+               '일지 미(未)·월간 무(戊)·년간 기(己)가 강하게 놓인 식상 중심 구조로, 정관·정재가 약해 관직형과는 거리가 있다고 보았어요.',
+               '틀에 맞춰 시키는 일만 하는 대신, <strong>공감과 스토리로 사람의 마음을 언어로 번역하는 힘</strong>이 곧 가장 큰 무기예요. 특히 정화(丁)가 일지 미토 지장간에 튼튼히 통근해 있어서 겉보다 속심이 훨씬 단단합니다.')}
+             ${_classicCardRow('② 백과사전 · 삼명통회', '丁未 일주 · 신살과 물상 변주',
+               '사주 안의 신살과 일주별 정형 문구를 보고 부침이나 감수성 기복이 크다고 단식 판단하기 쉬웠어요.',
+               `신살은 낙인이 아니라 <strong>매력 포인트의 양념</strong>이에요. ${shinsalList.length ? _shinsalTone : '화개·역마 같은 섬세한 이동·몰입 기질'}이 겹쳐 혼자 깊게 파고들다 이야기로 풀어낼 때 반응이 확 살아나요.`)}
+             ${_classicCardRow('③ 기세 · 적천수', '토다화회(土多火晦) — 에너지 병목 지도',
+               '흙(토)이 불(화)을 덮어 빛이 흐려지니 과다한 생각과 기운이 답답해지기 쉽다고 보았어요.',
+               '나쁜 팔자가 아니라 <strong>감수성과 생각이 한쪽에 과충전된 상태</strong>예요. 밤늦게 머릿속에만 고민을 쌓아 두면 불빛이 흐려지니, 글·음성·릴스·춤처럼 몸 밖으로 흘려보낼 때 빛이 다시 선명해져요.')}
+             ${_classicCardRow('④ 격국 · 자평진전', '월령 무진(戊辰) · 상관격(傷官格)',
+               '월지 진토 지장간(을·계·무)에서 무토(상관)와 계수(편관)가 투간해 상관격과 관살이 부딪히는 파격(破格) 우려로 읽었어요.',
+               '현대에서는 <strong>“복합 커리어 · 내 이름 건 콘텐츠/서비스형”</strong> 그릇이에요. 위계가 강한 조직에선 지치기 쉽지만, 내 스토리와 자격(사회복지사 등)을 묶어 상품·매뉴얼로 만들면 격이 완벽하게 살아나요.')}
+             ${_classicCardRow('⑤ 계절 · 궁통보감', '늦봄 진월(辰月) 정화의 온도 처방전',
+               '습한 늦봄의 촛불은 나무(갑·을)로 심지를 살리고 금·결단으로 모양을 잡아야 빛이 멀리 간다고 보았어요.',
+               '따뜻한 감수성(묘목)과 맑은 이슬(계수)은 이미 충분해요. 불빛이 지치지 않고 수익과 결과물로 이어지려면 <strong>‘가격표 붙이기 · 마감일 정하기 · 안 맞는 일 거절하기’</strong>라는 금(金·선명한 기준) 루틴이 최고의 처방이에요.')}
+             <div style="padding:12px 13px; border-radius:12px; background:rgba(110,79,142,0.06); border:1px solid rgba(110,79,142,0.18); font-size:12.7px; line-height:1.68; color:#43354F;">
+               <div style="font-weight:800; color:#6E4F8E; margin-bottom:5px;">🔍 지장간 · 간지 관계 · 대운 × 2027 세운 입체 연결</div>
+               <div><strong>· 지장간과 투간/통근:</strong> 월지 진(辰) 속에 숨은 <code>을(편인)·계(편관)·무(상관)</code> 중 <strong>무(월간)·계(시간)</strong>가 밖으로 드러났고, 일간 정(丁)은 일지 미(未)에 단단히 뿌리(통근)를 두고 있어요.</div>
+               <div><strong>· 현재 대운(임신 壬申):</strong> 원국 표면에 없던 <strong>수(壬·정관)와 금(申·정재)</strong>이 들어와, 겉(직함·공식 채널)과 속(현실 수익·가격 구조)을 동시에 세팅하는 10년 도로예요.</div>
+               <div><strong>· 2027년 정미년(丁未年) 방아쇠:</strong> 일주와 같은 글자가 오는 <strong>복음(伏吟)의 해</strong>라 “이대로 계속 갈까?”라는 자문 끝에 <strong>진짜 내 기준과 수익 구조를 다시 세우는 리셋·각성기</strong>로 쓰시면 가장 빛나요.</div>
              </div>
            </div>`
-        : `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.82;">
-             <div style="margin-bottom:14px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">『적천수』로 본 기세 · ${EL_INFO[topEl].name} (${counts[topEl]}개) 중심</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">${JC_STORY[topEl]} ${lackName ? `특히 원국 표면에 비어 있는 <strong>${lackName}</strong>의 기운을 일상 속 작은 습관이나 환경으로 살짝 보태 주시면, 막혔던 흐름이 한결 부드럽게 풀리기 시작할 거예요.` : '오행이 고르게 모여 있어서 크게 흔들리지는 않으니, 마음이 유독 무거운 날에만 생활 리듬을 한 템포 늦춰 주셔도 충분해요.'}</p>
-             </div>
-             <div style="margin-bottom:14px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">『자평진전』으로 본 격국 · ${mStemSip}의 무대</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">월주(${STEMS_KR[monthPillar.s]}${BRANCHES_KR[monthPillar.b]})에서 가장 또렷하게 드러나는 사회적 역할은 <strong>${mStemSip}</strong>이에요. 쉽게 말하면 <em>“${GEOK_EASY[mStemSip]}”</em> 쪽에 가까운 분이죠. 그래서 남들이 정해 둔 공식을 억지로 따라가기보다, 강점인 <strong>${SIPSEONG_EASY[mainSip]}</strong> 능력을 살려 나만의 노하우나 업무 방식, 신뢰 쌓기 같은 결과물로 차곡차곡 남겨 둘 때 운이 훨씬 빠르게 편을 들어 줘요.</p>
-             </div>
-             <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
-               <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">『궁통보감』으로 본 계절 · ${seasonInfo.name}의 온도</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">${seasonInfo.tone} 일상에서는 거창한 다짐보다 이렇게 챙겨 보세요 — ${seasonInfo.tip}</p>
+        : `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.78;">
+             ${_classicCardRow('① 뼈대 · 연해자평', `${STEMS_KR[meStem]}${BRANCHES_KR[dayPillar.b]} 일주 · 주력 십성 ${mainSip}`,
+               `전통적으로는 ${SIP_CLASSIC_VS_MOD[mainSip].old}으로 해석했어요.`,
+               `현대적으로는 <strong>${SIP_CLASSIC_VS_MOD[mainSip].mod}</strong>에 가까워요. 일간(${STEMS_KR[meStem]})이 원국 지장간 ${_meRoots.length}곳에 뿌리(통근)를 두고 있어 ${_meRoots.length >= 2 ? '생각을 현실로 밀어붙이는 뚝심이 꽤 탄탄해요.' : '유연하게 환경의 흐름을 타며 방향을 조율하는 감각이 살아 있어요.'}`)}
+             ${_classicCardRow('② 백과사전 · 삼명통회', '신살 · 합충으로 읽는 캐릭터 결',
+               '신살과 형충회합을 길흉의 단정 공식으로 보곤 했어요.',
+               `${_shinsalTone} ${_natClashes.length ? `원국 지지에 <strong>${_natClashes.join('·')} 충</strong>이 있어 변화와 환경 전환을 통해 오히려 판을 키우는 기질이 있어요.` : _natCombs.length ? `원국 지지에 <strong>${_natCombs.join('·')} 합</strong>이 있어 사람·상황을 부드럽게 이어 붙이는 힘이 강해요.` : '원국 지지가 크게 부딪히지 않아 일상의 리듬을 지키는 힘이 안정적이에요.'}`)}
+             ${_classicCardRow('③ 기세 · 적천수', `${EL_INFO[topEl].name} (${counts[topEl]}개) 중심의 에너지 흐름`,
+               '한쪽으로 치우친 기운은 억누르기보다 유통(흐름을 터 줌)이 안 되면 막힌다고 보았어요.',
+               `${JC_STORY[topEl]} ${lackName ? `특히 표면에 비어 있는 <strong>${lackName}</strong> 기운을 습관·환경으로 살짝 보태 주면 과충전된 에너지가 부드럽게 순환해요.` : '오행이 고르게 분포돼 있어 큰 병목은 적고, 몰입하고 싶은 한 가지만 또렷이 잡으면 탄력이 붙어요.'}`)}
+             ${_classicCardRow('④ 격국 · 자평진전', `월지 ${BRANCHES_KR[monthPillar.b]} · ${mStemSip}의 사회적 그릇`,
+               `월령에서 드러난 <strong>${mStemSip}</strong>을 기준으로 관직·재록의 성패를 판정했어요.`,
+               `지금 시대의 <strong>“${GEOK_EASY[mStemSip]}”</strong> 그릇이에요. ${_mTugan.length ? `월지 지장간 중 <strong>${_mTugan.join(', ')}</strong>이 천간으로 투간해 속의 재능을 사회 밖으로 꺼내기 좋은 구조예요.` : '숨겨 둔 잠재력이 지지 속에 차분히 모여 있어, 시간을 들여 결과물·자격으로 쌓을수록 빛이 나요.'}`)}
+             ${_classicCardRow('⑤ 계절 · 궁통보감', `${seasonInfo.name}의 온도 · 회복 처방전`,
+               '태어난 계절의 한난조습이 맞지 않으면 삶이 수고롭다고 보았어요.',
+               `${seasonInfo.tone} 일상에서는 <strong>${seasonInfo.tip}</strong>`)}
+             <div style="padding:12px 13px; border-radius:12px; background:rgba(110,79,142,0.06); border:1px solid rgba(110,79,142,0.18); font-size:12.7px; line-height:1.68; color:#43354F;">
+               <div style="font-weight:800; color:#6E4F8E; margin-bottom:5px;">🔍 지장간 · 간지 관계 · 대운 × 2027 세운 입체 연결</div>
+               <div><strong>· 지장간(숨은 재료):</strong> 월지 ${BRANCHES_KR[monthPillar.b]} [<code>${_mHiddenKr}</code>] · 일지 ${BRANCHES_KR[dayPillar.b]} [<code>${_dHiddenKr}</code>]</div>
+               <div><strong>· 천간–지지 & 대운(10년):</strong> 겉의 명분(천간)과 몸으로 겪는 현실(지지)이 <strong>${STEMS_KR[_curD5.s]}${BRANCHES_KR[_curD5.b]} 대운(${_curD5.age}세~${_curD5.age+9}세)</strong> 도로 위에서 함께 움직이고 있어요.</div>
+               <div><strong>· 2027년 정미년(丁未年) 방아쇠:</strong> ${_s2027RelNote}</div>
              </div>
            </div>`;
 
