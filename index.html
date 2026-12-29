@@ -447,6 +447,30 @@
       display: block;
     }
 
+    .mulsa-time-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 14px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .mulsa-time-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+      display: none;
+      z-index: 3;
+      box-shadow: 0 2px 10px rgba(20, 14, 38, 0.18);
+    }
     .mulsa-glow {
       position: absolute;
       inset: 0;
@@ -1798,7 +1822,9 @@
         <div class="letter-mulsa" id="letterMulsa"></div>
         <div class="mulsa-art-frame">
           <img id="mulsaArtImg" class="mulsa-art" src="img/landscape-dusk.jpg" alt="물상론으로 그린 풍경" />
+          <div id="mulsaTimeOverlay" class="mulsa-time-overlay"></div>
           <div id="mulsaGlow" class="mulsa-glow"></div>
+          <div id="mulsaTimeBadge" class="mulsa-time-badge"></div>
         </div>
         <div id="mulsaCaption" class="mulsa-caption"></div>
         <div class="letter-sharp" id="letterSharp"></div>
@@ -2403,7 +2429,7 @@
         if (meStem === 7) {
           chosen = `land-shin-${seasonKey}.jpg`;
         } else if (meStem === 5) {
-          chosen = `land-gi-${seasonKey}.jpg`;
+          chosen = (seasonKey === 'winter' && (monthIsWater || counts.water >= 2)) ? 'land-gi-winter-sea.jpg' : `land-gi-${seasonKey}.jpg`;
         } else if (meStem === 2) {
           chosen = (seasonKey === 'winter' || monthIsWater) ? 'land-byeong-winter-sea.jpg' : `land-byeong-${seasonKey}.jpg`;
         } else if (meEl === 'wood' && seasonKey === 'winter' && counts.fire >= 2) {
@@ -2444,6 +2470,66 @@
         }
         const ALT_STEM_LABEL = ['갑목 큰나무','을목 풀잎','병화 태양','정화 촛불·등불','무토 큰산','기토 밭흙','경금 바위산','신금 보석·칼날','임수 큰물','계수 이슬비'];
         mulsaArtImg.alt = `${SEASON_LABEL[seasonKey]} · ${ALT_STEM_LABEL[meStem] || dmInfo.img} 물상론 풍경`;
+        if (chosen === 'land-gi-winter-sea.jpg' && glowEl) glowEl.style.opacity = '0';
+
+        // ===== 태어난 시간대별 낮·밤 풍경 연출 =====
+        const _tOverlay = document.getElementById('mulsaTimeOverlay');
+        const _tBadge = document.getElementById('mulsaTimeBadge');
+        const _noTime = document.getElementById('inNoTime') ? document.getElementById('inNoTime').checked : false;
+        const _tRaw = document.getElementById('inTime') ? document.getElementById('inTime').value : '';
+        let _mins = null;
+        if (!_noTime && _tRaw && _tRaw.includes(':')) {
+          const _tp = _tRaw.split(':');
+          const _hh = parseInt(_tp[0], 10);
+          const _mm = parseInt(_tp[1], 10);
+          if (!isNaN(_hh) && !isNaN(_mm)) _mins = _hh * 60 + _mm;
+        }
+        mulsaArtImg.style.filter = '';
+        if (_tOverlay) { _tOverlay.style.opacity = '0'; _tOverlay.style.background = 'none'; }
+        if (_tBadge) { _tBadge.style.display = 'none'; }
+        if (_mins !== null) {
+          let _tLabel = '☀️ 환한 낮';
+          if (_mins >= 270 && _mins < 420) {
+            _tLabel = '🌅 새벽 물안개';
+            mulsaArtImg.style.filter = 'brightness(0.90) saturate(0.92) hue-rotate(-6deg)';
+            if (_tOverlay) {
+              _tOverlay.style.background = 'linear-gradient(180deg, rgba(124,148,196,0.34) 0%, rgba(244,205,180,0.22) 55%, rgba(140,162,200,0.20) 100%)';
+              _tOverlay.style.opacity = '1';
+            }
+            if (_tBadge) { _tBadge.style.background = 'rgba(246,243,250,0.88)'; _tBadge.style.color = '#3D315B'; }
+          } else if (_mins >= 420 && _mins < 1020) {
+            _tLabel = '☀️ 환한 낮';
+            mulsaArtImg.style.filter = '';
+            if (_tBadge) { _tBadge.style.background = 'rgba(255,255,255,0.88)'; _tBadge.style.color = '#4A3A6A'; }
+          } else if (_mins >= 1020 && _mins < 1170) {
+            _tLabel = '🌇 노을녘';
+            mulsaArtImg.style.filter = 'brightness(0.88) saturate(1.06) sepia(0.14) hue-rotate(-8deg)';
+            if (_tOverlay) {
+              _tOverlay.style.background = 'linear-gradient(180deg, rgba(126,88,162,0.34) 0%, rgba(228,142,102,0.28) 58%, rgba(62,46,96,0.32) 100%)';
+              _tOverlay.style.opacity = '1';
+            }
+            if (_tBadge) { _tBadge.style.background = 'rgba(48,34,74,0.80)'; _tBadge.style.color = '#FFE8D2'; }
+          } else {
+            _tLabel = '🌙 달빛 밤';
+            mulsaArtImg.style.filter = 'brightness(0.64) contrast(1.08) saturate(0.80) hue-rotate(-14deg)';
+            if (_tOverlay) {
+              _tOverlay.style.background =
+                'radial-gradient(circle at 80% 18%, rgba(242,238,255,0.40) 0%, rgba(168,150,224,0.16) 24%, transparent 48%),' +
+                'radial-gradient(1.4px 1.4px at 22% 16%, rgba(255,255,255,0.88), transparent),' +
+                'radial-gradient(1.2px 1.2px at 42% 11%, rgba(255,255,255,0.72), transparent),' +
+                'radial-gradient(1.1px 1.1px at 60% 22%, rgba(255,255,255,0.78), transparent),' +
+                'linear-gradient(180deg, rgba(22,18,52,0.52) 0%, rgba(36,28,74,0.34) 55%, rgba(18,14,42,0.48) 100%)';
+              _tOverlay.style.opacity = '1';
+            }
+            if (_tBadge) { _tBadge.style.background = 'rgba(28,22,58,0.84)'; _tBadge.style.color = '#EDE4FF'; }
+          }
+          if (_tBadge) { _tBadge.textContent = _tLabel; _tBadge.style.display = 'inline-flex'; }
+          if (chosen === 'land-gi-winter-sea.jpg' && capEl) {
+            capEl.textContent = `${SEASON_LABEL[seasonKey]}(${mbChar}월) · 겨울 바다 위 흙섬(기토) · ${_tLabel.replace(/^[^\s]+\s/, '')}`;
+          }
+        } else if (chosen === 'land-gi-winter-sea.jpg' && capEl) {
+          capEl.textContent = `${SEASON_LABEL[seasonKey]}(${mbChar}월) · 겨울 바다 위 흙섬(기토) 물상론 풍경`;
+        }
       }
       // ===== 신살(神殺) 전통 계산 (원국 기준 · 시간 모를 땐 시주 제외) =====
       const _activePillars = pillars.filter(p => p && p.s !== null && p.b !== null);
