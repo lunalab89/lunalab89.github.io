@@ -2158,20 +2158,33 @@
     }
 
     // 호칭·말투 통일: 'OO님' + 따뜻하고 다정한 존댓말
-    const ACCESS_CODE_HASHES = [
-      '3419c9a204668c12dfba7eaad16300f7a42b636b26df6b9768e4500363680479', // existing
-      'e895f8b896e3fc029818c56956822bdce16c50a5e38eac5ee03b90e55edbd511', // batch1-01
-      'c1bfd13f84411d99fd408303e2492f4af05fdeb4890e4efa53d9d55a6adfb097', // batch1-02
-      '21f4d14ee87ec4fc489a98814676c90959d64171f0758f6f09cdf5f02ed63397', // batch1-03
-      'a53914da870a7fc63bc792ea7ac5c3ad9fa20f2a684a4d7c6678650a819e36c9', // batch1-04
-      '11335a1765e263a4f91c68c3f7c173a25d506d25869577f9538fbd66d388edfb', // batch1-05
-      '83b46b40a383bc30d77b14242f796b253a152e8301df423a8d146fd9ea00fcce', // batch1-06
-      'f7c6c1f7d25bb94312eec153ced3cc1f17ff3d69a24fb0dade8bd527980131c2', // batch1-07
-      '3015386cd1e6ab5439da0295240019ba374bb70f25d27d0abe79589c9d872acb', // batch1-08
-      '19c605269278361aafd08cc33e99d123982dcfdf93a129db4c735bb1108ac8d8', // batch1-09
-      '2a41599054d32da3c76176c352da521fcb0b412d8227f54c93ea2f8b9344492e'  // batch1-10
-    ];
+    const ONE_TIME_CODE_API = 'https://script.google.com/macros/s/AKfycbwNhIJAMwQqrtXbnavtFtPA6LJfE8NFyMJ07jlOAiQYz4BLwnWrBI4PsnJDxFyZJ36A/exec';
     const MASTER_CODE_HASH = 'dedfe36533cfe3a0b40d8bbb7dcef50837edb9a14274dd768b882b53ff3dc2d6';
+    function verifyOneTimeCode(code) {
+      return new Promise((resolve) => {
+        const cbName = '__moonCodeCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const script = document.createElement('script');
+        let done = false;
+        const finish = (res) => {
+          if (done) return;
+          done = true;
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+          resolve(res);
+        };
+        const timer = setTimeout(() => finish({ ok: false, reason: 'NETWORK' }), 12000);
+        window[cbName] = (data) => {
+          clearTimeout(timer);
+          finish(data || { ok: false, reason: 'INVALID' });
+        };
+        script.onerror = () => {
+          clearTimeout(timer);
+          finish({ ok: false, reason: 'NETWORK' });
+        };
+        script.src = ONE_TIME_CODE_API + '?code=' + encodeURIComponent(code) + '&callback=' + cbName;
+        document.head.appendChild(script);
+      });
+    }
     async function sha256Hex(str) {
       if (window.crypto && window.crypto.subtle) {
         const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
@@ -4086,20 +4099,48 @@
       });
     });
     document.getElementById('btnCloseModal').addEventListener('click', () => modal.classList.remove('open'));
-    document.getElementById('btnUnlockFromModal').addEventListener('click', async () => {
+    const unlockBtn = document.getElementById('btnUnlockFromModal');
+    unlockBtn.addEventListener('click', async () => {
       const val = (codeInput.value || '').trim().toUpperCase();
+      if (!val) {
+        codeError.textContent = '열람 코드를 입력해 주세요.';
+        codeError.style.display = 'block';
+        return;
+      }
       const hashed = await sha256Hex(val);
-      const isCustomerCode = hashed && ACCESS_CODE_HASHES.includes(hashed);
       const isMasterCode = hashed && hashed === MASTER_CODE_HASH;
-      if (isCustomerCode || isMasterCode) {
-        if (isCustomerCode && typeof gtag === 'function') gtag('event', 'code_unlock', { event_category: 'conversion' });
+      if (isMasterCode) {
         isUnlocked = true;
         localStorage.setItem('paidUnlocked', 'true');
         codeError.style.display = 'none';
         codeInput.value = '';
         modal.classList.remove('open');
         render();
+        return;
+      }
+      unlockBtn.disabled = true;
+      const origLabel = unlockBtn.textContent;
+      unlockBtn.textContent = '확인 중...';
+      codeError.style.display = 'none';
+      const result = await verifyOneTimeCode(val);
+      unlockBtn.disabled = false;
+      unlockBtn.textContent = origLabel;
+      if (result && result.ok) {
+        if (typeof gtag === 'function') gtag('event', 'code_unlock', { event_category: 'conversion' });
+        isUnlocked = true;
+        localStorage.setItem('paidUnlocked', 'true');
+        codeError.style.display = 'none';
+        codeInput.value = '';
+        modal.classList.remove('open');
+        render();
+      } else if (result && result.reason === 'USED') {
+        codeError.textContent = '이미 사용된 1회용 코드입니다. 새 코드는 오픈채팅으로 문의해 주세요.';
+        codeError.style.display = 'block';
+      } else if (result && result.reason === 'NETWORK') {
+        codeError.textContent = '연결이 지연되고 있어요. 잠시 후 다시 눌러 주세요.';
+        codeError.style.display = 'block';
       } else {
+        codeError.textContent = '코드가 올바르지 않습니다. 다시 확인해 주세요.';
         codeError.style.display = 'block';
       }
     });
