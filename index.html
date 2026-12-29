@@ -1851,6 +1851,11 @@
         <p style="font-size:12.5px; color:var(--ink-muted); margin:0 0 10px;">앞에서 본 성격 이야기는 빼고, <strong>그릇·에너지 병목·계절 온도·실전 처방</strong>만 5가지 각도로 짚었어요.</p>
         <div class="classic-grid" id="classicGrid"></div>
 
+        <h3 style="font-size:15.5px; margin:20px 0 4px;">🌿 타고난 체질 & 건강 신호</h3>
+        <p style="font-size:12.5px; color:var(--ink-muted); margin:0 0 10px;">의학적 진단이 아닌, 사주 오행의 넘침·부족으로 읽는 <strong>컨디션·멘탈·생활 루틴</strong> 힌트예요.</p>
+        <div id="healthSignalGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px;"></div>
+        <div id="healthRoutineBox" style="margin-top:10px; padding:11px 14px; border-radius:12px; background:#F3EFFA; border:1px solid #DFD6EC; font-size:12.8px; color:#362B4A; line-height:1.6;"></div>
+
         <div class="daeun-head">
           <h3>🌊 사주 대운(10년 큰 흐름)</h3>
           <span class="daeun-meta" id="daeunMeta"></span>
@@ -3058,6 +3063,64 @@
                '태어난 계절의 한난조습이 맞지 않으면 삶이 수고롭다고 보았어요.',
                `${seasonInfo.tone} 일상에서는 <strong>${seasonInfo.tip}</strong>`)}
            </div>`;
+
+      // 3-2.5. Free Health Signal (오행 넘침·부족 기반 체질·컨디션 힌트)
+      const _HEALTH_MAP = {
+        wood: {
+          over: { body: '눈 피로 · 어깨·목 결림 · 긴장성 두통', mental: '머릿속 생각이 멈추지 않아 예민해지고 잠들기 전까지 뇌가 켜져 있기 쉬워요.', tip: '1시간마다 목·어깨를 풀고, 자기 전 30분은 화면과 거리를 둬 보세요.' },
+          lack: { body: '아침 기력 저하 · 근력·체력 회복 더딤', mental: '시작 전 의욕을 끌어올리는 데 시간이 오래 걸리고 무기력이 찾아오기 쉬워요.', tip: '햇빛 보며 15분 가볍게 걷거나 초록 채소·스트레칭으로 몸에 시동을 걸어 주세요.' },
+          routine: '아침 스트레칭 · 푸른 채소 · 눈 휴식 루틴'
+        },
+        fire: {
+          over: { body: '열감 · 심장 두근거림 · 얕은 수면·구강 피로', mental: '감정 속도가 빨라 번아웃이나 순간 과열이 오기 쉽고 쉬는 타이밍을 놓치기 쉬워요.', tip: '카페인·야식을 줄이고, 하루 중 아무 자극 없는 조용한 식힘 시간을 꼭 두세요.' },
+          lack: { body: '손발 차가움 · 혈액순환 둔화 · 기복 있는 체온', mental: '추운 계절이나 흐린 날에 기분과 에너지가 함께 가라앉기 쉬워요.', tip: '따뜻한 물·반신욕으로 체온을 올리고, 햇볕 쬐는 시간과 가벼운 유산소를 챙기세요.' },
+          routine: '체온 관리 · 따뜻한 차 · 자극 줄이는 밤 루틴'
+        },
+        earth: {
+          over: { body: '소화 더부룩함 · 붓기 · 몸이 무거운 느낌', mental: '걱정을 속으로 계속 곱씹다가 몸까지 무거워지고 행동이 느려지기 쉬워요.', tip: '밀가루·단 음식·폭식을 피하고, 식사 후 10분만 걸어도 컨디션이 훨씬 가벼워져요.' },
+          lack: { body: '불규칙한 식욕 · 위장 예민함 · 리듬 붕괴', mental: '환경이 바뀔 때 불안해지기 쉽고 기본 체력이 출렁이기 쉬워요.', tip: '하루 중 식사와 취침 시간 두 가지만 일정하게 고정해도 안정감이 크게 올라와요.' },
+          routine: '규칙적인 식사 · 식후 10분 산책 · 속 편한 온식'
+        },
+        metal: {
+          over: { body: '피부·호흡기 건조함 · 비염·알레르기 · 긴장', mental: '완벽주의로 스스로를 몰아세우다 턱·어깨가 굳고 숨이 얕아지기 쉬워요.', tip: '실내 습도와 수분 섭취를 챙기고, 하루 3분 깊게 내쉬는 복식호흡을 해 보세요.' },
+          lack: { body: '호흡기·목 예민함 · 면역 기복 · 잔피로', mental: '끝맺음과 거절이 어려워 잡다한 피로가 계속 누적되기 쉬워요.', tip: '찬 바람을 피하고 따뜻한 수분 섭취와 넉넉한 수면으로 회복 여력을 채워 주세요.' },
+          routine: '수분 보충 · 실내 가습 · 깊은 호흡 루틴'
+        },
+        water: {
+          over: { body: '하체 부종 · 냉증 · 깊은 피로·무기력감', mental: '감정과 생각을 너무 깊게 가두어 밤에 유독 지치고 우울감이 짙어지기 쉬워요.', tip: '밤늦게 혼자 고민하기보다 몸을 따뜻하게 데우고 낮 시간에 땀 살짝 나는 움직임을 더하세요.' },
+          lack: { body: '쉽게 목마름 · 만성 탈수·눈 뻑뻑함 · 피로 누적', mental: '쉴 새 없이 달리느라 몸의 브레이크 신호를 뒤늦게 알아차리기 쉬워요.', tip: '물을 자주 나눠 마시고, 주말 중 반나절은 알람 없이 완전히 회복하는 시간을 비워 두세요.' },
+          routine: '충분한 수분 · 7시간 이상 숙면 · 하체 보온'
+        }
+      };
+      const _hElOrder = ['wood', 'fire', 'earth', 'metal', 'water'];
+      const _hOverEl = topEl || _hElOrder[0];
+      const _hMinCnt = Math.min(..._hElOrder.map(k => counts[k] || 0));
+      const _hLackCandidates = _hElOrder.filter(k => (counts[k] || 0) === _hMinCnt && k !== _hOverEl);
+      const _hLackEl = _hLackCandidates[0] || _hElOrder.find(k => k !== _hOverEl);
+      const _hOverInfo = _HEALTH_MAP[_hOverEl];
+      const _hLackInfo = _HEALTH_MAP[_hLackEl];
+      const _hOverName = EL_INFO[_hOverEl] ? EL_INFO[_hOverEl].name : _hOverEl;
+      const _hLackName = EL_INFO[_hLackEl] ? EL_INFO[_hLackEl].name : _hLackEl;
+      const _hOverCnt = counts[_hOverEl] || 0;
+      const _hLackCnt = counts[_hLackEl] || 0;
+      const _hGrid = document.getElementById('healthSignalGrid');
+      if (_hGrid) {
+        _hGrid.innerHTML =
+          `<div style="padding:14px 16px; background:#FFFFFF; border:1px solid var(--line); border-radius:14px;">
+             <div style="font-size:11.5px; font-weight:700; color:#B45C3E; margin-bottom:5px;">🔥 넘치기 쉬운 기운 · ${_hOverName} (${_hOverCnt}개)</div>
+             <div style="font-size:13.3px; font-weight:700; color:#2C2134; margin-bottom:6px;">${_hOverInfo.over.body}</div>
+             <div style="font-size:12.6px; color:#362B4A; line-height:1.6;">${_hOverInfo.over.mental} ${_hOverInfo.over.tip}</div>
+           </div>` +
+          `<div style="padding:14px 16px; background:#FFFFFF; border:1px solid var(--line); border-radius:14px;">
+             <div style="font-size:11.5px; font-weight:700; color:#593D94; margin-bottom:5px;">💧 채워 주면 좋은 기운 · ${_hLackName} (${_hLackCnt}개)</div>
+             <div style="font-size:13.3px; font-weight:700; color:#2C2134; margin-bottom:6px;">${_hLackInfo.lack.body}</div>
+             <div style="font-size:12.6px; color:#362B4A; line-height:1.6;">${_hLackInfo.lack.mental} ${_hLackInfo.lack.tip}</div>
+           </div>`;
+      }
+      const _hRoutine = document.getElementById('healthRoutineBox');
+      if (_hRoutine) {
+        _hRoutine.innerHTML = `<strong>💡 오늘부터 챙길 루틴:</strong> ${_hLackInfo.routine} <span style="color:#6A5D80;">· 올해(2027년) 건강·멘탈 주의 시기는 아래 심화 보고서에서 월별로 확인하실 수 있어요.</span>`;
+      }
 
       // 3-3. Saju Daeun Timeline
       document.getElementById('daeunMeta').textContent = `${daeun.forward ? '순행' : '역행'} · 대운수 ${daeun.startAge}세 기준`;
