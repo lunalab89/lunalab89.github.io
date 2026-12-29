@@ -686,6 +686,22 @@
     .easy-badge.b-strong { background: #FDEFE9; color: #AE4C31; }
     .easy-badge.b-lack { background: #ECF3F5; color: #2E5A68; }
     .easy-badge.b-shinsal { background: #FBF2DE; color: #7C5818; }
+    .easy-row-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 6px;
+    }
+    .easy-row-head .easy-badge {
+      margin-bottom: 0;
+    }
+    .easy-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
     .easy-item-text {
       margin: 0;
       font-size: 13.5px;
@@ -2617,9 +2633,13 @@
         water: '상황을 한 발 물러나 유연하게 흘려보내기보다 곧장 부딪히거나 과열되기 쉬워요. 조용히 혼자 숨 고르며 생각을 정리하는 시간을 비워 두면 균형이 잡혀요.'
       };
       const zeroTraitKeys = Object.keys(counts).filter(k => counts[k] === 0);
+      const compactElName = (k) => String(EL_INFO[k].name || '').replace(/\s+\(/g, '(');
+      const zeroHeaderVal = zeroTraitKeys.length
+        ? zeroTraitKeys.map(k => compactElName(k)).join(', ')
+        : '없음';
       const zeroTraitHtml = zeroTraitKeys.length
-        ? zeroTraitKeys.map((k, idx) => `<div style="${idx > 0 ? 'margin-top:8px;' : ''}"><strong>${EL_INFO[k].name}</strong><br/>${LACK_EL_TRAIT[k]}</div>`).join('')
-        : '<strong>없음</strong> — 오행이 골고루 균형을 이루어 한쪽으로 크게 치우치지 않는 편이에요.';
+        ? zeroTraitKeys.map((k, idx) => `<div style="${idx > 0 ? 'margin-top:6px;' : ''}">${zeroTraitKeys.length > 1 ? `<strong>${compactElName(k)}</strong>: ` : ''}${LACK_EL_TRAIT[k]}</div>`).join('')
+        : '오행이 골고루 균형을 이루어 한쪽으로 크게 치우치지 않는 편이에요.';
 
       const EL_BADGE_EL = { wood: '나무', fire: '불', earth: '흙', metal: '쇠', water: '물' };
       const EL_BADGE_KR = { wood: '목', fire: '화', earth: '토', metal: '금', water: '수' };
@@ -2646,15 +2666,15 @@
         ? `<div class="easy-note-head">쉽게 풀어보면요</div>
            <div class="easy-note-list">
              <div class="easy-item">
-               <span class="easy-badge b-day">일간 핵심 · 불(丁화)</span>
+               <div class="easy-row-head"><span class="easy-badge b-day">일간 핵심</span><strong class="easy-val">불(丁화)</strong></div>
                <p class="easy-item-text">어두운 밤을 밝히는 촛불처럼 <strong>조용하지만 깊은 온기와 섬세한 감수성</strong>을 가졌어요. 여럿에게 떠들썩하게 쏟기보다 한 사람에게 마음을 모아 진심을 글·말·이야기로 전해 줄 때 가장 빛나요.</p>
              </div>
              <div class="easy-item">
-               <span class="easy-badge b-strong">가장 강한 기운 · 토(흙) 4개</span>
+               <div class="easy-row-head"><span class="easy-badge b-strong">가장 강한 기운</span><strong class="easy-val">토(흙) 4개</strong></div>
                <p class="easy-item-text"><strong>식신·상관 폭발!</strong> 말로 풀어내고, 글을 쓰고, 상대 감정을 스토리로 번역하는 재능이 진짜 커요. 억지로 참으면 속이 답답해지기 쉬우니까 <strong>‘표현하는 일’</strong>이 숨통이에요.</p>
              </div>
              <div class="easy-item">
-               <span class="easy-badge b-lack">비어 있는 기운 · 금(쇠) 0개</span>
+               <div class="easy-row-head"><span class="easy-badge b-lack">비어 있는 기운</span><strong class="easy-val">금(쇠)</strong></div>
                <p class="easy-item-text"><strong>결단력과 선 긋기</strong>가 조금 무뎌지기 쉬워, 선택 앞에서 망설이거나 거절·마감·가격표 붙이기를 미루곤 해요. 체크리스트와 기준을 미리 적어 두면 훨씬 단단해져요.</p>
              </div>
              ${_easyShinsalHtml}
@@ -2662,15 +2682,15 @@
         : `<div class="easy-note-head">쉽게 풀어보면요</div>
            <div class="easy-note-list">
              <div class="easy-item">
-               <span class="easy-badge b-day">일간 핵심 · ${EL_BADGE_EL[meEl]}(${STEMS[meStem]}${EL_BADGE_KR[meEl]})</span>
+               <div class="easy-row-head"><span class="easy-badge b-day">일간 핵심</span><strong class="easy-val">${EL_BADGE_EL[meEl]}(${STEMS[meStem]}${EL_BADGE_KR[meEl]})</strong></div>
                <p class="easy-item-text">${STEM_CORE_SENTENCE[meStem]}</p>
              </div>
              <div class="easy-item">
-               <span class="easy-badge b-strong">가장 강한 기운 · ${EL_INFO[topEl].name} ${counts[topEl]}개</span>
+               <div class="easy-row-head"><span class="easy-badge b-strong">가장 강한 기운</span><strong class="easy-val">${compactElName(topEl)} ${counts[topEl]}개</strong></div>
                <p class="easy-item-text">${STRONG_EL_SENTENCE[topEl]}</p>
              </div>
              <div class="easy-item">
-               <span class="easy-badge b-lack">비어 있는 기운</span>
+               <div class="easy-row-head"><span class="easy-badge b-lack">비어 있는 기운</span><strong class="easy-val">${zeroHeaderVal}</strong></div>
                <div class="easy-item-text">${zeroTraitHtml}</div>
              </div>
              ${_easyShinsalHtml}
