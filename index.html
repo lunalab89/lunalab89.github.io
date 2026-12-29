@@ -3191,8 +3191,12 @@
             <p class="truth-text">겉으로 보면 조용하고 사근사근해서 모난 구석 없어 보이죠? 천만의 말씀이에요. ${callName} 속에는 아무도 못 말리는 고집과 정화(丁火) 특유의 활화산 같은 열정이 펄펄 끓고 있어요. 한 번 ‘이거다!’ 마음먹으면 끝을 봐야 직성이 풀리고, 남들이 사람 좋게 웃는 모습만 보고 만만하게 덤비다가 역린을 콕 찌르는 순간—아무 말 없이 마음의 문을 쾅 닫고 상대를 인생에서 깔끔하게 지워 버리는 단호함이 숨어 있답니다.</p>
           </div>
           <div class="truth-rx">
-            <div class="truth-sub">💊 뼈 때리는 한 줄 처방</div>
-            <p class="truth-text">오늘부터 말과 생각을 절반으로 뚝 줄여 보세요! 머릿속에 떠오른 아이디어는 남한테 먼저 퍼주지 말고 노트에 적어 내 상품으로 만드세요. 그리고 남의 인생까지 대신 해결해 주려는 그 착한 ‘구원자 콤플렉스’는 이제 쓰레기통에 버리셔야 ${callName}이 진짜로 살아요.</p>
+            <div class="truth-sub">💊 뼈 때리는 처방</div>
+            <div class="truth-text" style="display:flex; flex-direction:column; gap:6px;">
+              <div>· 오늘부터 말과 생각을 절반으로 뚝 줄여 보세요!</div>
+              <div>· 머릿속에 떠오른 아이디어는 남한테 먼저 퍼주지 말고 노트에 적어 내 상품으로 만드세요.</div>
+              <div>· 남의 인생까지 대신 해결해 주려는 착한 ‘구원자 콤플렉스’는 이제 내려놓으셔야 ${callName}이 진짜로 살아요.</div>
+            </div>
           </div>`;
       } else {
         // 명리학(일간·월주십성·일지십성·과다/부족 오행) × 자미두수(생월·생시 기반 14주성) 완전 개인화 엔진
@@ -3256,8 +3260,11 @@
             <p class="truth-text">${callName}이 제일 못 참는 버튼은 <strong>“${STEM_LIMIT[meStem]}”</strong>이에요. 평소엔 웬만해선 웃으며 넘기다가도, 이 선을 넘는 순간 아무 소리 없이 마음의 문을 닫고 상대를 인생에서 깔끔하게 정리해 버리는 단호함이 숨어 있답니다.</p>
           </div>${mbtiTwistHtml}
           <div class="truth-rx">
-            <div class="truth-sub">💊 뼈 때리는 한 줄 처방</div>
-            <p class="truth-text">${zw.rx} ${zeroKey ? ZERO_RX[zeroKey] : ''}</p>
+            <div class="truth-sub">💊 뼈 때리는 처방</div>
+            <div class="truth-text" style="display:flex; flex-direction:column; gap:6px;">
+              <div>· ${zw.rx}</div>
+              ${zeroKey ? `<div>· ${ZERO_RX[zeroKey]}</div>` : ''}
+            </div>
           </div>`;
       }
 
