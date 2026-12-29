@@ -1579,7 +1579,7 @@
 
       <div class="row-2">
         <div class="field">
-          <label for="inDate" id="lblBirthDate">생년월일 (양력)</label>
+          <label for="inDate" id="lblBirthDate">생년월일</label>
           <input id="inDate" type="text" inputmode="numeric" maxlength="10" autocomplete="bday" placeholder="예: 20010101" value="" />
         </div>
         <div class="field">
@@ -1596,12 +1596,12 @@
         <input id="inTime" type="text" inputmode="numeric" maxlength="5" placeholder="예: 1030 (오전 10시 30분) / 1930" value="" />
         <label class="check-inline">
           <input id="inNoTime" type="checkbox" />
-          태어난 시간을 몰라요 (삼주 기준으로 보기)
+          태어난 시간을 몰라요
         </label>
       </div>
 
       <div class="field">
-        <label for="inCity">출생 도시 (진태양시·점성술 기준)</label>
+        <label for="inCity">출생 도시</label>
         <input id="inCity" type="text" list="cityOptions" value="" placeholder="예: 서울, 부산, 대구, 제주" />
         <datalist id="cityOptions">
           <option value="서울"></option>
@@ -3496,9 +3496,7 @@
       r.addEventListener('change', () => {
         const ct = getCalType();
         const lbl = document.getElementById('lblBirthDate');
-        if (ct === 'solar') lbl.textContent = '생년월일 (양력)';
-        else if (ct === 'lunar_leap') lbl.textContent = '생년월일 (음력·윤달)';
-        else lbl.textContent = '생년월일 (음력)';
+        lbl.textContent = '생년월일';
       });
     });
 
