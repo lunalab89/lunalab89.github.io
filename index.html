@@ -2107,7 +2107,14 @@
     }
 
     // 호칭·말투 통일: 'OO님' + 따뜻하고 다정한 존댓말
-    const ACCESS_CODE = 'MOON2027';
+    const ACCESS_CODE_HASH = '3419c9a204668c12dfba7eaad16300f7a42b636b26df6b9768e4500363680479';
+    async function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+      return '';
+    }
     function getCalType() {
       const checked = document.querySelector('input[name="calType"]:checked');
       return checked ? checked.value : 'solar';
@@ -3782,9 +3789,10 @@
       });
     });
     document.getElementById('btnCloseModal').addEventListener('click', () => modal.classList.remove('open'));
-    document.getElementById('btnUnlockFromModal').addEventListener('click', () => {
+    document.getElementById('btnUnlockFromModal').addEventListener('click', async () => {
       const val = (codeInput.value || '').trim().toUpperCase();
-      if (val === ACCESS_CODE) {
+      const hashed = await sha256Hex(val);
+      if (hashed && hashed === ACCESS_CODE_HASH) {
         if (typeof gtag === 'function') gtag('event', 'code_unlock', { event_category: 'conversion' });
         isUnlocked = true;
         localStorage.setItem('paidUnlocked', 'true');
