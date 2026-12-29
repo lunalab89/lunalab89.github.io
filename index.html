@@ -3468,9 +3468,35 @@
            <div class="mini-box"><div class="mb-k">서양점성술${noMbti ? '' : ' + MBTI'}</div><div class="mb-v">${noMbti ? westSign : `${westSign} × ${mbti}`}</div><p>${westMbtiHtml}</p></div>`;
 
       // PAID 1: Career (명리학 × 자미두수 상세 컨설팅 + 커리어 발전 시기)
-      document.getElementById('careerText').textContent = isMinji
+      const _SIP_MONEY_HOOK = {
+        '비견': { hook: '내 이름과 기준을 직접 걸고 주체적으로 밀어붙일 때', trap: '시행착오 없이 위에서 시키는 대로만 반복하는 수동적인 조직' },
+        '겁재': { hook: '경쟁·협업 판을 읽고 판의 크기를 키우거나 승부수를 던질 때', trap: '보상과 권한이 똑같이 묶여 있어 성과 차이가 드러나지 않는 환경' },
+        '식신': { hook: '남들이 놓치는 결을 따뜻하게 풀어내어 콘텐츠·기획·서비스로 번역해 줄 때', trap: '감정 교류 없이 숫자·실적 압박과 딱딱한 위계질서만 앞세우는 자리' },
+        '상관': { hook: '기존 틀의 빈틈을 콕 짚어 더 매끄럽게 고치거나 말·글·아이디어로 차별화할 때', trap: '질문도 개선도 막아 두고 전례만 따르게 하는 보수적인 보고 라인' },
+        '편재': { hook: '시장을 넓게 보고 사람·자원·트렌드를 빠르게 연결해 흐름을 만들 때', trap: '한 가지 단순 루틴에 오래 묶여 움직임과 확장 폭이 닫힌 자리' },
+        '정재': { hook: '숫자·일정·품질 기준을 빈틈없이 지키며 예측 가능한 신뢰를 쌓을 때', trap: '기준과 우선순위가 매일 뒤바뀌고 마감이 주먹구구로 굴러가는 환경' },
+        '편관': { hook: '아무도 선뜻 못 맡는 급한 문제와 현장의 혼란을 결단력 있게 정리할 때', trap: '책임은 없고 의사결정도 느려 답답함만 쌓이는 늘어지는 회의 구조' },
+        '정관': { hook: '명확한 규칙과 역할 안에서 조직의 중심을 잡고 공식적인 인정을 쌓을 때', trap: '권한과 책임 경계가 흐리고 감정적·임기응변식으로 굴러가는 팀' },
+        '편인': { hook: '남들이 스쳐 지나가는 신호와 패턴을 깊게 파고들어 나만의 통찰로 엮어 낼 때', trap: '생각할 틈도 없이 즉답·전화 응대·단순 반복 처리만 쏟아지는 자리' },
+        '정인': { hook: '복잡한 지식과 자료를 차근차근 정리해 남이 바로 이해하도록 가르치거나 문서화할 때', trap: '깊이 없이 단기 실적과 즉흥 영업으로만 사람을 몰아붙이는 환경' }
+      };
+      const _cSip = _SIP_MONEY_HOOK[mainSip] || _SIP_MONEY_HOOK['식신'];
+      const _cTopKr = EL_INFO[topEl] ? EL_INFO[topEl].name : '';
+      const _cTopCnt = counts[topEl] || 0;
+      const _cMbtiStyle = noMbti
+        ? ''
+        : (mI
+            ? (mF ? ` 여기에 ${mbti} 특유의 조용히 속마음을 읽어 내는 감각까지 더해져서,` : ` 여기에 ${mbti} 특유의 혼자 깊게 파고들어 구조화하는 힘까지 더해져서,`)
+            : (mF ? ` 여기에 ${mbti} 특유의 사람 마음을 단숨에 열고 엮어 내는 힘까지 더해져서,` : ` 여기에 ${mbti} 특유의 빠르게 판을 읽고 결단하는 실행력까지 더해져서,`));
+      const _cMbtiDrainLine = noMbti
+        ? ' 제 실력을 꺼내 보기도 전에 금방 지쳐 버리기 쉽습니다.'
+        : (mI
+            ? ' 특히 끊임없는 대면·잡담과 즉흥 압박까지 겹치면, 제 실력을 꺼내 보기도 전에 금방 지쳐 버리기 쉽습니다.'
+            : ' 특히 혼자 말없이 반복하고 반응이 닫힌 자리라면, 제 실력을 꺼내 보기도 전에 금방 지쳐 버리기 쉽습니다.');
+      const _cCareerCore = isMinji
         ? `${callName}은 사주상 ‘식상(표현·스토리·공감) 4개’가 정화(丁火·촛불)를 둘러싼 구조예요. 한마디로 남의 속마음을 언어로 번역해 줄 때 돈과 신뢰가 따라오는 사주예요. 반대로 딱딱한 위계질서·실적 압박·관리직(팀장급)으로 들어가면 에너지가 두 배로 깎이고, 제 실력 발휘를 못 한 채 지쳐 버리기 쉽습니다.`
-        : `${callName}의 가장 큰 무기는 ‘${dmInfo.kw}’의 결을 ${noMbti ? '나만의 언어와 방식으로' : `${mbti}만의 언어로`} 풀어내는 힘이에요. 에너지를 다 소진시키는 환경 대신, 강점이 자연스럽게 수익과 보람으로 이어지는 포지션을 찾는 게 핵심이에요.`;
+        : `${callName}은 사주상 ${_cTopKr} 기운(${_cTopCnt}개)이 중심에 놓여 있고, ‘${mainSip}’이 일의 엔진을 돌리는 구조예요.${_cMbtiStyle} 한마디로 ${_cSip.hook} 돈과 신뢰가 가장 자연스럽게 붙습니다. 반대로 ${_cSip.trap}에 들어가면 에너지가 두 배로 깎여요.${_cMbtiDrainLine}`;
+      document.getElementById('careerText').textContent = _cCareerCore;
 
       document.getElementById('careerConsultGrid').innerHTML = isMinji
         ? `<div class="c-box">
