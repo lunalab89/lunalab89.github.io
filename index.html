@@ -2533,7 +2533,7 @@
       };
       const zeroTraitKeys = Object.keys(counts).filter(k => counts[k] === 0);
       const zeroTraitHtml = zeroTraitKeys.length
-        ? zeroTraitKeys.map(k => `<strong>${EL_INFO[k].name}</strong>(${LACK_EL_TRAIT[k]})`).join(' · ')
+        ? zeroTraitKeys.map((k, idx) => `<div style="${idx > 0 ? 'margin-top:8px;' : ''}"><strong>${EL_INFO[k].name}</strong><br/>${LACK_EL_TRAIT[k]}</div>`).join('')
         : '<strong>없음</strong> — 오행이 골고루 균형을 이루어 한쪽으로 크게 치우치지 않는 편이에요.';
 
       const EL_BADGE_EL = { wood: '나무', fire: '불', earth: '흙', metal: '쇠', water: '물' };
@@ -2579,7 +2579,7 @@
              </div>
              <div class="easy-item">
                <span class="easy-badge b-lack">비어 있는 기운</span>
-               <p class="easy-item-text">${zeroTraitHtml}</p>
+               <div class="easy-item-text">${zeroTraitHtml}</div>
              </div>
              ${_easyShinsalHtml}
            </div>`;
