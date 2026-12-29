@@ -82,27 +82,27 @@
      * 3 directions considered:
      * 1. Cold clinical PDF psychology report (white & slate gray)
      * 2. Neon cyberpunk fortune dashboard (black & electric purple)
-     * 3. Warm candlelit salon journal & lunar letter (parchment cream #FAF6F0, deep plum ink #231A2E, candlelight terracotta #C86D51, twilight violet #6E56A3)
+     * 3. Warm candlelit salon journal & lunar letter (parchment cream #F6F3FA, deep plum ink #231A2E, candlelight terracotta #6B4EA3, twilight violet #6E56A3)
      *
      * Chosen: #3 — A cozy, trusted unni/nuna/dongsaeng sitting across from you by candlelight, reading your life chart like a handwritten letter.
      */
     :root {
-      --bg: #FAF6F0;
+      --bg: #F6F3FA;
       --surface: #FFFFFF;
-      --surface-soft: #F3EDE4;
-      --surface-night: #231A2E;
-      --ink: #231A2E;
-      --ink-muted: #655972;
-      --line: #E6DDD0;
-      --fire: #C86D51;      /* 정화(丁火) 촛불 테라코타 */
+      --surface-soft: #EDE7F6;
+      --surface-night: #251C38;
+      --ink: #251C38;
+      --ink-muted: #665B7A;
+      --line: #DFD6EC;
+      --fire: #C86D51;      /* 화(火) 전통 붉은 테라코타 */
       --wood: #4A7C6F;      /* 목(木) 세이지 그린 */
       --earth: #C1944E;     /* 토(土) 웜 오커 */
       --metal: #6E7685;     /* 금(金) 차콜 실버 */
       --water: #47689C;     /* 수(水) 미드나잇 블루 */
-      --violet: #6E56A3;    /* 점성술 트와일라잇 바이올렛 */
-      --gold-soft: #F6E9D2;
+      --violet: #6B4EA3;    /* 메인 트와일라잇 바이올렛 */
+      --gold-soft: #EFE8FA;
       --radius: 18px;
-      --shadow: 0 8px 28px rgba(35, 26, 46, 0.06);
+      --shadow: 0 8px 28px rgba(45, 31, 74, 0.07);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -129,12 +129,12 @@
 
     /* Hero Cover */
     .hero {
-      background: radial-gradient(circle at 82% 18%, rgba(200, 109, 81, 0.34), transparent 36%),
-                  radial-gradient(circle at 18% 82%, rgba(110, 86, 163, 0.35), transparent 40%),
-                  linear-gradient(155deg, #1E1629 0%, #2C213D 58%, #38263C 100%);
-      color: #FDF9F3;
+      background: radial-gradient(circle at 82% 18%, rgba(167, 139, 250, 0.34), transparent 38%),
+                  radial-gradient(circle at 18% 82%, rgba(110, 86, 163, 0.42), transparent 42%),
+                  linear-gradient(155deg, #211834 0%, #322452 58%, #43306B 100%);
+      color: #FBF9FF;
       padding: 34px 0 38px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
     }
 
     .hero-top {
@@ -153,7 +153,7 @@
       font-family: Hahmlet, serif;
       font-size: 16px;
       letter-spacing: -0.01em;
-      color: #F4DEC0;
+      color: #E7D9FF;
     }
 
     .badge-working {
@@ -265,7 +265,7 @@
       font-size: 15px;
       font-family: inherit;
       color: var(--ink);
-      background: #FCF9F5;
+      background: #FFFFFF;
       border: 1px solid var(--line);
       border-radius: 12px;
       outline: none;
@@ -302,7 +302,7 @@
       min-height: 44px;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: #FCF9F5;
+      background: #FFFFFF;
       color: var(--ink-muted);
       font-family: inherit;
       font-size: 13.5px;
@@ -322,14 +322,14 @@
       min-height: 48px;
       border: none;
       border-radius: 14px;
-      background: var(--fire);
+      background: linear-gradient(135deg, #7455B0 0%, #593D94 100%);
       color: #fff;
       font-family: inherit;
       font-size: 15.5px;
       font-weight: 700;
       cursor: pointer;
       margin-top: 6px;
-      box-shadow: 0 6px 16px rgba(200, 109, 81, 0.28);
+      box-shadow: 0 6px 16px rgba(107, 78, 163, 0.30);
     }
 
     .btn-primary:active { transform: translateY(1px); }
@@ -566,7 +566,7 @@
       border-radius: 14px;
       padding: 12px 6px;
       text-align: center;
-      background: #FCF9F5;
+      background: #FFFFFF;
     }
 
     .pillar.me {
@@ -683,7 +683,7 @@
       letter-spacing: -0.01em;
     }
     .easy-badge.b-day { background: #F2EBF8; color: #5B3C80; }
-    .easy-badge.b-strong { background: #FDEFE9; color: #AE4C31; }
+    .easy-badge.b-strong { background: #F2ECFA; color: #5D3F96; }
     .easy-badge.b-lack { background: #ECF3F5; color: #2E5A68; }
     .easy-badge.b-shinsal { background: #FBF2DE; color: #7C5818; }
     .easy-row-head {
@@ -755,13 +755,13 @@
       .classic-grid { grid-template-columns: repeat(3, 1fr); }
     }
     .cl-card {
-      background: #FAF6F0;
+      background: #F6F3FA;
       border: 1px solid #E2D5C5;
       border-top: 3px solid #8A6A4E;
       border-radius: 12px;
       padding: 13px 14px;
     }
-    .cl-card.jp { border-top-color: #C86D51; }
+    .cl-card.jp { border-top-color: #6B4EA3; }
     .cl-card.gt { border-top-color: #47689C; }
     .cl-badge {
       font-size: 11px;
@@ -797,7 +797,7 @@
       .saju-detail-grid { grid-template-columns: 1fr 1fr; }
     }
     .sd-card {
-      background: #FCF9F5;
+      background: #FFFFFF;
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px;
@@ -852,7 +852,7 @@
       border-radius: 12px;
       padding: 10px 4px;
       text-align: center;
-      background: #FCF9F5;
+      background: #FFFFFF;
       position: relative;
     }
     .du-item.current {
@@ -907,12 +907,12 @@
       line-height: 1.6;
     }
 
-    /* Sharp Truth / Inner Self Card (Screenshot-worthy dark card) */
+    /* Sharp Truth / Inner Self Card (Harmonized Moonlight Lavender Editorial Card) */
     .truth-card {
-      background: radial-gradient(circle at 90% 10%, rgba(200, 109, 81, 0.22), transparent 38%),
-                  linear-gradient(165deg, #1B1424 0%, #241A30 60%, #1C1523 100%);
-      color: #F7F1E8;
-      border: 1px solid rgba(255, 224, 198, 0.14);
+      background: #FFFFFF;
+      color: #251C38;
+      border: 1.5px solid #D7C8EC;
+      box-shadow: 0 10px 30px rgba(85, 58, 138, 0.09);
       border-radius: var(--radius);
       padding: 26px 22px;
       box-shadow: 0 14px 36px rgba(24, 16, 36, 0.22);
@@ -931,21 +931,21 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 700;
-      color: #F09A7B;
+      color: #6B4EA3;
     }
     .truth-quote {
       font-family: Hahmlet, serif;
       font-size: clamp(21px, 3.6vw, 27px);
       line-height: 1.38;
       font-weight: 700;
-      color: #FFFDF9;
+      color: #251C38;
       margin: 0 0 18px;
       letter-spacing: -0.02em;
     }
     .truth-block {
       margin-bottom: 18px;
       padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      border-bottom: 1px solid rgba(107, 78, 163, 0.14);
     }
     .truth-block:last-child {
       margin-bottom: 0;
@@ -954,26 +954,26 @@
     }
     .truth-sub {
       font-size: 12.5px;
-      font-weight: 700;
-      color: #F0B68A;
+      font-weight: 800;
+      color: #6B4EA3;
       margin-bottom: 6px;
     }
     .truth-text {
       margin: 0;
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.78;
-      color: rgba(247, 241, 232, 0.92);
+      color: #362B4A;
       white-space: pre-line;
     }
     .truth-rx {
-      background: rgba(232, 141, 109, 0.14);
-      border: 1px solid rgba(232, 141, 109, 0.34);
+      background: #EFE8FA;
+      border: 1px solid #D3C1EE;
       border-radius: 14px;
       padding: 14px 16px;
       margin-top: 14px;
     }
-    .truth-rx .truth-sub { color: #FFBE9C; }
-    .truth-rx .truth-text { color: #FFF8F1; font-weight: 500; }
+    .truth-rx .truth-sub { color: #54378D; }
+    .truth-rx .truth-text { color: #2D2242; font-weight: 500; }
 
     /* 4-System Mini Grid */
     .four-grid {
@@ -990,7 +990,7 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 15px;
-      background: #FCF9F5;
+      background: #FFFFFF;
     }
 
     .mini-box .mb-k {
@@ -1166,7 +1166,7 @@
       .consult-grid { grid-template-columns: 1fr 1fr; }
     }
     .c-box {
-      background: #FCF9F5;
+      background: #FFFFFF;
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 15px;
@@ -1203,7 +1203,7 @@
       grid-template-columns: 78px 1fr;
       gap: 12px;
       align-items: start;
-      background: #FCF9F5;
+      background: #FFFFFF;
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px 14px;
@@ -1244,7 +1244,7 @@
       grid-template-columns: 32px 1fr;
       gap: 10px;
       align-items: start;
-      background: #FCF9F5;
+      background: #FFFFFF;
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px 14px;
@@ -1307,7 +1307,7 @@
       border-radius: 14px;
       padding: 14px 15px;
       border: 1px solid var(--line);
-      background: #FCF9F5;
+      background: #FFFFFF;
     }
     .pk-card.gold {
       background: #FFF8EE;
@@ -1394,7 +1394,7 @@
     /* Timeline SVG */
     .timeline-box {
       margin-top: 14px;
-      background: #FCF9F5;
+      background: #FFFFFF;
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px;
@@ -1507,7 +1507,7 @@
       flex-wrap: wrap;
       margin: 6px 0 8px;
       padding: 16px 18px;
-      background: #FAF5EE;
+      background: #F4EFFA;
       border: 1px solid #E7DACE;
       border-radius: 16px;
     }
@@ -1880,7 +1880,7 @@
             <strong>카톡·인스타 인앱 브라우저에서는 PDF 저장창이 열리지 않아요.</strong><br>
             오른쪽 위(또는 아래) <strong>⋮ / ··· → 다른 브라우저로 열기</strong>(Chrome·Safari)에서 열어 저장해 주세요.<br>
             <span style="opacity:.88;">다른 브라우저로 이동하면 열람 코드 입력이 한 번 더 필요할 수 있어요.</span>
-            <a id="btnOpenInChrome" href="#" style="display:none; margin-top:8px; padding:8px 12px; border-radius:8px; background:#C86D51; color:#fff; font-weight:700; text-decoration:none; text-align:center;">Chrome으로 바로 열기</a>
+            <a id="btnOpenInChrome" href="#" style="display:none; margin-top:8px; padding:8px 12px; border-radius:8px; background:#6B4EA3; color:#fff; font-weight:700; text-decoration:none; text-align:center;">Chrome으로 바로 열기</a>
           </div>
         </div>
         <!-- PAID 1: Career & Aptitude -->
@@ -2748,40 +2748,40 @@
       const storyBox = document.getElementById('sajuDetailGrid');
       storyBox.style.gridTemplateColumns = '1fr';
       storyBox.innerHTML = isMinji
-        ? `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.82;">
+        ? `<div class="sd-card" style="padding:18px 18px 16px; background:#FFFFFF; border:1px solid var(--line); border-radius:16px; line-height:1.82;">
              <div style="margin-bottom:13px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">처음 만난 자리에서</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">정화(촛불)의 온기와 흙(식상 4개)의 부드러움 덕분에, 처음 만난 사람도 금세 경계를 풀고 속마음까지 꺼내곤 해요. 겉으로는 편안하게 분위기를 맞추며 잘 웃지만, 정작 집에 돌아오는 길에는 “아까 내가 한 그 말은 괜찮았나?” 하고 낮의 표정과 말투를 혼자 조용히 되감아 보기도 하시죠.</p>
+               <div class="sd-k" style="color:#6B4EA3; font-weight:800; margin-bottom:4px;">처음 만난 자리에서</div>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">정화(촛불)의 온기와 흙(식상 4개)의 부드러움 덕분에, 처음 만난 사람도 금세 경계를 풀고 속마음까지 꺼내곤 해요. 겉으로는 편안하게 분위기를 맞추며 잘 웃지만, 정작 집에 돌아오는 길에는 “아까 내가 한 그 말은 괜찮았나?” 하고 낮의 표정과 말투를 혼자 조용히 되감아 보기도 하시죠.</p>
              </div>
              <div style="margin-bottom:13px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">장점이 확 빛나는 순간</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">누군가 복잡한 감정을 횡설수설 털어놓을 때예요. 상대가 스스로도 말로 못하던 마음을 콕 짚어 “사실 이런 부분이 서운했던 거잖아” 하고 생활 언어로 다정하게 번역해 주니까, 사주·심리·관계 이야기를 풀어낼 때 “어, 이거 진짜 내 얘기 같아!”라는 반응이 자연스럽게 따라와요.</p>
+               <div class="sd-k" style="color:#6B4EA3; font-weight:800; margin-bottom:4px;">장점이 확 빛나는 순간</div>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">누군가 복잡한 감정을 횡설수설 털어놓을 때예요. 상대가 스스로도 말로 못하던 마음을 콕 짚어 “사실 이런 부분이 서운했던 거잖아” 하고 생활 언어로 다정하게 번역해 주니까, 사주·심리·관계 이야기를 풀어낼 때 “어, 이거 진짜 내 얘기 같아!”라는 반응이 자연스럽게 따라와요.</p>
              </div>
              <div style="margin-bottom:13px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">반대로 지치기 쉬운 순간</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">회의나 단톡방에서 어색한 분위기가 싫어 내 불편함을 먼저 삼키다 보면, 어느 날 갑자기 톡 답장할 힘조차 쭉 빠져 버리곤 해요. 속으로는 이미 많이 쌓였는데 겉으론 괜찮은 척 맞추다 보니 나도 모르게 방전이 빨리 찾아오는 패턴이에요.</p>
+               <div class="sd-k" style="color:#6B4EA3; font-weight:800; margin-bottom:4px;">반대로 지치기 쉬운 순간</div>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">회의나 단톡방에서 어색한 분위기가 싫어 내 불편함을 먼저 삼키다 보면, 어느 날 갑자기 톡 답장할 힘조차 쭉 빠져 버리곤 해요. 속으로는 이미 많이 쌓였는데 겉으론 괜찮은 척 맞추다 보니 나도 모르게 방전이 빨리 찾아오는 패턴이에요.</p>
              </div>
-             <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
+             <div style="padding-top:11px; border-top:1px dashed #DFD6EC;">
                <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">마음을 지키는 작은 약속</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">억지로 더 단단해지려 애쓰지 않으셔도 돼요. 작은 불편함은 그날 가볍게 한 마디로 꺼내 두고, <strong>혼자 숨 돌리며 마음을 정리할 시간</strong>과 가격·마감 같은 선명한 기준(금 기운)만 곁에 챙겨 주시면 지금 가진 따뜻한 불빛이 훨씬 오래가요.</p>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">억지로 더 단단해지려 애쓰지 않으셔도 돼요. 작은 불편함은 그날 가볍게 한 마디로 꺼내 두고, <strong>혼자 숨 돌리며 마음을 정리할 시간</strong>과 가격·마감 같은 선명한 기준(금 기운)만 곁에 챙겨 주시면 지금 가진 따뜻한 불빛이 훨씬 오래가요.</p>
              </div>
            </div>`
-        : `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.82;">
+        : `<div class="sd-card" style="padding:18px 18px 16px; background:#FFFFFF; border:1px solid var(--line); border-radius:16px; line-height:1.82;">
              <div style="margin-bottom:13px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">처음 만난 자리에서</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">${callName}은 ${stemImg} 같은 인상을 지닌 분이에요. ${HERO_FIRST_IMPRESSION[meEl]} 겉모습과 말투의 온도가 자연스럽게 어울려서, 억지로 다른 역할을 연기하지 않아도 ‘${dmInfo.kw}’의 결이 그대로 전해져요.</p>
+               <div class="sd-k" style="color:#6B4EA3; font-weight:800; margin-bottom:4px;">처음 만난 자리에서</div>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">${callName}은 ${stemImg} 같은 인상을 지닌 분이에요. ${HERO_FIRST_IMPRESSION[meEl]} 겉모습과 말투의 온도가 자연스럽게 어울려서, 억지로 다른 역할을 연기하지 않아도 ‘${dmInfo.kw}’의 결이 그대로 전해져요.</p>
              </div>
              <div style="margin-bottom:13px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">장점이 확 빛나는 순간</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">${SIP_STORY_PRO[mainSip]} 평소 일과 관계에서 <strong>${SIPSEONG_EASY[mainSip]}</strong> 성향이 자연스럽게 켜지는 분이라, 이 결을 마음껏 쓸 수 있는 자리에 있을 때 만족감이 훨씬 커요.</p>
+               <div class="sd-k" style="color:#6B4EA3; font-weight:800; margin-bottom:4px;">장점이 확 빛나는 순간</div>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">${SIP_STORY_PRO[mainSip]} 평소 일과 관계에서 <strong>${SIPSEONG_EASY[mainSip]}</strong> 성향이 자연스럽게 켜지는 분이라, 이 결을 마음껏 쓸 수 있는 자리에 있을 때 만족감이 훨씬 커요.</p>
              </div>
              <div style="margin-bottom:13px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">반대로 지치기 쉬운 순간</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">${EL_STORY_CON[topEl]}</p>
+               <div class="sd-k" style="color:#6B4EA3; font-weight:800; margin-bottom:4px;">반대로 지치기 쉬운 순간</div>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">${EL_STORY_CON[topEl]}</p>
              </div>
-             <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
+             <div style="padding-top:11px; border-top:1px dashed #DFD6EC;">
                <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">마음을 지키는 작은 약속</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">${elStoryCareText}</p>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">${elStoryCareText}</p>
              </div>
            </div>`;
 
@@ -2896,13 +2896,13 @@
              <span style="font-size:10.5px; font-weight:800; color:#fff; background:#6E4F8E; padding:2px 7px; border-radius:99px;">${badge}</span>
              <span style="font-size:13.3px; font-weight:800; color:#3A2E26;">${title}</span>
            </div>
-           <div style="font-size:13.3px; color:#3F322A; line-height:1.68;">${modTxt}</div>
+           <div style="font-size:13.3px; color:#362B4A; line-height:1.68;">${modTxt}</div>
          </div>`;
 
       const classicBox = document.getElementById('classicGrid');
       classicBox.style.gridTemplateColumns = '1fr';
       classicBox.innerHTML = isMinji
-        ? `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.78;">
+        ? `<div class="sd-card" style="padding:18px 18px 16px; background:#FFFFFF; border:1px solid var(--line); border-radius:16px; line-height:1.78;">
              ${_classicCardRow('① 뼈대 · 연해자평', '丁火 일간 + 식상 4개 구조',
                '일지 미(未)·월간 무(戊)·년간 기(己)가 강하게 놓인 식상 중심 구조로, 정관·정재가 약해 관직형과는 거리가 있다고 보았어요.',
                '틀에 맞춰 시키는 일만 하는 대신, <strong>공감과 스토리로 사람의 마음을 언어로 번역하는 힘</strong>이 곧 가장 큰 무기예요. 특히 정화(丁)가 일지 미토 지장간에 튼튼히 통근해 있어서 겉보다 속심이 훨씬 단단합니다.')}
@@ -2919,7 +2919,7 @@
                '습한 늦봄의 촛불은 나무(갑·을)로 심지를 살리고 금·결단으로 모양을 잡아야 빛이 멀리 간다고 보았어요.',
                '따뜻한 감수성(묘목)과 맑은 이슬(계수)은 이미 충분해요. 불빛이 지치지 않고 수익과 결과물로 이어지려면 <strong>‘가격표 붙이기 · 마감일 정하기 · 안 맞는 일 거절하기’</strong>라는 금(金·선명한 기준) 루틴이 최고의 처방이에요.')}
            </div>`
-        : `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.78;">
+        : `<div class="sd-card" style="padding:18px 18px 16px; background:#FFFFFF; border:1px solid var(--line); border-radius:16px; line-height:1.78;">
              ${_classicCardRow('① 뼈대 · 연해자평', `${STEMS_KR[meStem]}${BRANCHES_KR[dayPillar.b]} 일주 · 주력 십성 ${mainSip}`,
                `전통적으로는 ${SIP_CLASSIC_VS_MOD[mainSip].old}으로 해석했어요.`,
                `현대적으로는 <strong>${SIP_CLASSIC_VS_MOD[mainSip].mod}</strong>에 가까워요. 일간(${STEMS_KR[meStem]})이 원국 지장간 ${_meRoots.length}곳에 뿌리(통근)를 두고 있어 ${_meRoots.length >= 2 ? '생각을 현실로 밀어붙이는 뚝심이 꽤 탄탄해요.' : '유연하게 환경의 흐름을 타며 방향을 조율하는 감각이 살아 있어요.'}`)}
@@ -3028,12 +3028,12 @@
       const daeunNoteEl = document.getElementById('daeunNote');
       const currentHeaderHtml = isMinji
         ? `<div style="padding:12px 14px; border-radius:12px; background:rgba(200,109,81,0.09); border:1px solid rgba(200,109,81,0.28); margin-bottom:12px;">
-             <div style="font-size:13px; font-weight:800; color:#C86D51; margin-bottom:4px;">✨ 현재 대운 · ${curD.age}세(${curD.startY}~${curD.endY}) 임신(壬申)</div>
-             <div style="font-size:13px; color:#3F322A; line-height:1.68;">원국 표면에 없던 <strong>수(壬·정관)</strong>와 <strong>금(申·정재)</strong>이 한꺼번에 들어오는 10년이에요. 쌓아 둔 감수성과 이야기 재능을 현실의 역할·수익·결실로 연결하는 중요한 전환기랍니다.</div>
+             <div style="font-size:13px; font-weight:800; color:#6B4EA3; margin-bottom:4px;">✨ 현재 대운 · ${curD.age}세(${curD.startY}~${curD.endY}) 임신(壬申)</div>
+             <div style="font-size:13px; color:#362B4A; line-height:1.68;">원국 표면에 없던 <strong>수(壬·정관)</strong>와 <strong>금(申·정재)</strong>이 한꺼번에 들어오는 10년이에요. 쌓아 둔 감수성과 이야기 재능을 현실의 역할·수익·결실로 연결하는 중요한 전환기랍니다.</div>
            </div>`
         : `<div style="padding:12px 14px; border-radius:12px; background:rgba(200,109,81,0.09); border:1px solid rgba(200,109,81,0.28); margin-bottom:12px;">
-             <div style="font-size:13px; font-weight:800; color:#C86D51; margin-bottom:6px;">✨ 현재 대운 · ${curD.age}세(${curD.startY}~${curD.endY}) ${STEMS_KR[curD.s]}${BRANCHES_KR[curD.b]}(${STEMS[curD.s]}${BRANCHES[curD.b]})</div>
-             <div style="font-size:13px; color:#3F322A; line-height:1.68;">
+             <div style="font-size:13px; font-weight:800; color:#6B4EA3; margin-bottom:6px;">✨ 현재 대운 · ${curD.age}세(${curD.startY}~${curD.endY}) ${STEMS_KR[curD.s]}${BRANCHES_KR[curD.b]}(${STEMS[curD.s]}${BRANCHES[curD.b]})</div>
+             <div style="font-size:13px; color:#362B4A; line-height:1.68;">
                <div style="margin-bottom:5px;"><strong>· 천간(${curSSip})</strong> — ${DAEUN_STEM_REAL[curSSip]}</div>
                <div><strong>· 지지(${curBSip})</strong> — ${DAEUN_BRANCH_REAL[curBSip]}</div>
              </div>
@@ -3046,7 +3046,7 @@
           ? [MINJI_DAEUN_SUMMARY[idx].tag, MINJI_DAEUN_SUMMARY[idx].text]
           : DAEUN_STAGE_TIP(it.age, sSip, bSip);
         const bg = it.isCurrent ? 'background:#FFF6F0; border:1px solid #E8B8A4;' : 'background:#FFFDF9; border:1px solid #ECE2D5;';
-        const badge = it.isCurrent ? `<span style="margin-left:6px; font-size:10.5px; font-weight:800; color:#fff; background:#C86D51; padding:1px 6px; border-radius:99px;">현재</span>` : '';
+        const badge = it.isCurrent ? `<span style="margin-left:6px; font-size:10.5px; font-weight:800; color:#fff; background:#6B4EA3; padding:1px 6px; border-radius:99px;">현재</span>` : '';
         return `<div style="padding:10px 12px; border-radius:11px; ${bg} margin-bottom:7px; line-height:1.62;">
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px;">
                     <span style="font-size:12.6px; font-weight:800; color:#3A2E26;">${it.age}세~${it.age + 9}세 (${it.startY}~${it.endY}) · ${STEMS_KR[it.s]}${BRANCHES_KR[it.b]}(${STEMS[it.s]}${BRANCHES[it.b]})${badge}</span>
@@ -3613,40 +3613,40 @@
       const relGridEl = document.getElementById('relGrid');
       relGridEl.style.gridTemplateColumns = '1fr';
       relGridEl.innerHTML = isMinji
-        ? `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.82;">
+        ? `<div class="sd-card" style="padding:18px 18px 16px; background:#FFFFFF; border:1px solid var(--line); border-radius:16px; line-height:1.82;">
              <div style="margin-bottom:13px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">사람들과 가까워지는 방식 · 명리학(식상 4개)</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">겉으로는 누구와도 부드럽게 웃으며 잘 어울리는 편이에요. 그런데 정작 모임이 끝나고 집에 오면 “오늘 내가 진짜 편했던 사람은 누구지?” 하고 조용히 마음을 되짚게 되죠. 명리학적으로 표현·공감의 <strong>식상(흙) 기운이 풍부</strong>해서 얕고 넓은 인맥을 억지로 늘리기보다, 결이 맞는 소수와 진하게 이어질 때 비로소 숨이 트이고 마음이 채워져요.</p>
+               <div class="sd-k" style="color:#6B4EA3; font-weight:800; margin-bottom:4px;">사람들과 가까워지는 방식 · 명리학(식상 4개)</div>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">겉으로는 누구와도 부드럽게 웃으며 잘 어울리는 편이에요. 그런데 정작 모임이 끝나고 집에 오면 “오늘 내가 진짜 편했던 사람은 누구지?” 하고 조용히 마음을 되짚게 되죠. 명리학적으로 표현·공감의 <strong>식상(흙) 기운이 풍부</strong>해서 얕고 넓은 인맥을 억지로 늘리기보다, 결이 맞는 소수와 진하게 이어질 때 비로소 숨이 트이고 마음이 채워져요.</p>
              </div>
              <div style="margin-bottom:13px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">부딪힐 때의 모습 · 서양점성술(양자리)과 시주 계묘</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">큰 소리로 다투는 분위기가 불편해서 대개는 먼저 웃으며 넘어가 주세요. 하지만 마음속 서운함이 쌓이거나 선을 넘는 무례가 반복되면, 어느 날 갑자기 미련 없이 문을 닫아 버리는 단호함이 켜져요. 상대 입장에선 “어? 갑자기 왜?” 싶겠지만, 사실은 <strong>혼자 수없이 참다가 조용히 정리를 끝낸 뒤</strong>라서 더 단단한 끝맺음이 작동하는 거예요.</p>
+               <div class="sd-k" style="color:#6B4EA3; font-weight:800; margin-bottom:4px;">부딪힐 때의 모습 · 서양점성술(양자리)과 시주 계묘</div>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">큰 소리로 다투는 분위기가 불편해서 대개는 먼저 웃으며 넘어가 주세요. 하지만 마음속 서운함이 쌓이거나 선을 넘는 무례가 반복되면, 어느 날 갑자기 미련 없이 문을 닫아 버리는 단호함이 켜져요. 상대 입장에선 “어? 갑자기 왜?” 싶겠지만, 사실은 <strong>혼자 수없이 참다가 조용히 정리를 끝낸 뒤</strong>라서 더 단단한 끝맺음이 작동하는 거예요.</p>
              </div>
              <div style="margin-bottom:13px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">마음을 지키려는 방어기제 · 토(土) 과다 × INFP</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">마음이 버거워지면 알림부터 끄고 혼자만의 동굴로 들어가 낮에 있었던 말과 표정을 오래 곱씹으시곤 해요. 이건 이기적이거나 차가운 게 아니라, <strong>과열된 신경을 식히려는 자연스러운 안전장치</strong>예요. 다만 생각만 오래 굴리면 흙 기운이 불빛을 덮어 더 무거워지기 쉬우니, 며칠씩 혼자 삭히기 전에 가볍게 밖으로 꺼내는 게 훨씬 좋아요.</p>
+               <div class="sd-k" style="color:#6B4EA3; font-weight:800; margin-bottom:4px;">마음을 지키려는 방어기제 · 토(土) 과다 × INFP</div>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">마음이 버거워지면 알림부터 끄고 혼자만의 동굴로 들어가 낮에 있었던 말과 표정을 오래 곱씹으시곤 해요. 이건 이기적이거나 차가운 게 아니라, <strong>과열된 신경을 식히려는 자연스러운 안전장치</strong>예요. 다만 생각만 오래 굴리면 흙 기운이 불빛을 덮어 더 무거워지기 쉬우니, 며칠씩 혼자 삭히기 전에 가볍게 밖으로 꺼내는 게 훨씬 좋아요.</p>
              </div>
-             <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
+             <div style="padding-top:11px; border-top:1px dashed #DFD6EC;">
                <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">다시 충전되는 순간 · 몸의 감각과 선명한 기준(금·수 보완)</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">머릿속으로만 고민할 땐 끝이 안 나다가도, 춤이나 산책처럼 몸을 움직여 감각으로 내려놓으면 기분이 금세 가벼워져요. 그 뒤에 “오늘 내가 불편했던 건 딱 이 한 가지야” 하고 종이에 짧게 적어 두시면, 감정도 정리되고 다음 관계에서 지킬 선도 훨씬 편안하게 그을 수 있어요.</p>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">머릿속으로만 고민할 땐 끝이 안 나다가도, 춤이나 산책처럼 몸을 움직여 감각으로 내려놓으면 기분이 금세 가벼워져요. 그 뒤에 “오늘 내가 불편했던 건 딱 이 한 가지야” 하고 종이에 짧게 적어 두시면, 감정도 정리되고 다음 관계에서 지킬 선도 훨씬 편안하게 그을 수 있어요.</p>
              </div>
            </div>`
-        : `<div class="sd-card" style="padding:18px 18px 16px; background:linear-gradient(180deg,#FFFBF6 0%,#F9F1E7 100%); border:1px solid #EBDAC8; border-radius:16px; line-height:1.82;">
+        : `<div class="sd-card" style="padding:18px 18px 16px; background:#FFFFFF; border:1px solid var(--line); border-radius:16px; line-height:1.82;">
              <div style="margin-bottom:13px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">사람들과 가까워지는 방식 · 명리학 ${mainSip}</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">명리학적으로 <strong>${mainSip}</strong> 기운이 중심이라, 관계에서는 <strong>“${relSip.style}”</strong>에 가까워요. ${relSip.desc}</p>
+               <div class="sd-k" style="color:#6B4EA3; font-weight:800; margin-bottom:4px;">사람들과 가까워지는 방식 · 명리학 ${mainSip}</div>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">명리학적으로 <strong>${mainSip}</strong> 기운이 중심이라, 관계에서는 <strong>“${relSip.style}”</strong>에 가까워요. ${relSip.desc}</p>
              </div>
              <div style="margin-bottom:13px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">부딪힐 때의 모습 · 서양점성술 ${westSign}</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">갈등이 생기면 서양점성술의 <strong>${relConf.title}</strong> 흐름이 자연스럽게 켜져요. ${relConf.desc}</p>
+               <div class="sd-k" style="color:#6B4EA3; font-weight:800; margin-bottom:4px;">부딪힐 때의 모습 · 서양점성술 ${westSign}</div>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">갈등이 생기면 서양점성술의 <strong>${relConf.title}</strong> 흐름이 자연스럽게 켜져요. ${relConf.desc}</p>
              </div>
              <div style="margin-bottom:13px;">
-               <div class="sd-k" style="color:#C86D51; font-weight:800; margin-bottom:4px;">마음을 지키려는 방어기제 · ${EL_INFO[topEl].name} 과다</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">마음이 지치거나 상처받을 것 같을 때는 <strong>${relDef.title}</strong> 방식으로 스스로를 보호하려 해요. ${relDef.desc}</p>
+               <div class="sd-k" style="color:#6B4EA3; font-weight:800; margin-bottom:4px;">마음을 지키려는 방어기제 · ${EL_INFO[topEl].name} 과다</div>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">마음이 지치거나 상처받을 것 같을 때는 <strong>${relDef.title}</strong> 방식으로 스스로를 보호하려 해요. ${relDef.desc}</p>
              </div>
-             <div style="padding-top:11px; border-top:1px dashed #DFCEBC;">
+             <div style="padding-top:11px; border-top:1px dashed #DFD6EC;">
                <div class="sd-k" style="color:#6E4F8E; font-weight:800; margin-bottom:4px;">다시 충전되는 순간 · ${EL_INFO[lowElKey].name} 보완</div>
-               <p style="margin:0; font-size:13.8px; color:#3F322A;">억지로 버티기보다 <strong>${relRec.title}</strong>처럼 작은 리셋 버튼을 눌러 보세요. ${relRec.desc}</p>
+               <p style="margin:0; font-size:13.8px; color:#362B4A;">억지로 버티기보다 <strong>${relRec.title}</strong>처럼 작은 리셋 버튼을 눌러 보세요. ${relRec.desc}</p>
              </div>
            </div>`;
 
@@ -3769,15 +3769,15 @@
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
             <strong style="font-size:13.5px; color:#231A2E;">📈 인생 흐름 곡선 (사주명리학 × 자미두수 · ${cityStr})</strong>
             <div style="display:flex; align-items:center; gap:12px; font-size:11.5px; font-weight:700;">
-              <span style="display:inline-flex; align-items:center; gap:4px; color:#C86D51;"><span style="width:14px; height:3px; background:#C86D51; border-radius:2px; display:inline-block;"></span>사주명리학 (대운)</span>
+              <span style="display:inline-flex; align-items:center; gap:4px; color:#6B4EA3;"><span style="width:14px; height:3px; background:#6B4EA3; border-radius:2px; display:inline-block;"></span>사주명리학 (대운)</span>
               <span style="display:inline-flex; align-items:center; gap:4px; color:#6E4F8E;"><span style="width:14px; height:0; border-top:2.5px dashed #6E4F8E; display:inline-block;"></span>자미두수 (대한)</span>
             </div>
           </div>
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block; background:#FFFFFF; border:1px solid #E6DDD0; border-radius:12px;">
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block; background:#FFFFFF; border:1px solid #DFD6EC; border-radius:12px;">
             <defs>
               <linearGradient id="lifeAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#C86D51" stop-opacity="0.28"/>
-                <stop offset="100%" stop-color="#C86D51" stop-opacity="0.02"/>
+                <stop offset="0%" stop-color="#6B4EA3" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#6B4EA3" stop-opacity="0.02"/>
               </linearGradient>
             </defs>
             <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#EFE8DD" stroke-dasharray="4 4"/>
@@ -3787,7 +3787,7 @@
             <text x="6" y="${padT + plotH * 0.5 + 4}" font-size="10" fill="#8C7E96">안정</text>
             <text x="6" y="${padT + plotH + 4}" font-size="10" fill="#8C7E96">다짐</text>
             <path d="${areaD}" fill="url(#lifeAreaGrad)"/>
-            <path d="${lineD}" fill="none" stroke="#C86D51" stroke-width="3" stroke-linecap="round"/>
+            <path d="${lineD}" fill="none" stroke="#6B4EA3" stroke-width="3" stroke-linecap="round"/>
             <path d="${zwLineD}" fill="none" stroke="#6E4F8E" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round"/>
             ${zwPts.map((zp, i) => {
               const cur = daeun.items[i].isCurrent;
@@ -3795,10 +3795,10 @@
             }).join('')}
             ${pts.map(p => {
               const cur = p.it.isCurrent;
-              return `${cur ? `<line x1="${p.x.toFixed(1)}" y1="${padT - 6}" x2="${p.x.toFixed(1)}" y2="${padT + plotH}" stroke="#C86D51" stroke-width="1.5" stroke-dasharray="3 3"/>` : ''}
-                <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${cur ? 6.5 : 4}" fill="${cur ? '#C86D51' : '#FFFFFF'}" stroke="#C86D51" stroke-width="2.2"/>
-                ${cur ? `<rect x="${(p.x - 19).toFixed(1)}" y="${(p.y - 25).toFixed(1)}" width="38" height="17" rx="8.5" fill="#C86D51"/><text x="${p.x.toFixed(1)}" y="${(p.y - 13).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">현재</text>` : ''}
-                <text x="${p.x.toFixed(1)}" y="${(padT + plotH + 16).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="${cur ? '800' : '600'}" fill="${cur ? '#C86D51' : '#362C42'}">${STEMS_KR[p.it.s]}${BRANCHES_KR[p.it.b]}</text>
+              return `${cur ? `<line x1="${p.x.toFixed(1)}" y1="${padT - 6}" x2="${p.x.toFixed(1)}" y2="${padT + plotH}" stroke="#6B4EA3" stroke-width="1.5" stroke-dasharray="3 3"/>` : ''}
+                <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${cur ? 6.5 : 4}" fill="${cur ? '#6B4EA3' : '#FFFFFF'}" stroke="#6B4EA3" stroke-width="2.2"/>
+                ${cur ? `<rect x="${(p.x - 19).toFixed(1)}" y="${(p.y - 25).toFixed(1)}" width="38" height="17" rx="8.5" fill="#6B4EA3"/><text x="${p.x.toFixed(1)}" y="${(p.y - 13).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">현재</text>` : ''}
+                <text x="${p.x.toFixed(1)}" y="${(padT + plotH + 16).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="${cur ? '800' : '600'}" fill="${cur ? '#6B4EA3' : '#362C42'}">${STEMS_KR[p.it.s]}${BRANCHES_KR[p.it.b]}</text>
                 <text x="${p.x.toFixed(1)}" y="${(padT + plotH + 30).toFixed(1)}" text-anchor="middle" font-size="9" fill="#7A6D84">${p.it.age}~${p.it.age + 9}세</text>`;
             }).join('')}
           </svg>
@@ -3806,9 +3806,9 @@
         </div>`;
 
       document.getElementById('timelineBox').innerHTML = svgHtml + (isMinji
-        ? `<div style="font-size:13.5px; font-weight:800; color:#C86D51; margin-bottom:6px;">① 사주명리학 기준 (10년 대운 + 세운)</div>
+        ? `<div style="font-size:13.5px; font-weight:800; color:#6B4EA3; margin-bottom:6px;">① 사주명리학 기준 (10년 대운 + 세운)</div>
            <div class="dasha-row"><span>2014~2023</span><div class="dasha-bar"><span style="width:60%; background:#9B8E82"></span></div><span style="text-align:right; color:#666">신미 대운</span></div>
-           <div class="dasha-row"><strong>2024~2033 ★</strong><div class="dasha-bar"><span style="width:88%; background:#C86D51"></span></div><span style="text-align:right; color:#C86D51; font-weight:700">임신 대운</span></div>
+           <div class="dasha-row"><strong>2024~2033 ★</strong><div class="dasha-bar"><span style="width:88%; background:#6B4EA3"></span></div><span style="text-align:right; color:#6B4EA3; font-weight:700">임신 대운</span></div>
            <div class="dasha-row"><span>2034~2043</span><div class="dasha-bar"><span style="width:100%; background:#4A7C6F"></span></div><span style="text-align:right; color:#4A7C6F; font-weight:600">계유 대운</span></div>
            <p style="font-size:12.5px; color:#5A4D66; margin:4px 0 16px;">현재 임신(壬申) 대운(정관·정재)으로 감수성을 ‘현실의 역할·수익’으로 전환하는 10년. 특히 <strong>2028 무신 · 2029 기유</strong>에 수익 결실이 또렷해져요.</p>
 
@@ -3817,8 +3817,8 @@
            <div class="dasha-row"><strong>2024~2033 ★</strong><div class="dasha-bar"><span style="width:86%; background:#6E4F8E"></span></div><span style="text-align:right; color:#6E4F8E; font-weight:700">전택·관록 전환기</span></div>
            <div class="dasha-row"><span>2034~2043</span><div class="dasha-bar"><span style="width:94%; background:#4A7C6F"></span></div><span style="text-align:right; color:#4A7C6F; font-weight:600">관록궁 대한</span></div>
            <p style="font-size:12.5px; color:#5A4D66; margin:4px 0 0;">• <strong>현재 대한(2024~2033):</strong> 내 기반·브랜드의 뼈대를 세우고 온라인 무대에서 팬과 신뢰를 모으는 10년<br />• <strong>다음 대한(2034~2043):</strong> 사주의 <strong>계유 대운</strong>과 자미두수 <strong>관록궁 전성기</strong>가 동시에 겹쳐 전문성과 수익이 가장 높게 치솟아요.</p>`
-        : `<div style="font-size:13.5px; font-weight:800; color:#C86D51; margin-bottom:6px;">① 사주명리학 기준 (현재 대운)</div>
-           <div class="dasha-row"><strong>${curD.age}세~${curD.age+9}세</strong><div class="dasha-bar"><span style="width:82%; background:#C86D51"></span></div><span style="text-align:right; color:#C86D51; font-weight:700">${STEMS_KR[curD.s]}${BRANCHES_KR[curD.b]} 대운</span></div>
+        : `<div style="font-size:13.5px; font-weight:800; color:#6B4EA3; margin-bottom:6px;">① 사주명리학 기준 (현재 대운)</div>
+           <div class="dasha-row"><strong>${curD.age}세~${curD.age+9}세</strong><div class="dasha-bar"><span style="width:82%; background:#6B4EA3"></span></div><span style="text-align:right; color:#6B4EA3; font-weight:700">${STEMS_KR[curD.s]}${BRANCHES_KR[curD.b]} 대운</span></div>
            <p style="font-size:12.5px; color:#5A4D66; margin:4px 0 14px;">${DAEUN_THEME[curBEl]}</p>
 
            <div style="font-size:13.5px; font-weight:800; color:#6E4F8E; margin-bottom:6px;">② 자미두수 기준 (10년 대한 · 주성 흐름)</div>
