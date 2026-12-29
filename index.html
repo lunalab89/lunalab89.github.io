@@ -2814,6 +2814,31 @@
         { tag: '인간관계 · 평온', text: '복잡한 경쟁에서 벗어나 마음이 편안한 소수의 사람들과 취미·지혜를 나누는 따뜻한 시기예요.' }
       ];
 
+      const DAEUN_STEM_REAL = {
+        '비견': '<strong>내 방식대로 독립해 판을 짜고 싶은 흐름</strong>이에요. 직장에서도 간섭받는 자리보다 자율적인 업무·개인 프로젝트·내 이름 건 활동으로 눈이 가고, 동시에 주변과의 자존심 신경전이나 경쟁이 늘기 쉬워요.',
+        '겁재': '<strong>사람·협업·돈의 움직임이 한꺼번에 커지는 10년</strong>이에요. 동업·모임·새 네트워크로 기회가 확 트이는 대신, 감정적 지출이나 내 몫을 빼앗기는 느낌도 생기기 쉬우니 계약과 돈 문제는 반드시 문서로 선을 그어 두세요.',
+        '식신': '<strong>내가 좋아하고 잘하는 일로 생활 리듬을 꾸리는 시기</strong>예요. 억지로 참으며 버티기보다 글·요리·콘텐츠·전문 기술처럼 손에 잡히는 결과물을 꾸준히 만들 때 돈과 신뢰가 자연스럽게 따라와요.',
+        '상관': '<strong>기존 틀에 맞지 않아 판을 바꾸거나 말·콘텐츠로 승부를 보게 되는 10년</strong>이에요. 답답한 상사·규칙이 많은 조직에서는 이직이나 독립 욕구가 강해지고, 반대로 내 아이디어·화술·표현력을 꺼내는 자리에서는 단숨에 주목받기 쉬워요.',
+        '편재': '<strong>일과 돈의 무대가 밖으로 넓어지는 역동적인 시기</strong>예요. 부업·영업·투자·외부 협업처럼 큰 흐름이 열리고 인맥도 빠르게 불어나지만, 들어오는 만큼 나가는 돈도 커지니 고정 수익 축을 함께 지켜 두면 좋아요.',
+        '정재': '<strong>안정적인 월급·저축·일상 기반을 착실히 다지는 10년</strong>이에요. 한 방을 노리기보다 매달 들어오는 현금 흐름을 관리하고, 계약·자격·자산 정리를 꼼꼼히 해 둘수록 인생의 바닥이 단단해져요.',
+        '편관': '<strong>책임감과 압박이 크게 실리는 승부처의 시기</strong>예요. 벅찬 과제나 까다로운 환경, 강한 인연이 찾아와 몸과 마음이 긴장하기 쉽지만, 한 번 버티고 돌파해 내면 경력과 사회적 무게감이 크게 달라져요.',
+        '정관': '<strong>사회적 역할·직함·신뢰가 분명해지는 시기</strong>예요. 취업·승진·자격 취득·결혼처럼 공식적인 울타리가 열리고, “제대로 해내는 사람”으로 인정받기 좋은 흐름이니 약속과 기본 루틴이 큰 무기가 돼요.',
+        '편인': '<strong>혼자 깊게 공부하고 방향을 다시 설계하는 10년</strong>이에요. 겉으로 시끄러운 일보다 심리·전문 기술·자격·연구처럼 나만의 내공을 쌓는 시간이 길어지고, 직감과 아이디어가 예리해져 인생의 새 트랙을 찾기 쉬워요.',
+        '정인': '<strong>배움·자격·귀인의 도움으로 기반을 정비하는 시기</strong>예요. 학업·자격증·멘토·가족의 지원이 자연스럽게 붙고, 무리하게 밀어붙이기보다 내 체력과 실력을 든든하게 채우면서 다음 도약을 준비하기 좋아요.'
+      };
+      const DAEUN_BRANCH_REAL = {
+        '비견': '실생활에서는 내 영역과 시간 관리가 중요해지며, 동등한 위치의 동료·친구와 부딪히면서도 나만의 중심이 단단해져요.',
+        '겁재': '일상에서 모임·교류·변수 지출이 늘기 쉬워, 가까운 사이일수록 역할과 비용을 투명하게 나누는 습관이 큰 도움이 돼요.',
+        '식신': '생활 기반이 비교적 편안해지고, 취미·식생활·꾸준한 습관이 곧 체력과 수익의 씨앗으로 이어지기 쉬워요.',
+        '상관': '일상 환경·직무·거처의 변동이 잦을 수 있으며, 답답한 관계를 정리하고 나다운 표현 창구를 찾을 때 속이 확 트여요.',
+        '편재': '활동 반경과 이동이 넓어지고 외부 일정·사람·거래가 바쁘게 돌아가니, 체력 안배와 현금 흐름 관리가 핵심이에요.',
+        '정재': '주거·가계·업무 루틴이 한결 현실적으로 정리되고, 성실하게 쌓은 습관이 눈에 보이는 자산과 안정감으로 돌아와요.',
+        '편관': '직장이나 집안에서 신경 쓸 일과 마감이 늘어나기 쉬우므로, 완벽주의를 내려놓고 도움받을 수 있는 창구를 미리 열어 두세요.',
+        '정관': '생활 리듬과 인간관계에 질서가 잡히며, 공식적인 소속감이나 진지한 연애·결혼처럼 안정된 인연이 자리 잡기 좋아요.',
+        '편인': '혼자만의 공간과 충전 시간이 꼭 필요해지며, 늦은 밤 고민이 길어질 땐 몸을 움직이는 가벼운 루틴이 균형을 잡아 줘요.',
+        '정인': '마음이 기대고 쉴 수 있는 환경과 조력자가 생기기 쉬워, 조급함을 줄이고 차근차근 회복하며 준비하기에 알맞아요.'
+      };
+
       const daeunNoteEl = document.getElementById('daeunNote');
       const currentHeaderHtml = isMinji
         ? `<div style="padding:12px 14px; border-radius:12px; background:rgba(200,109,81,0.09); border:1px solid rgba(200,109,81,0.28); margin-bottom:12px;">
@@ -2821,8 +2846,11 @@
              <div style="font-size:13px; color:#3F322A; line-height:1.68;">원국 표면에 없던 <strong>수(壬·정관)</strong>와 <strong>금(申·정재)</strong>이 한꺼번에 들어오는 10년이에요. 쌓아 둔 감수성과 이야기 재능을 현실의 역할·수익·결실로 연결하는 중요한 전환기랍니다.</div>
            </div>`
         : `<div style="padding:12px 14px; border-radius:12px; background:rgba(200,109,81,0.09); border:1px solid rgba(200,109,81,0.28); margin-bottom:12px;">
-             <div style="font-size:13px; font-weight:800; color:#C86D51; margin-bottom:4px;">✨ 현재 대운 · ${curD.age}세(${curD.startY}~${curD.endY}) ${STEMS_KR[curD.s]}${BRANCHES_KR[curD.b]}(${STEMS[curD.s]}${BRANCHES[curD.b]})</div>
-             <div style="font-size:13px; color:#3F322A; line-height:1.68;">천간(${curSSip})은 <strong>${SIPSEONG_EASY[curSSip]}</strong> 쪽으로, 지지(${curBSip})는 ${DAEUN_THEME[curBEl]}</div>
+             <div style="font-size:13px; font-weight:800; color:#C86D51; margin-bottom:6px;">✨ 현재 대운 · ${curD.age}세(${curD.startY}~${curD.endY}) ${STEMS_KR[curD.s]}${BRANCHES_KR[curD.b]}(${STEMS[curD.s]}${BRANCHES[curD.b]})</div>
+             <div style="font-size:13px; color:#3F322A; line-height:1.68;">
+               <div style="margin-bottom:5px;"><strong>· 천간(${curSSip})</strong> — ${DAEUN_STEM_REAL[curSSip]}</div>
+               <div><strong>· 지지(${curBSip})</strong> — ${DAEUN_BRANCH_REAL[curBSip]}</div>
+             </div>
            </div>`;
 
       const allDaeunRowsHtml = daeun.items.map((it, idx) => {
