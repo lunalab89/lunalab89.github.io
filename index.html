@@ -2226,12 +2226,59 @@
         document.head.appendChild(script);
       });
     }
-    async function sha256Hex(str) {
-      if (window.crypto && window.crypto.subtle) {
-        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    function _sha256Pure(ascii) {
+      const rr = (v, n) => (v >>> n) | (v << (32 - n));
+      const max = Math.pow(2, 32), l = 'length';
+      let result = '', words = [], ab = ascii[l] * 8;
+      let hash = _sha256Pure.h = _sha256Pure.h || [];
+      let k = _sha256Pure.k = _sha256Pure.k || [];
+      let pc = k[l], comp = {};
+      for (let c = 2; pc < 64; c++) {
+        if (!comp[c]) {
+          for (let i = 0; i < 313; i += c) comp[i] = c;
+          hash[pc] = (Math.pow(c, 0.5) * max) | 0;
+          k[pc++] = (Math.pow(c, 1/3) * max) | 0;
+        }
       }
-      return '';
+      ascii += '\x80';
+      while (ascii[l] % 64 - 56) ascii += '\x00';
+      for (let i = 0; i < ascii[l]; i++) {
+        const j = ascii.charCodeAt(i);
+        if (j >> 8) return '';
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words[l]] = ((ab / max) | 0);
+      words[words[l]] = (ab);
+      for (let j = 0; j < words[l];) {
+        const w = words.slice(j, j += 16), old = hash;
+        hash = hash.slice(0, 8);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+            (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+          const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(t1 + t2) | 0].concat(hash);
+          hash[4] = (hash[4] + t1) | 0;
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? 0 : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+    async function sha256Hex(str) {
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      return _sha256Pure(unescape(encodeURIComponent(str)));
     }
     function getCalType() {
       const checked = document.querySelector('input[name="calType"]:checked');
@@ -3728,7 +3775,6 @@
       const MINJI_CURVE = [28, 46, 52, 82, 94, 74, 62, 48];
       const MINJI_ZW_CURVE = [36, 58, 66, 74, 84, 94, 68, 52];
       const rawScores = daeun.items.map((it, idx) => {
-        if (isMinji) return MINJI_CURVE[idx] || 66;
         const sSip = getSipseong(meStem, it.s);
         const bSip = getSipseong(meStem, BRANCH_MAIN_STEM[it.b]);
         const sEl = STEM_EL[it.s];
@@ -3753,11 +3799,10 @@
         if (hasPair(COMBINE_PAIRS, it.b, monthPillar.b)) sc += 7;
         return Math.round(sc);
       });
-      const scores = isMinji ? rawScores : stretchCurve(rawScores, 22, 92);
+      const scores = stretchCurve(rawScores, 22, 92);
 
       const zwDir = (gender === 'M' && meStem % 2 === 0) || (gender === 'F' && meStem % 2 === 1) ? 1 : -1;
       const rawZwScores = daeun.items.map((it, idx) => {
-        if (isMinji) return MINJI_ZW_CURVE[idx] || 70;
         const sIdx = (zwIdx + zwDir * idx + 140) % 14;
         const stName = (ZW_STARS[sIdx] && ZW_STARS[sIdx].name.split('(')[0]) || '천부성';
         const palaceName = ZW_PALACE_ORDER[(idx * (zwDir === 1 ? 1 : 11)) % 12];
@@ -3767,7 +3812,7 @@
           : (palaceName === '전택궁' || palaceName === '부처궁') ? 5 : 0;
         return Math.round(base + palaceAdj - (idx === 0 ? 12 : 0));
       });
-      const zwScores = isMinji ? rawZwScores : stretchCurve(rawZwScores, 26, 92);
+      const zwScores = stretchCurve(rawZwScores, 26, 92);
       const zwCurIdx = Math.max(0, daeun.items.findIndex(it => it.isCurrent));
       const zwStarShort = (idx) => ((ZW_STARS[idx] && ZW_STARS[idx].name) || '천부성').split('(')[0];
       const zwCurStar = zwStarShort((zwIdx + zwDir * zwCurIdx + 140) % 14);
@@ -3872,24 +3917,7 @@
       const top3 = rankedDaeun.slice(0, 3).sort((a, b) => a.it.age - b.it.age);
       const low2 = rankedDaeun.slice(-2).sort((a, b) => a.it.age - b.it.age);
 
-      document.getElementById('peakGrid').innerHTML = isMinji
-        ? `<div class="pk-card gold">
-             <div class="pk-title">🏆 인생 황금기 TOP 3</div>
-             <ul>
-               <li><strong>2024~2033 (36~45세 · 임신 대운)</strong> 감수성과 이야기 재능을 현실의 역할·내 브랜드로 전환시키는 결정적 10년</li>
-               <li><strong>2028~2031 (라후-목성 소운 · 무신·기유년)</strong> 그동안 쌓은 콘텐츠·후기가 실제 매출·단골·안정된 인연으로 연결되는 도약기</li>
-               <li><strong>2034~2043 (46~55세 · 계유 대운)</strong> 원국에 비어 있던 금(재성)과 수(관성)가 완성되며 전문성과 수익이 가장 무르익는 전성기</li>
-             </ul>
-           </div>
-           <div class="pk-card caution">
-             <div class="pk-title">⚠️ 조심할 구간 (번아웃·금전·관계)</div>
-             <ul>
-               <li><strong>생각 과부하 & 완벽주의 구간:</strong> 시작 전부터 너무 오래 재면 타이밍을 놓쳐요. “70% 완성으로 먼저 올리기”가 최고의 방어예요.</li>
-               <li><strong>감정노동 & 무료 퍼주기 주의:</strong> 딱한 사정 때문에 가격을 깎거나 무리한 요구를 받으면 금방 방전돼요. 경계선부터 먼저 세워 주세요.</li>
-               <li><strong>큰돈 묶이는 선택 신중:</strong> 2026~2027년은 큰 투자·보증보다 작은 현금흐름과 내 콘텐츠 자산을 가볍게 키우는 게 유리해요.</li>
-             </ul>
-           </div>`
-        : `<div class="pk-card gold">
+      document.getElementById('peakGrid').innerHTML = `<div class="pk-card gold">
              <div class="pk-title">🏆 인생 황금기 TOP 3 (대운 점수 기준)</div>
              <ul>
                ${top3.map(x => `<li><strong>${x.it.age}세~${x.it.age+9}세 (${x.it.startY}~${x.it.endY}) · ${STEMS_KR[x.it.s]}${BRANCHES_KR[x.it.b]} 대운</strong> ${SIPSEONG_EASY[getSipseong(meStem, x.it.s)]}의 힘이 크게 살아나는 시기</li>`).join('')}
