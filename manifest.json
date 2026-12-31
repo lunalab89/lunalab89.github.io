@@ -1,0 +1,26 @@
+{
+  "name": "달빛 인생보고서",
+  "short_name": "달빛 보고서",
+  "description": "사주·자미두수·MBTI·별자리로 읽어 내는 나를 이해하는 인생 사용설명서",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#221646",
+  "background_color": "#16102e",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/img/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/img/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

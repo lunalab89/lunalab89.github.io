@@ -16,6 +16,14 @@
   <meta name="twitter:title" content="달빛 인생보고서 · 나를 이해하는 인생 사용설명서" />
   <meta name="twitter:description" content="생년월일시와 MBTI로 만나는 정통 사주·물상론·궁합·2027년 12개월 월운 리포트" />
   <meta name="twitter:image" content="https://lunalab89.github.io/img/og-logo-top.jpg?v=20261229b" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#221646" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="달빛 보고서" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/pwa-icon-192.png" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-R8QTBZV5QG"></script>
   <script>
@@ -4915,6 +4923,81 @@
       }
       window.print();
     });
+
+    // === PWA Registration & Floating Install Banner ===
+    (function () {
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) return;
+      const dismissUntil = Number(localStorage.getItem('dalbit_pwa_dismiss_until') || '0');
+      if (Date.now() < dismissUntil) return;
+
+      let deferredPrompt = null;
+      let bannerEl = null;
+
+      function hideBanner(remember) {
+        if (bannerEl) {
+          bannerEl.remove();
+          bannerEl = null;
+        }
+        if (remember) {
+          try { localStorage.setItem('dalbit_pwa_dismiss_until', String(Date.now() + 7 * 86400000)); } catch (_) {}
+        }
+      }
+
+      function showBanner() {
+        if (bannerEl || !deferredPrompt) return;
+        bannerEl = document.createElement('div');
+        bannerEl.id = 'dalbitPwaBanner';
+        bannerEl.setAttribute('style', [
+          'position:fixed', 'left:14px', 'right:14px', 'bottom:calc(16px + env(safe-area-inset-bottom, 0px))',
+          'max-width:460px', 'margin:0 auto', 'z-index:9998',
+          'display:flex', 'align-items:center', 'gap:12px',
+          'padding:12px 14px', 'border-radius:18px',
+          'background:#1c1438', 'border:1.5px solid rgba(245,216,158,0.68)',
+          'box-shadow:0 12px 32px rgba(20,12,42,0.36)', 'color:#fffaf0',
+          'font-family:Pretendard,sans-serif'
+        ].join(';'));
+        bannerEl.innerHTML =
+          '<img src="/img/pwa-icon-192.png" alt="달빛 인생보고서" style="width:44px;height:44px;border-radius:11px;flex-shrink:0;object-fit:cover;">' +
+          '<div style="flex:1;min-width:0;line-height:1.35;">' +
+            '<div style="font-size:14px;font-weight:700;color:#fffaf0;">달빛 인생보고서</div>' +
+            '<div style="font-size:12px;color:#d6cce8;">홈 화면에 앱으로 추가할까요?</div>' +
+          '</div>' +
+          '<button type="button" id="dalbitPwaInstallBtn" style="border:none;border-radius:10px;padding:8px 14px;background:#f5d89e;color:#24163e;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">설치</button>' +
+          '<button type="button" id="dalbitPwaCloseBtn" aria-label="닫기" style="border:none;background:transparent;color:#bfb4d4;font-size:18px;line-height:1;padding:4px 2px;cursor:pointer;flex-shrink:0;">×</button>';
+        document.body.appendChild(bannerEl);
+
+        document.getElementById('dalbitPwaInstallBtn').addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          if (typeof gtag === 'function') {
+            gtag('event', 'pwa_install_click', { event_category: 'engagement' });
+          }
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch (_) {}
+          deferredPrompt = null;
+          hideBanner(false);
+        });
+        document.getElementById('dalbitPwaCloseBtn').addEventListener('click', () => hideBanner(true));
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        setTimeout(showBanner, 1200);
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        hideBanner(false);
+        if (typeof gtag === 'function') {
+          gtag('event', 'pwa_installed', { event_category: 'engagement' });
+        }
+      });
+    })();
   </script>
 </body>
 </html>
