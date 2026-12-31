@@ -1,6 +1,6 @@
 {
   "name": "달빛 인생보고서",
-  "short_name": "달빛 보고서",
+  "short_name": "달빛보고서",
   "description": "사주·자미두수·MBTI·별자리로 읽어 내는 나를 이해하는 인생 사용설명서",
   "start_url": "/?source=pwa",
   "scope": "/",
