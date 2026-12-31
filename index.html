@@ -3010,7 +3010,7 @@
       const _natClashes = _natPair(_clashPairs5);
       const _natCombs = _natPair(_combPairs5);
       const _shinsalTone = shinsalList.length
-        ? shinsalList.slice(0, 3).map(nm => `<strong>${nm}</strong>(${(SHINSAL_META[nm] && SHINSAL_META[nm].sharp) ? SHINSAL_META[nm].sharp.replace(/\.$/, '') : '고유한 매력 포인트'})`).join(' · ')
+        ? `<div style="display:flex; flex-direction:column; gap:6px; margin:4px 0 8px;">${shinsalList.slice(0, 3).map(nm => `<div style="display:flex; gap:6px; align-items:flex-start;"><span style="color:#6D4FB3; font-weight:700; flex-shrink:0;">•</span><span><strong>${nm}</strong>: ${(SHINSAL_META[nm] && SHINSAL_META[nm].sharp) ? SHINSAL_META[nm].sharp.replace(/\.$/, '') : '고유한 매력 포인트'}</span></div>`).join('')}</div>`
         : '과한 신살 쏠림이 없어 원국의 기본 오행과 십성 흐름이 담백하고 안정적으로 드러나요.';
       const _curD5 = daeun.items.find(it => it.isCurrent) || daeun.items[Math.min(3, daeun.items.length - 1)];
       const _s2027Stem = 3, _s2027Br = 7; // 2027 정미년(丁未年)
@@ -3044,7 +3044,7 @@
                '틀에 맞춰 시키는 일만 하는 대신, <strong>공감과 스토리로 사람의 마음을 언어로 번역하는 힘</strong>이 곧 가장 큰 무기예요. 특히 정화(丁)가 일지 미토 지장간에 튼튼히 통근해 있어서 겉보다 속심이 훨씬 단단합니다.')}
              ${_classicCardRow('② 백과사전 · 삼명통회', '丁未 일주 · 신살과 물상 변주',
                '사주 안의 신살과 일주별 정형 문구를 보고 부침이나 감수성 기복이 크다고 단식 판단하기 쉬웠어요.',
-               `신살은 낙인이 아니라 <strong>매력 포인트의 양념</strong>이에요. ${shinsalList.length ? _shinsalTone : '화개·역마 같은 섬세한 이동·몰입 기질'}이 겹쳐 혼자 깊게 파고들다 이야기로 풀어낼 때 반응이 확 살아나요.`)}
+               `신살은 낙인이 아니라 <strong>매력 포인트의 양념</strong>이에요. ${shinsalList.length ? `${_shinsalTone}<div style="margin-top:4px;">이런 기질이 겹쳐 혼자 깊게 파고들다 이야기로 풀어낼 때 반응이 확 살아나요.</div>` : '화개·역마 같은 섬세한 이동·몰입 기질이 겹쳐 혼자 깊게 파고들다 이야기로 풀어낼 때 반응이 확 살아나요.'}`)}
              ${_classicCardRow('③ 기세 · 적천수', '토다화회(土多火晦) — 에너지 병목 지도',
                '흙(토)이 불(화)을 덮어 빛이 흐려지니 과다한 생각과 기운이 답답해지기 쉽다고 보았어요.',
                '나쁜 팔자가 아니라 <strong>감수성과 생각이 한쪽에 과충전된 상태</strong>예요. 밤늦게 머릿속에만 고민을 쌓아 두면 불빛이 흐려지니, 글·음성·릴스·춤처럼 몸 밖으로 흘려보낼 때 빛이 다시 선명해져요.')}
@@ -3061,7 +3061,7 @@
                `현대적으로는 <strong>${SIP_CLASSIC_VS_MOD[mainSip].mod}</strong>에 가까워요. 일간(${STEMS_KR[meStem]})이 원국 지장간 ${_meRoots.length}곳에 뿌리(통근)를 두고 있어 ${_meRoots.length >= 2 ? '생각을 현실로 밀어붙이는 뚝심이 꽤 탄탄해요.' : '유연하게 환경의 흐름을 타며 방향을 조율하는 감각이 살아 있어요.'}`)}
              ${_classicCardRow('② 백과사전 · 삼명통회', '신살 · 합충으로 읽는 캐릭터 결',
                '신살과 형충회합을 길흉의 단정 공식으로 보곤 했어요.',
-               `${_shinsalTone} ${_natClashes.length ? `원국 지지에 <strong>${_natClashes.join('·')} 충</strong>이 있어 변화와 환경 전환을 통해 오히려 판을 키우는 기질이 있어요.` : _natCombs.length ? `원국 지지에 <strong>${_natCombs.join('·')} 합</strong>이 있어 사람·상황을 부드럽게 이어 붙이는 힘이 강해요.` : '원국 지지가 크게 부딪히지 않아 일상의 리듬을 지키는 힘이 안정적이에요.'}`)}
+               `${_shinsalTone}<div style="margin-top:6px;">${_natClashes.length ? `원국 지지에 <strong>${_natClashes.join('·')} 충</strong>이 있어 변화와 환경 전환을 통해 오히려 판을 키우는 기질이 있어요.` : _natCombs.length ? `원국 지지에 <strong>${_natCombs.join('·')} 합</strong>이 있어 사람·상황을 부드럽게 이어 붙이는 힘이 강해요.` : '원국 지지가 크게 부딪히지 않아 일상의 리듬을 지키는 힘이 안정적이에요.'}</div>`)}
              ${_classicCardRow('③ 기세 · 적천수', `${EL_INFO[topEl].name} (${counts[topEl]}개) 중심의 에너지 흐름`,
                '한쪽으로 치우친 기운은 억누르기보다 유통(흐름을 터 줌)이 안 되면 막힌다고 보았어요.',
                `${JC_STORY[topEl]} ${lackName ? `특히 표면에 비어 있는 <strong>${lackName}</strong> 기운을 습관·환경으로 살짝 보태 주면 과충전된 에너지가 부드럽게 순환해요.` : '오행이 고르게 분포돼 있어 큰 병목은 적고, 몰입하고 싶은 한 가지만 또렷이 잡으면 탄력이 붙어요.'}`)}
