@@ -2589,12 +2589,6 @@
         '괴강살':   { sharp: '부드러워 보여도 핵심에선 절대 흔들리지 않는 단단한 중심과 카리스마가 있어요.', career: '독립 사업·리드·전문 자격직처럼 내가 기준을 세우고 판을 주도할 때 가장 큰 성취가 따라와요.', love: '존경할 수 없는 사람한텐 쉽게 마음을 안 여는 편이라, 서로의 영역을 지켜 주는 대등한 관계에서 빛나요.' },
         '현침살':   { sharp: '한마디를 해도 핵심을 바늘처럼 콕 집어내는 예리한 시선을 가졌어요.', career: '글·편집·디자인·의료·상담·IT처럼 정교한 손길과 날카로운 분석이 필요한 분야에 잘 맞아요.', love: '서운할 때 말 한마디가 의도보다 날카롭게 나갈 수 있어, 감정 올라온 날엔 한 템포 쉬고 말하면 관계가 더 따뜻해져요.' }
       };
-      const _easyShinsalHtml = shinsalList.length
-        ? `<div class="easy-item">
-            <span class="easy-badge b-shinsal">신살 포인트</span>
-            <ul class="easy-shinsal-list">${shinsalList.slice(0,3).map(s => `<li><strong>${s}</strong>: ${SHINSAL_META[s].sharp}</li>`).join('')}</ul>
-          </div>`
-        : '';
 
       document.getElementById('letterEyebrow').textContent = `${callName}에게 먼저 건네는 첫마디 · 무료 리포트`;
       if (isMinji) {
@@ -2812,7 +2806,6 @@
                <div class="easy-row-head"><span class="easy-badge b-lack">비어 있는 기운</span><strong class="easy-val">금(쇠)</strong></div>
                <p class="easy-item-text"><strong>결단력과 선 긋기</strong>가 조금 무뎌지기 쉬워, 선택 앞에서 망설이거나 거절·마감·가격표 붙이기를 미루곤 해요. 체크리스트와 기준을 미리 적어 두면 훨씬 단단해져요.</p>
              </div>
-             ${_easyShinsalHtml}
            </div>`
         : `<div class="easy-note-head">🔍 한 눈에 번역기</div>
            <div class="easy-note-list">
@@ -2828,7 +2821,6 @@
                <div class="easy-row-head"><span class="easy-badge b-lack">비어 있는 기운</span><strong class="easy-val">${zeroHeaderVal}</strong></div>
                <div class="easy-item-text">${zeroTraitHtml}</div>
              </div>
-             ${_easyShinsalHtml}
            </div>`;
 
       // 3-2. Detailed Saju Personality Cards
