@@ -2000,24 +2000,95 @@
   </main>
 
       <!-- Paywall Modal (No alert/confirm) -->
+  <style>
+    #payModal .modal {
+      scrollbar-width: thin;
+      scrollbar-color: #B29AD8 #F3EEFB;
+    }
+    #payModal .modal::-webkit-scrollbar {
+      width: 6px;
+      display: block;
+    }
+    #payModal .modal::-webkit-scrollbar-track {
+      background: #F3EEFB;
+      border-radius: 999px;
+      margin: 14px 0;
+    }
+    #payModal .modal::-webkit-scrollbar-thumb {
+      background: #B29AD8;
+      border-radius: 999px;
+    }
+    #payModal .modal::-webkit-scrollbar-thumb:hover {
+      background: #8B6EC2;
+    }
+  </style>
   <div class="modal-backdrop" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
-    <div class="modal">
-      <h3 id="payModalTitle">심화 인생 보고서 열기</h3>
-      <p style="margin-bottom:10px;"><strong>얼리버드 19,000원</strong> <span style="text-decoration:line-through; color:#9A8FA3; font-size:12.5px;">29,000원</span><br/>직업·수익화 컨설팅 + 연애·궁합 심층 + 2027년 12개월 월운·인생 사용설명서 + <strong>전체 인생보고서 PDF 소장본 저장</strong>까지 한 번에 열려요.</p>
-      <div style="background:#FFF8EE; border:1px solid #EBD7BC; border-radius:12px; padding:12px; margin-bottom:12px; font-size:12.8px; color:#3C3028; line-height:1.58;">
-        <strong>1단계 · 신청 & 계좌이체</strong><br/>
-        카카오톡 1:1 오픈채팅에서 이름·생년월일시를 보내시고 입금하시면 <strong>열람 코드</strong>를 바로 보내 드려요.
-        <a href="https://open.kakao.com/o/s6hhqt3i" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','openchat_click',{event_category:'conversion',event_label:'kakao_1to1'});" style="display:block; margin-top:8px; text-align:center; background:#FEE500; color:#191919; font-weight:800; padding:10px 12px; border-radius:10px; text-decoration:none; font-size:13.2px;">💬 카톡 1:1 오픈채팅 신청하기</a>
+    <div class="modal" style="max-height:86vh; overflow-y:scroll; -webkit-overflow-scrolling:touch; padding:18px 14px 18px 16px; border-radius:22px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:7px;">
+        <div style="display:inline-block; font-size:11px; font-weight:800; color:#6B4FA0; background:#F3EEFB; border:1px solid #DFD3F2; padding:3px 10px; border-radius:999px;">프리미엄 에디션 · PDF 소장본 포함</div>
+        <span style="font-size:11px; font-weight:700; color:#8A72B2; white-space:nowrap;">↓ 아래로 스크롤</span>
+      </div>
+      <h3 id="payModalTitle" style="margin-bottom:6px; font-size:20px;">심화 인생 보고서 열기</h3>
+      <p style="margin:0 0 12px; font-size:13.2px; line-height:1.5; color:#4D415A;"><strong style="color:#5B3D91; font-size:15.5px;">얼리버드 19,000원</strong> <span style="text-decoration:line-through; color:#9A8FA3; font-size:12.5px;">29,000원</span><br/>결제 즉시 내 보고서 전체 + PDF 소장본이 한 번에 열려요.</p>
+
+      <!-- Blurred Teaser Preview (01~04) -->
+      <div style="position:relative; border-radius:16px; border:1.5px solid #DACBF0; background:linear-gradient(180deg,#FBF9FF 0%,#F4EEFC 100%); padding:12px 11px 10px; margin-bottom:12px; overflow:hidden;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:9px;">
+          <span style="font-size:12.4px; font-weight:800; color:#432F69;">열람 시 바로 보이는 실제 화면</span>
+          <span style="font-size:10.5px; font-weight:700; color:#FFFFFF; background:linear-gradient(135deg,#7C5CB0,#5E3F94); padding:2.5px 8px; border-radius:999px; white-space:nowrap;">총 5섹션 · 분량 3배</span>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #EAE2F4; border-radius:11px; padding:9px 10px; margin-bottom:7px;">
+          <div style="font-size:11px; font-weight:800; color:#6B4FA0; margin-bottom:2px;">01 · 2027 정미년 새해 운세 및 월운 캘린더</div>
+          <div style="font-size:12px; font-weight:700; color:#2B2238; margin-bottom:5px;">새해 전체 흐름과 기회 · 주의할 달을 한눈에</div>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px; filter:blur(3px); user-select:none; pointer-events:none;">
+            <span style="background:#F0E8FB; color:#4F3878; border-radius:6px; padding:3px 2px; text-align:center; font-size:10px; font-weight:700;">1월 준비</span>
+            <span style="background:#FCE9F0; color:#9A385C; border-radius:6px; padding:3px 2px; text-align:center; font-size:10px; font-weight:700;">2월 인연★</span>
+            <span style="background:#F0E8FB; color:#4F3878; border-radius:6px; padding:3px 2px; text-align:center; font-size:10px; font-weight:700;">3월 이동</span>
+            <span style="background:#FCE9F0; color:#9A385C; border-radius:6px; padding:3px 2px; text-align:center; font-size:10px; font-weight:700;">4월 재물★</span>
+            <span style="background:#F0E8FB; color:#4F3878; border-radius:6px; padding:3px 2px; text-align:center; font-size:10px; font-weight:700;">5월 휴식</span>
+            <span style="background:#FCE9F0; color:#9A385C; border-radius:6px; padding:3px 2px; text-align:center; font-size:10px; font-weight:700;">6월 전환★</span>
+            <span style="background:#F0E8FB; color:#4F3878; border-radius:6px; padding:3px 2px; text-align:center; font-size:10px; font-weight:700;">7월 주의</span>
+            <span style="background:#FCE9F0; color:#9A385C; border-radius:6px; padding:3px 2px; text-align:center; font-size:10px; font-weight:700;">8월 결실★</span>
+          </div>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #EAE2F4; border-radius:11px; padding:9px 10px; margin-bottom:7px;">
+          <div style="font-size:11px; font-weight:800; color:#6B4FA0; margin-bottom:2px;">02 · 연애 · 결혼 타이밍 &amp; 미래 인연상</div>
+          <div style="font-size:12px; font-weight:700; color:#2B2238; margin-bottom:3px;">나와 맞는 상대의 기질과 만나는 최적 시기</div>
+          <div style="font-size:11.2px; color:#5C5069; line-height:1.45; filter:blur(3.4px); user-select:none; pointer-events:none;">올해 하반기부터 인연의 문이 크게 열리며, 직감적이고 다정한 성향의 상대와 깊은 대화로 빠르게 가까워지는 흐름입니다.</div>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #EAE2F4; border-radius:11px; padding:9px 10px; margin-bottom:7px;">
+          <div style="font-size:11px; font-weight:800; color:#6B4FA0; margin-bottom:2px;">03 · 적성 · 수익화 컨설팅 &amp; 피할 함정</div>
+          <div style="font-size:12px; font-weight:700; color:#2B2238; margin-bottom:3px;">돈이 모이는 일의 방식과 나만의 생존 전략</div>
+          <div style="font-size:11.2px; color:#5C5069; line-height:1.45; filter:blur(3.4px); user-select:none; pointer-events:none;">혼자 깊이 기획하고 표현하는 구조에서 수익 효율이 높으며, 초기에는 고정비를 낮추고 소규모 검증으로 시작해야 합니다.</div>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #EAE2F4; border-radius:11px; padding:9px 10px;">
+          <div style="font-size:11px; font-weight:800; color:#6B4FA0; margin-bottom:2px;">04 · 종합 시너지 &amp; 나만의 인생 전략</div>
+          <div style="font-size:12px; font-weight:700; color:#2B2238; margin-bottom:3px;">사주 · 자미두수 · MBTI · 별자리 한 장 총정리</div>
+          <div style="font-size:11.2px; color:#5C5069; line-height:1.45; filter:blur(3.4px); user-select:none; pointer-events:none;">사주의 추진력과 MBTI의 깊은 공감력, 별자리의 직관이 겹치는 순간 가장 강하게 빛나는 핵심 전략을 정리했어요.</div>
+        </div>
+
+        <div style="position:absolute; left:0; right:0; bottom:0; padding:22px 10px 9px; background:linear-gradient(180deg,rgba(244,238,252,0) 0%,rgba(244,238,252,0.95) 55%,rgba(244,238,252,0.99) 100%); text-align:center; font-size:11.8px; font-weight:800; color:#54378A;">🔒 코드 입력 즉시 블러가 모두 해제돼요</div>
+      </div>
+
+      <div style="background:#FFF9EF; border:1px solid #EBD9BC; border-radius:13px; padding:11px 12px; margin-bottom:11px; font-size:12.4px; color:#3C3028; line-height:1.52;">
+        <strong style="color:#261E33;">1단계 · 카톡 3글자면 바로 발송</strong><br/>
+        오픈채팅에 <strong>"보고서요"</strong>만 보내시면 입금 확인 후 바로 코드를 드려요.
+        <a href="https://open.kakao.com/o/s6hhqt3i" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','openchat_click',{event_category:'conversion',event_label:'kakao_1to1'});" style="display:block; margin-top:8px; text-align:center; background:#FEE500; color:#191919; font-weight:800; padding:11px 12px; border-radius:10px; text-decoration:none; font-size:13.4px;">💬 카톡 1:1 오픈채팅으로 코드 받기</a>
       </div>
       <div style="margin-bottom:10px;">
         <label for="unlockCodeInput" style="display:block; font-size:12.2px; font-weight:700; color:#362C42; margin-bottom:5px;">2단계 · 받으신 열람 코드 입력</label>
-        <input id="unlockCodeInput" type="text" placeholder="받으신 열람 코드 입력" autocomplete="off" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #D9CEC2; border-radius:10px; font-size:14px; font-family:inherit;" />
+        <input id="unlockCodeInput" type="text" placeholder="예: A1B2C3" autocomplete="off" style="width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #D9CEC2; border-radius:10px; font-size:14px; font-family:inherit;" />
         <div id="codeError" style="display:none; color:#B03E3E; font-size:12px; margin-top:5px;">코드가 맞지 않아요. 다시 확인해 주세요!</div>
       </div>
       <div class="btn-row">
         <button type="button" class="m-cancel" id="btnCloseModal">닫기</button>
         <button type="button" class="m-ok" id="btnUnlockFromModal">코드로 잠금 해제</button>
       </div>
+      <div style="text-align:center; margin-top:8px; font-size:10.8px; color:#8E829C;">✓ 입력하신 생년월일시는 서버에 저장되지 않아요</div>
     </div>
   </div>
 
